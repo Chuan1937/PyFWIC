@@ -39,7 +39,7 @@ def arguments():
     parser.add_argument("--truth", choices=("pcs", "author-dv"), default="pcs",
                         help="共享 PCS 转换炮集，或用作者弹性文件单独跑 DV")
     parser.add_argument("--iterations", type=int, help="覆盖各频段的迭代上限")
-    parser.add_argument("--sigma", type=float, default=5., help="高斯平滑标准差，单位为网格点")
+    parser.add_argument("--sigma", type=float, default=11., help="高斯平滑标准差，单位为网格点")
     parser.add_argument("--coupling", type=float, default=1e-3, help="无量纲差异惩罚权重")
     parser.add_argument("--tikhonov-x", type=float, default=0.,
                         help="归一化模型的一阶横向差分惩罚权重")
@@ -143,7 +143,7 @@ def main():
         wave = WavePropagator(parameters, source, receivers, shape, components=0, chpr=10,
                               n_well_rec=nr_well)
     actual = wave.queue.device
-    if actual != device:
+    if (workers == 1 and actual != device) or actual.name != device.name:
         raise RuntimeError(f"OpenCL 实际设备与所选设备不一致: {actual.name}, {device.name}")
     print(f"运行设备 {index}: {actual.name}；网格 {shape}，{ns} 炮，{wave.nr} 道/炮，"
           f"{workers} 个工作进程", flush=True)
