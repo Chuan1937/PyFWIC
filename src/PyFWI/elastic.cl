@@ -579,16 +579,16 @@ __kernel void Grad(__global float *vx, __global float *vz,
             __global float *Grho, __global float *Grho_precond
             )
 {
-  int i = get_global_id(1)+ npml + sdo ;
-  int j = get_global_id(0)+ npml + sdo ;
+  int i = get_global_id(1)+ npml ;
+  int j = get_global_id(0)+ npml ;
 
-  if(i>=Nz-sdo - npml || j>=Nx-sdo - npml){return;}
+  if(i>=Nz - npml || j>=Nx - npml){return;}
 
   for (int s = 0; s < Ns; ++s) {
     int o = s * Nx * Nz;
 
-    float DzpVx= (c1*(vz[o+below]-vz[o+center]) + c2*(vz[o+below2]-vz[o+above])+
-                 c3*(vz[o+below3]-vz[o+above2]) + c4*(vz[o+below4]-vz[o+above3]))/dz;
+    float DzpVx= (c1*(vx[o+below]-vx[o+center]) + c2*(vx[o+below2]-vx[o+above])+
+                 c3*(vx[o+below3]-vx[o+above2]) + c4*(vx[o+below4]-vx[o+above3]))/dz;
 
     float DxmVz= (c1*(vz[o+center]-vz[o+left]) + c2*(vz[o+right]-vz[o+left2])+
                  c3*(vz[o+right2]-vz[o+left3]) + c4*(vz[o+right3]-vz[o+left4]))/dx;

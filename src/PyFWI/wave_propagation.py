@@ -335,13 +335,14 @@ class WavePreparation:
 
         sdo = self.sdo
 
-        factor_rho = denom2factor(g_rho_precond)
+        if self.energy_balancing:
+            factor_rho = denom2factor(g_rho_precond)
+            factor_mu = denom2factor(g_mu_precond)
+            factor_lam = denom2factor(g_lam_precond)
+        else:
+            factor_rho = factor_mu = factor_lam = np.ones((self.nz, self.nx), np.float32)
         grho = g_rho[self.npml:self.tnz - self.npml, self.npml:self.tnx - self.npml] * factor_rho
-
-        factor_mu = denom2factor(g_mu_precond)
         gmu = g_mu[self.npml:self.tnz - self.npml, self.npml:self.tnx - self.npml] * factor_mu
-
-        factor_lam = denom2factor(g_lam_precond)
         glam = g_lam[self.npml:self.tnz - self.npml, self.npml:self.tnx - self.npml] * factor_lam
 
         return glam, gmu, grho

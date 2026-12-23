@@ -1,0 +1,12 @@
+item,check,value
+geometry,receivers_left_well,"[40.0, 40.0] x [20.0, 970.0] m, rows [0, 95]"
+geometry,receivers_surface,"[20.0, 970.0] x [20.0, 20.0] m, rows [96, 191]"
+geometry,receivers_right_well,"[960.0, 960.0] x [20.0, 970.0] m, rows [192, 287]"
+geometry,nr,nr=288 surface=96 well_each=96 dxr=1
+trace_order,R2 by block,left_well=0.9964; surface=0.9962; right_well=0.9960
+trace_order,left well reversed R2,0.8627 (vs 0.9964 normal)
+7shot_vs_1shot,acq_type=2 forward rel L2,0.000e+00
+7shot_vs_1shot,acq_type=2 gradient rel L2,"vp=7.898e-02, vs=1.450e-01, rho=1.604e-01"
+receiver_groups,adjoint energy share (7-shot),"all=1.000, surface=0.302, left_well=0.338, right_well=0.360"
+acq_type=1 surface,7shot_vs_1shot forward rel L2,0.000e+00
+acq_type=1 surface,7shot_vs_1shot gradient rel L2,"vp=1.086e-01, vs=9.692e-02, rho=1.139e-01"
