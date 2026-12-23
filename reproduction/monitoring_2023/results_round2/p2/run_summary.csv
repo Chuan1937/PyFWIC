@@ -1,0 +1,17 @@
+sigma,stage,bands,seconds,iterations,evaluations,converged,early
+11,dv_baseline,6,89.7,60,69,6,0
+11,dv_sim,6,175.61,60,68,6,0
+11,pcs_baseline,6,83.92,60,67,6,0
+11,pcs_sim,6,171.98,60,68,6,0
+5,dv_baseline,6,91.27,60,70,6,0
+5,dv_sim,6,175.41,60,68,6,0
+5,pcs_baseline,6,88.44,60,68,6,0
+5,pcs_sim,6,170.95,60,67,6,0
+9,dv_baseline,6,88.78,60,68,6,0
+9,dv_sim,6,179.06,60,69,6,0
+9,pcs_baseline,6,86.01,60,67,6,0
+9,pcs_sim,6,168.01,60,66,6,0
+14,dv_baseline,6,90.4,60,69,6,0
+14,dv_sim,6,176.18,60,68,6,0
+14,pcs_baseline,6,89.68,60,69,6,0
+14,pcs_sim,6,171.41,60,67,6,0

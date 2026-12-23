@@ -1,0 +1,714 @@
+{
+  "table1": {
+    "paper": {
+      "K_quartz_GPa": 37.0,
+      "G_quartz_GPa": 44.0,
+      "rho_quartz_g_cm3": 2.65,
+      "K_clay_GPa": 21.0,
+      "G_clay_GPa": 10.0,
+      "rho_clay_g_cm3": 2.55,
+      "K_water_GPa": 2.25,
+      "G_water_GPa": 0.0,
+      "rho_water_g_cm3": 1.0,
+      "K_gas_GPa": 0.04,
+      "G_gas_GPa": 0.0,
+      "rho_gas_g_cm3": 0.1,
+      "cs": 20
+    },
+    "code_SI": {
+      "K_quartz_Pa": 37000000000.0,
+      "G_quartz_Pa": 44000000000.0,
+      "rho_quartz_kg_m3": 2650.0,
+      "K_clay_Pa": 21000000000.0,
+      "G_clay_Pa": 10000000000.0,
+      "rho_clay_kg_m3": 2550.0,
+      "K_water_Pa": 2250000000.0,
+      "rho_water_kg_m3": 1000.0,
+      "K_gas_Pa": 40000000.0,
+      "rho_gas_kg_m3": 100.0,
+      "cs": 20.0
+    },
+    "all_match_after_unit_conversion": true
+  },
+  "conversion_vs_independent": {
+    "marmousi": {
+      "bl": {
+        "vp": {
+          "max_abs_diff": 4.547473508864641e-13,
+          "max_rel_diff": 2.41369593374725e-16,
+          "repo_min": 1845.8993475154466,
+          "repo_max": 3117.0054750317454,
+          "independent_min": 1845.8993475154466,
+          "independent_max": 3117.0054750317454
+        },
+        "vs": {
+          "max_abs_diff": 2.2737367544323206e-13,
+          "max_rel_diff": 2.8671246321916187e-16,
+          "repo_min": 699.7679995053222,
+          "repo_max": 1576.1402200387745,
+          "independent_min": 699.7679995053223,
+          "independent_max": 1576.1402200387745
+        },
+        "rho": {
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "repo_min": 1599.3345975875357,
+          "repo_max": 2414.7549084751,
+          "independent_min": 1599.3345975875357,
+          "independent_max": 2414.7549084751
+        }
+      },
+      "ml": {
+        "vp": {
+          "max_abs_diff": 4.547473508864641e-13,
+          "max_rel_diff": 2.41369593374725e-16,
+          "repo_min": 1839.4208137260298,
+          "repo_max": 3117.0054750317454,
+          "independent_min": 1839.4208137260298,
+          "independent_max": 3117.0054750317454
+        },
+        "vs": {
+          "max_abs_diff": 2.2737367544323206e-13,
+          "max_rel_diff": 2.8671246321916187e-16,
+          "repo_min": 699.7679995053222,
+          "repo_max": 1576.1402200387745,
+          "independent_min": 699.7679995053223,
+          "independent_max": 1576.1402200387745
+        },
+        "rho": {
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "repo_min": 1567.422701948504,
+          "repo_max": 2414.7549084751,
+          "independent_min": 1567.422701948504,
+          "independent_max": 2414.7549084751
+        }
+      }
+    },
+    "layered": {
+      "bl": {
+        "vp": {
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "repo_min": 2106.5009264554956,
+          "repo_max": 3322.749417479393,
+          "independent_min": 2106.5009264554956,
+          "independent_max": 3322.749417479393
+        },
+        "vs": {
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "repo_min": 1202.0690240750841,
+          "repo_max": 1766.2916812884348,
+          "independent_min": 1202.0690240750841,
+          "independent_max": 1766.2916812884348
+        },
+        "rho": {
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "repo_min": 1935.4999999999998,
+          "repo_max": 2453.5,
+          "independent_min": 1935.4999999999998,
+          "independent_max": 2453.5
+        }
+      },
+      "ml": {
+        "vp": {
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "repo_min": 2106.5009264554956,
+          "repo_max": 3322.749417479393,
+          "independent_min": 2106.5009264554956,
+          "independent_max": 3322.749417479393
+        },
+        "vs": {
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "repo_min": 1202.0690240750841,
+          "repo_max": 1766.2916812884348,
+          "independent_min": 1202.0690240750841,
+          "independent_max": 1766.2916812884348
+        },
+        "rho": {
+          "max_abs_diff": 0.0,
+          "max_rel_diff": 0.0,
+          "repo_min": 1935.4999999999998,
+          "repo_max": 2453.5,
+          "independent_min": 1935.4999999999998,
+          "independent_max": 2453.5
+        }
+      }
+    }
+  },
+  "archive_units": {
+    "marmousi2_pcs_bl": {
+      "phi": {
+        "shape": [
+          96,
+          227
+        ],
+        "dtype": "float32",
+        "min": 0.13598057627677917,
+        "max": 0.5744223594665527,
+        "mean": 0.440279483795166,
+        "has_nonfinite": false
+      },
+      "cc": {
+        "shape": [
+          96,
+          227
+        ],
+        "dtype": "float32",
+        "min": 9.999999960041972e-13,
+        "max": 0.12589000165462494,
+        "mean": 0.12160952389240265,
+        "has_nonfinite": false
+      },
+      "sw": {
+        "shape": [
+          96,
+          227
+        ],
+        "dtype": "float32",
+        "min": 0.5,
+        "max": 1.0,
+        "mean": 0.9993667006492615,
+        "has_nonfinite": false
+      }
+    },
+    "marmousi2_pcs_ml": {
+      "phi": {
+        "shape": [
+          96,
+          227
+        ],
+        "dtype": "float32",
+        "min": 0.13598057627677917,
+        "max": 0.5744223594665527,
+        "mean": 0.440279483795166,
+        "has_nonfinite": false
+      },
+      "cc": {
+        "shape": [
+          96,
+          227
+        ],
+        "dtype": "float32",
+        "min": 9.999999960041972e-13,
+        "max": 0.12589000165462494,
+        "mean": 0.12160952389240265,
+        "has_nonfinite": false
+      },
+      "sw": {
+        "shape": [
+          96,
+          227
+        ],
+        "dtype": "float32",
+        "min": 0.6000000238418579,
+        "max": 1.0,
+        "mean": 0.9989904761314392,
+        "has_nonfinite": false
+      }
+    },
+    "marmousi_bl": {
+      "vp": {
+        "shape": [
+          116,
+          227
+        ],
+        "dtype": "float32",
+        "min": 1500.0,
+        "max": 4450.0,
+        "mean": 2282.385009765625,
+        "has_nonfinite": false
+      },
+      "vs": {
+        "shape": [
+          116,
+          227
+        ],
+        "dtype": "float32",
+        "min": 0.0,
+        "max": 2560.0,
+        "mean": 868.0587158203125,
+        "has_nonfinite": false
+      },
+      "rho": {
+        "shape": [
+          116,
+          227
+        ],
+        "dtype": "float32",
+        "min": 1.0099992752075195,
+        "max": 2.5889997482299805,
+        "mean": 2.0566272735595703,
+        "has_nonfinite": false
+      }
+    },
+    "marmousi_ml": {
+      "vp": {
+        "shape": [
+          116,
+          227
+        ],
+        "dtype": "float32",
+        "min": 1500.0,
+        "max": 4450.0,
+        "mean": 2281.333251953125,
+        "has_nonfinite": false
+      },
+      "vs": {
+        "shape": [
+          116,
+          227
+        ],
+        "dtype": "float32",
+        "min": 0.0,
+        "max": 2560.0,
+        "mean": 868.3547973632812,
+        "has_nonfinite": false
+      },
+      "rho": {
+        "shape": [
+          116,
+          227
+        ],
+        "dtype": "float32",
+        "min": 1.0099992752075195,
+        "max": 2.5889997482299805,
+        "mean": 2.0557925701141357,
+        "has_nonfinite": false
+      }
+    }
+  },
+  "mask": {
+    "regions": {
+      "A1_sw_decrease": {
+        "count": 49,
+        "rows": [
+          27,
+          38
+        ],
+        "cols": [
+          146,
+          165
+        ],
+        "median_col": 157,
+        "x_median_km": 0.785,
+        "sw_baseline": [
+          0.800000011920929,
+          0.800000011920929
+        ],
+        "sw_monitor": [
+          0.6000000238418579,
+          0.6000000238418579
+        ],
+        "delta_sw": [
+          -0.19999998807907104,
+          -0.19999998807907104
+        ]
+      },
+      "A2_sw_increase": {
+        "count": 8,
+        "rows": [
+          37,
+          42
+        ],
+        "cols": [
+          78,
+          82
+        ],
+        "median_col": 79,
+        "x_median_km": 0.3975,
+        "sw_baseline": [
+          0.5,
+          0.5
+        ],
+        "sw_monitor": [
+          0.699999988079071,
+          0.699999988079071
+        ],
+        "delta_sw": [
+          0.19999998807907104,
+          0.19999998807907104
+        ]
+      },
+      "outside": {
+        "count": 21735,
+        "rows": [
+          0,
+          95
+        ],
+        "cols": [
+          0,
+          226
+        ],
+        "median_col": 113,
+        "x_median_km": 0.565,
+        "sw_baseline": [
+          1.0,
+          1.0
+        ],
+        "sw_monitor": [
+          1.0,
+          1.0
+        ],
+        "delta_sw": [
+          0.0,
+          0.0
+        ]
+      },
+      "reservoir": {
+        "count": 57,
+        "rows": [
+          27,
+          42
+        ],
+        "cols": [
+          78,
+          165
+        ],
+        "median_col": 155,
+        "x_median_km": 0.775,
+        "sw_baseline": [
+          0.5,
+          0.800000011920929
+        ],
+        "sw_monitor": [
+          0.6000000238418579,
+          0.699999988079071
+        ],
+        "delta_sw": [
+          -0.19999998807907104,
+          0.19999998807907104
+        ]
+      }
+    },
+    "phi_cc_unchanged_between_vintages": {
+      "phi": true,
+      "cc": true
+    },
+    "author_dv_change_mask": {
+      "vp": {
+        "same_as_pcs_mask": true,
+        "count": 57
+      },
+      "vs": {
+        "same_as_pcs_mask": true,
+        "count": 57
+      },
+      "rho": {
+        "same_as_pcs_mask": true,
+        "count": 57
+      }
+    },
+    "all_reservoir_mask_consistent": true,
+    "profile_columns": {
+      "A1": 157,
+      "A2": 79,
+      "paper_figure_note": "A1 = right (x~0.79 km) decreasing reservoir; A2 = left (x~0.39 km) increasing reservoir"
+    }
+  },
+  "truth_max_percent": {
+    "layered": {
+      "sw": {
+        "max_percent": 25.0,
+        "max_percent_in_reservoir": 25.0,
+        "delta_range": [
+          0.0,
+          0.125
+        ]
+      },
+      "phi": {
+        "max_percent": 0.0,
+        "max_percent_in_reservoir": 0.0,
+        "delta_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "cc": {
+        "max_percent": 0.0,
+        "max_percent_in_reservoir": 0.0,
+        "delta_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "vp": {
+        "max_percent": 2.0809279680465225,
+        "max_percent_in_reservoir": 2.0809279680465225,
+        "delta_range": [
+          0.0,
+          53.765370686067854
+        ]
+      },
+      "vs": {
+        "max_percent": 0.5024876865733832,
+        "max_percent_in_reservoir": 0.5024876865733832,
+        "delta_range": [
+          -6.905392189011991,
+          0.0
+        ]
+      },
+      "rho": {
+        "max_percent": 1.0126012601260126,
+        "max_percent_in_reservoir": 1.0126012601260126,
+        "delta_range": [
+          0.0,
+          22.5
+        ]
+      }
+    },
+    "marmousi": {
+      "sw": {
+        "max_percent": 39.999996185302734,
+        "max_percent_in_reservoir": 39.999996185302734,
+        "delta_range": [
+          -0.19999998807907104,
+          0.19999998807907104
+        ]
+      },
+      "phi": {
+        "max_percent": 0.0,
+        "max_percent_in_reservoir": 0.0,
+        "delta_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "cc": {
+        "max_percent": 0.0,
+        "max_percent_in_reservoir": 0.0,
+        "delta_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "vp": {
+        "max_percent": 3.706360429757653,
+        "max_percent_in_reservoir": 3.706360429757653,
+        "delta_range": [
+          -61.221195004711035,
+          68.97742327487936
+        ]
+      },
+      "vs": {
+        "max_percent": 3.0461718709967416,
+        "max_percent_in_reservoir": 3.0461718709967416,
+        "delta_range": [
+          -25.03683149348217,
+          25.684135505238373
+        ]
+      },
+      "rho": {
+        "max_percent": 5.824859902435953,
+        "max_percent_in_reservoir": 5.824859902435953,
+        "delta_range": [
+          -96.94721597747662,
+          90.05702912467518
+        ]
+      }
+    }
+  },
+  "paper_reported_max_percent": {
+    "layered": {
+      "sw": 25.0,
+      "vp": 3.0,
+      "vs": 0.4,
+      "rho": 0.8
+    },
+    "marmousi": {
+      "sw": 40.0,
+      "vp": 6.2,
+      "vs": 2.31,
+      "rho": 4.46
+    }
+  },
+  "diagnostic_variant_percent": {
+    "table1_cs20": {
+      "layered": {
+        "vp": 2.0809279680465225,
+        "vs": 0.5024876865733832,
+        "rho": 1.0126012601260126
+      },
+      "marmousi": {
+        "vp": 3.706360429757653,
+        "vs": 3.046171870996741,
+        "rho": 5.824859902435953
+      }
+    },
+    "table1_cs30": {
+      "layered": {
+        "vp": 2.996545109716121,
+        "vs": 0.5024876865733746,
+        "rho": 1.0126012601260126
+      },
+      "marmousi": {
+        "vp": 5.359885928147367,
+        "vs": 3.0461718709967287,
+        "rho": 5.824859902435953
+      }
+    },
+    "gas300_cs20": {
+      "layered": {
+        "vp": 2.1983815514596254,
+        "vs": 0.3880065626796045,
+        "rho": 0.7805530776092774
+      },
+      "marmousi": {
+        "vp": 4.392583802426679,
+        "vs": 2.3142005067005194,
+        "rho": 4.472553265938477
+      }
+    },
+    "gas300_cs30": {
+      "layered": {
+        "vp": 3.115052195643988,
+        "vs": 0.38800656267961114,
+        "rho": 0.7805530776092774
+      },
+      "marmousi": {
+        "vp": 6.057050653300454,
+        "vs": 2.3142005067005256,
+        "rho": 4.472553265938477
+      }
+    }
+  },
+  "unit_audit": {
+    "moduli": "GPa -> Pa (x1e9): Table 1 and case.py match",
+    "density": "g/cm3 -> kg/m3 (x1000): Table 1 and case.py match",
+    "velocity_output": "SI m/s; figures display km/s = m/s / 1000",
+    "density_output": "SI kg/m3; figures display g/cm3 = kg/m3 / 1000",
+    "examples": {
+      "quartz_K_Pa": 37000000000.0,
+      "water_rho_kg_m3": 1000.0,
+      "display_divisor_DV": 1000.0
+    }
+  },
+  "author_dv_vs_converted_relative_l2": {
+    "bl": {
+      "vp": 0.20946916789674608,
+      "vs": 0.31213962886629215,
+      "rho": 0.12742184371175314
+    },
+    "ml": {
+      "vp": 0.20956073803986117,
+      "vs": 0.3120297413791328,
+      "rho": 0.1270719906206748
+    }
+  },
+  "author_dv_note": "marmousi_bl/ml.mat contain the original elastic Marmousi model; after removing the 20-row depth offset their time-lapse mask matches the PCS mask and they are used only for the mask check, while the observed data and figures use the PCS -> DV conversion by equations (9)-(15).",
+  "cs_scan": {
+    "marmousi": [
+      {
+        "cs": 5,
+        "max_percent": {
+          "vp": 0.5570866709605857,
+          "vs": 3.0461718709967402,
+          "rho": 5.824859902435953
+        }
+      },
+      {
+        "cs": 10,
+        "max_percent": {
+          "vp": 1.2641498348725713,
+          "vs": 3.046171870996737,
+          "rho": 5.824859902435953
+        }
+      },
+      {
+        "cs": 15,
+        "max_percent": {
+          "vp": 2.6146379797455888,
+          "vs": 3.046171870996743,
+          "rho": 5.824859902435953
+        }
+      },
+      {
+        "cs": 20,
+        "max_percent": {
+          "vp": 3.706360429757653,
+          "vs": 3.0461718709967416,
+          "rho": 5.824859902435953
+        }
+      },
+      {
+        "cs": 25,
+        "max_percent": {
+          "vp": 4.606026052918038,
+          "vs": 3.046171870996743,
+          "rho": 5.824859902435953
+        }
+      },
+      {
+        "cs": 30,
+        "max_percent": {
+          "vp": 5.359885928147367,
+          "vs": 3.0461718709967287,
+          "rho": 5.824859902435953
+        }
+      },
+      {
+        "cs": 35,
+        "max_percent": {
+          "vp": 6.000613925246117,
+          "vs": 3.0461718709967465,
+          "rho": 5.824859902435953
+        }
+      },
+      {
+        "cs": 40,
+        "max_percent": {
+          "vp": 6.5518548376219705,
+          "vs": 3.046171870996735,
+          "rho": 5.824859902435953
+        }
+      },
+      {
+        "cs": 45,
+        "max_percent": {
+          "vp": 7.031113945426609,
+          "vs": 3.04617187099674,
+          "rho": 5.824859902435953
+        }
+      }
+    ],
+    "layered": [
+      {
+        "cs": 10,
+        "max_percent": {
+          "vp": 0.88570164970578,
+          "vs": 0.5024876865733833,
+          "rho": 1.0126012601260126
+        }
+      },
+      {
+        "cs": 20,
+        "max_percent": {
+          "vp": 2.0809279680465225,
+          "vs": 0.5024876865733832,
+          "rho": 1.0126012601260126
+        }
+      },
+      {
+        "cs": 30,
+        "max_percent": {
+          "vp": 2.996545109716121,
+          "vs": 0.5024876865733943,
+          "rho": 1.0126012601260126
+        }
+      },
+      {
+        "cs": 40,
+        "max_percent": {
+          "vp": 3.7110483044386453,
+          "vs": 0.5024876865733817,
+          "rho": 1.0126012601260126
+        }
+      }
+    ]
+  },
+  "conclusion": "case.pcs_to_dv matches an independent implementation of Table 1 and equations (9)-(15) to machine precision, and the mask is 49 A1 + 8 A2 + 21735 outside cells. Under Table 1 with cs=20 the maximum relative changes are Sw 40%, Vp 3.706%, Vs 3.046%, rho 5.825% (Marmousi) and Sw 25%, Vp 2.081%, Vs 0.502%, rho 1.013% (Layered), which differ from the paper-reported 40/6.2/2.31/4.46% and 25/3/0.4/0.8%. A cs scan cannot explain the Vs/rho differences (both are independent of cs) and does not jointly match Vp; the actual Table 1 values are retained. Diagnostic variants show that cs=30 with a gas density of 0.30 g/cm3 would approximately reproduce the paper-reported percentages, which suggests the paper figures/numbers used different constants or a different conversion path; no such values are in the provided Table 1."
+}
