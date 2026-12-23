@@ -40,7 +40,9 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     arrays = load_models(args.run)
     truth_pcs = {k: arrays[f"pcs_bl_{k}"] for k in PCS_KEYS}
+    truth_pcs_ml = {k: arrays[f"pcs_ml_{k}"] for k in PCS_KEYS}
     truth_dv = {k: arrays[f"dv_bl_{k}"] for k in DV_KEYS}
+    truth_dv_ml = {k: arrays[f"dv_ml_{k}"] for k in DV_KEYS}
     initial_pcs = {k: arrays[f"initial_pcs_{k}"] for k in PCS_KEYS}
     initial_dv = {k: arrays[f"initial_dv_{k}"] for k in DV_KEYS}
     with np.load(args.run / "pcs_baseline" / "final.npz") as z:
@@ -59,12 +61,21 @@ def main():
     paper.maps(4, [("BL", est_disp, 0, "base"), ("BL", est_disp, 3, "base")])
     paper.curves(5, [truth_disp, initial_disp, est_disp])
     audit = paper.audit
-    audit["max_percent"] = {
+    audit["baseline_max_percent"] = {
         k: float(np.max(np.divide(100 * np.abs(est_disp[k] - truth_disp[k]),
                                   np.abs(truth_disp[k]),
                                   out=np.zeros_like(truth_disp[k]),
                                   where=truth_disp[k] != 0)))
         for k in KEYS}
+    ml_disp = display({**truth_pcs_ml, **truth_dv_ml})
+    audit["truth_lapse_max_percent"] = {
+        k: float(np.max(np.divide(100 * np.abs(ml_disp[k] - truth_disp[k]),
+                                  np.abs(truth_disp[k]),
+                                  out=np.zeros_like(truth_disp[k]),
+                                  where=truth_disp[k] != 0)))
+        for k in KEYS}
+    audit["whole_sw_rmse"] = float(np.sqrt(np.mean(
+        (baseline["sw"] - truth_pcs["sw"]) ** 2)))
     audit["baseline_nrmse"] = {
         k: rms(est_disp[k] - truth_disp[k]) / float(np.ptp(truth_disp[k]))
         for k in KEYS if np.ptp(truth_disp[k]) > 0}
@@ -182,7 +193,9 @@ def main():
         fig.savefig(out / f"Fig{n:02}_round1_vs_round2.pdf")
         plt.close(fig)
     print(json.dumps({"audit": {k: audit[k] for k in
-                                ("max_percent", "baseline_nrmse", "layer_sw", "center_sw_rmse")},
+                                ("baseline_max_percent", "truth_lapse_max_percent",
+                                 "baseline_nrmse", "layer_sw", "center_sw_rmse",
+                                 "whole_sw_rmse")},
                       "round1": r1.get("layer_sw"), "bands": summary["bands"]},
                      indent=2), flush=True)
     print("Wrote", out, flush=True)
