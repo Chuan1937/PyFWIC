@@ -1,0 +1,3910 @@
+{
+  "experiment": "Mardan et al. (2023) Monitoring fluid saturation in reservoirs using time-lapse FWI: Figs. 2-14 reproduction",
+  "branch": "reproduce/monitoring-2023",
+  "code_commit": "d3a1d4e7057dee96f3d2ee4acd883b614336599c",
+  "device": {
+    "opencl": "0:1",
+    "name": "NVIDIA A10",
+    "global_memory_GB": 22.1,
+    "note": "single A10, serial; OpenCL device 0:0 was left to other users"
+  },
+  "generated_at": "2026-12-23T15:22:51+08:00",
+  "phase_wall_clock": {
+    "first_full_pass": {
+      "start": "2026-12-22T23:44:11+08:00",
+      "end": "2026-12-23T04:55:21+08:00",
+      "note": "single GPU; stop/resume with band checkpoints; ended with 37/49 calibrated trials ok and marmousi done"
+    },
+    "calibration_rerun_final": {
+      "start": "2026-12-23T13:34:08+08:00",
+      "end": "2026-12-23T14:38:52+08:00",
+      "note": "after the non-finite step fix; 49/49 trials ok"
+    }
+  },
+  "layered_calibration": {
+    "trials_total": 49,
+    "trials_succeeded": 49,
+    "trials_failed": 0,
+    "selected": {
+      "trial": 1,
+      "params": {
+        "xi": 0.1,
+        "beta": 1,
+        "tikhonov_x": 0.01
+      },
+      "score": 0.482531
+    },
+    "scoring": "0.5*(mean(baseline_nrmse over 6 PCS outputs) + mean(sw RMSE of DV/PCS over outside+reservoir)/0.125); lower is better",
+    "total_optimization_seconds": 20809.6,
+    "rejected_nonfinite_steps_total": 43,
+    "rejected_steps_by_trial": {
+      "25": 1,
+      "26": 7,
+      "28": 6,
+      "29": 2,
+      "31": 3,
+      "32": 10,
+      "37": 9,
+      "43": 4,
+      "44": 1
+    },
+    "initial_attempt_failures": [
+      {
+        "trial": 14,
+        "params": [
+          1,
+          1,
+          1
+        ],
+        "error": "dv_baseline 25 Hz 的目标函数或梯度非有限"
+      },
+      {
+        "trial": 25,
+        "params": [
+          10,
+          1,
+          0.01
+        ],
+        "error": "dv_baseline 20 Hz 的目标函数或梯度非有限"
+      },
+      {
+        "trial": 26,
+        "params": [
+          10,
+          1,
+          1
+        ],
+        "error": "dv_baseline 10 Hz 的目标函数或梯度非有限"
+      },
+      {
+        "trial": 28,
+        "params": [
+          10,
+          10,
+          0.01
+        ],
+        "error": "dv_baseline 10 Hz 的目标函数或梯度非有限"
+      },
+      {
+        "trial": 29,
+        "params": [
+          10,
+          10,
+          1
+        ],
+        "error": "dv_baseline 10 Hz 的目标函数或梯度非有限"
+      },
+      {
+        "trial": 31,
+        "params": [
+          10,
+          100,
+          0.01
+        ],
+        "error": "dv_baseline 55 Hz 的目标函数或梯度非有限"
+      },
+      {
+        "trial": 32,
+        "params": [
+          10,
+          100,
+          1
+        ],
+        "error": "dv_baseline 40 Hz 的目标函数或梯度非有限"
+      },
+      {
+        "trial": 37,
+        "params": [
+          100,
+          1,
+          0.01
+        ],
+        "error": "dv_baseline 35 Hz 的目标函数或梯度非有限"
+      },
+      {
+        "trial": 38,
+        "params": [
+          100,
+          1,
+          1
+        ],
+        "error": "dv_baseline 10 Hz 的目标函数或梯度非有限"
+      },
+      {
+        "trial": 40,
+        "params": [
+          100,
+          10,
+          0.01
+        ],
+        "error": "dv_sim 20 Hz 的目标函数或梯度非有限"
+      },
+      {
+        "trial": 43,
+        "params": [
+          100,
+          100,
+          0.01
+        ],
+        "error": "dv_sim 40 Hz 的目标函数或梯度非有限"
+      },
+      {
+        "trial": 44,
+        "params": [
+          100,
+          100,
+          1
+        ],
+        "error": "dv_sim 10 Hz 的目标函数或梯度非有限"
+      }
+    ],
+    "initial_attempt_note": "without the invert.py non-finite step fix, 12/49 trials aborted with FloatingPointError when the model reached lambda<0 (vp^2<2*vs^2); see readme",
+    "trials": [
+      {
+        "trial": 0,
+        "params": {
+          "xi": 1,
+          "beta": 1,
+          "tikhonov_x": 0
+        },
+        "score": 0.526102,
+        "status": "ok",
+        "optimization_seconds": 459.2,
+        "iterations": 240,
+        "evaluations": 270,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 76.267349,
+            "objective_initial": 0.039319,
+            "objective_final": 0.038009,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 154.803293,
+            "objective_initial": 0.019316,
+            "objective_final": 0.030499,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 77.867393,
+            "objective_initial": 0.039319,
+            "objective_final": 0.03123,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 150.218132,
+            "objective_initial": 0.01088,
+            "objective_final": 0.026968,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 1,
+        "params": {
+          "xi": 0.1,
+          "beta": 1,
+          "tikhonov_x": 0.01
+        },
+        "score": 0.482531,
+        "status": "ok",
+        "optimization_seconds": 426.2,
+        "iterations": 240,
+        "evaluations": 272,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 76.544362,
+            "objective_initial": 0.039319,
+            "objective_final": 0.031759,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 149.625101,
+            "objective_initial": 0.012509,
+            "objective_final": 0.027037,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 67.936485,
+            "objective_initial": 0.039319,
+            "objective_final": 0.030277,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 132.093249,
+            "objective_initial": 0.010891,
+            "objective_final": 0.025917,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 2,
+        "params": {
+          "xi": 0.1,
+          "beta": 1,
+          "tikhonov_x": 1
+        },
+        "score": 0.489618,
+        "status": "ok",
+        "optimization_seconds": 468.8,
+        "iterations": 240,
+        "evaluations": 269,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 70.864154,
+            "objective_initial": 0.039319,
+            "objective_final": 0.032394,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 149.539467,
+            "objective_initial": 0.012681,
+            "objective_final": 0.026489,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 94.341997,
+            "objective_initial": 0.039319,
+            "objective_final": 0.030084,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 154.007025,
+            "objective_initial": 0.011317,
+            "objective_final": 0.026946,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 3,
+        "params": {
+          "xi": 0.1,
+          "beta": 1,
+          "tikhonov_x": 100
+        },
+        "score": 0.550538,
+        "status": "ok",
+        "optimization_seconds": 401.0,
+        "iterations": 240,
+        "evaluations": 270,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 68.018911,
+            "objective_initial": 0.039319,
+            "objective_final": 0.031865,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 136.861037,
+            "objective_initial": 0.012855,
+            "objective_final": 0.018957,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 65.753688,
+            "objective_initial": 0.039319,
+            "objective_final": 0.030053,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 130.386487,
+            "objective_initial": 0.009678,
+            "objective_final": 0.027218,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 4,
+        "params": {
+          "xi": 0.1,
+          "beta": 10,
+          "tikhonov_x": 0.01
+        },
+        "score": 0.491415,
+        "status": "ok",
+        "optimization_seconds": 442.5,
+        "iterations": 240,
+        "evaluations": 264,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 71.137725,
+            "objective_initial": 0.039319,
+            "objective_final": 0.033953,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 156.413383,
+            "objective_initial": 0.012993,
+            "objective_final": 0.030102,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 78.174022,
+            "objective_initial": 0.039319,
+            "objective_final": 0.030055,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 136.811088,
+            "objective_initial": 0.010781,
+            "objective_final": 0.026859,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 5,
+        "params": {
+          "xi": 0.1,
+          "beta": 10,
+          "tikhonov_x": 1
+        },
+        "score": 0.491493,
+        "status": "ok",
+        "optimization_seconds": 396.1,
+        "iterations": 240,
+        "evaluations": 267,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 65.157409,
+            "objective_initial": 0.039319,
+            "objective_final": 0.034202,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 135.222411,
+            "objective_initial": 0.013346,
+            "objective_final": 0.030442,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 67.478909,
+            "objective_initial": 0.039319,
+            "objective_final": 0.030249,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 128.244583,
+            "objective_initial": 0.011751,
+            "objective_final": 0.028603,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 6,
+        "params": {
+          "xi": 0.1,
+          "beta": 10,
+          "tikhonov_x": 100
+        },
+        "score": 0.564977,
+        "status": "ok",
+        "optimization_seconds": 433.1,
+        "iterations": 240,
+        "evaluations": 272,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 73.317872,
+            "objective_initial": 0.039319,
+            "objective_final": 0.040565,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 146.125258,
+            "objective_initial": 0.016622,
+            "objective_final": 0.03053,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 70,
+            "seconds": 73.055864,
+            "objective_initial": 0.039319,
+            "objective_final": 0.035458,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 140.650979,
+            "objective_initial": 0.012404,
+            "objective_final": 0.033332,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 7,
+        "params": {
+          "xi": 0.1,
+          "beta": 100,
+          "tikhonov_x": 0.01
+        },
+        "score": 0.624058,
+        "status": "ok",
+        "optimization_seconds": 393.0,
+        "iterations": 240,
+        "evaluations": 265,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 65.448608,
+            "objective_initial": 0.039319,
+            "objective_final": 0.049623,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 133.214769,
+            "objective_initial": 0.016117,
+            "objective_final": 0.044321,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 65.743657,
+            "objective_initial": 0.039319,
+            "objective_final": 0.031404,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 128.567349,
+            "objective_initial": 0.011665,
+            "objective_final": 0.031535,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 8,
+        "params": {
+          "xi": 0.1,
+          "beta": 100,
+          "tikhonov_x": 1
+        },
+        "score": 0.611815,
+        "status": "ok",
+        "optimization_seconds": 499.0,
+        "iterations": 240,
+        "evaluations": 268,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 82.654166,
+            "objective_initial": 0.039319,
+            "objective_final": 0.049401,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 167.342899,
+            "objective_initial": 0.016224,
+            "objective_final": 0.044479,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 90.219834,
+            "objective_initial": 0.039319,
+            "objective_final": 0.030582,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 158.750745,
+            "objective_initial": 0.011853,
+            "objective_final": 0.031019,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 9,
+        "params": {
+          "xi": 0.1,
+          "beta": 100,
+          "tikhonov_x": 100
+        },
+        "score": 0.674528,
+        "status": "ok",
+        "optimization_seconds": 403.4,
+        "iterations": 240,
+        "evaluations": 271,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 65.340199,
+            "objective_initial": 0.039319,
+            "objective_final": 0.068448,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 133.52475,
+            "objective_initial": 0.028131,
+            "objective_final": 0.059854,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 67.767579,
+            "objective_initial": 0.039319,
+            "objective_final": 0.048165,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 70,
+            "seconds": 136.774941,
+            "objective_initial": 0.021061,
+            "objective_final": 0.047302,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 10,
+        "params": {
+          "xi": 0.1,
+          "beta": 1000,
+          "tikhonov_x": 0.01
+        },
+        "score": 0.875252,
+        "status": "ok",
+        "optimization_seconds": 481.2,
+        "iterations": 240,
+        "evaluations": 271,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 77.302208,
+            "objective_initial": 0.039319,
+            "objective_final": 0.08663,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 157.620545,
+            "objective_initial": 0.028964,
+            "objective_final": 0.075457,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 70,
+            "seconds": 83.201739,
+            "objective_initial": 0.039319,
+            "objective_final": 0.040939,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 163.073923,
+            "objective_initial": 0.015115,
+            "objective_final": 0.041921,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 11,
+        "params": {
+          "xi": 0.1,
+          "beta": 1000,
+          "tikhonov_x": 1
+        },
+        "score": 0.773871,
+        "status": "ok",
+        "optimization_seconds": 395.5,
+        "iterations": 240,
+        "evaluations": 268,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 67.329111,
+            "objective_initial": 0.039319,
+            "objective_final": 0.089267,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 133.060169,
+            "objective_initial": 0.030887,
+            "objective_final": 0.076218,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 67.242425,
+            "objective_initial": 0.039319,
+            "objective_final": 0.039613,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 127.838967,
+            "objective_initial": 0.015784,
+            "objective_final": 0.040807,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 12,
+        "params": {
+          "xi": 0.1,
+          "beta": 1000,
+          "tikhonov_x": 100
+        },
+        "score": 0.742205,
+        "status": "ok",
+        "optimization_seconds": 512.9,
+        "iterations": 240,
+        "evaluations": 289,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 73,
+            "seconds": 87.549885,
+            "objective_initial": 0.039319,
+            "objective_final": 0.11462,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 72,
+            "seconds": 170.543871,
+            "objective_initial": 0.035689,
+            "objective_final": 0.102929,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 72,
+            "seconds": 92.838088,
+            "objective_initial": 0.039319,
+            "objective_final": 0.064121,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 72,
+            "seconds": 161.975686,
+            "objective_initial": 0.035242,
+            "objective_final": 0.068606,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 13,
+        "params": {
+          "xi": 1,
+          "beta": 1,
+          "tikhonov_x": 0.01
+        },
+        "score": 0.520062,
+        "status": "ok",
+        "optimization_seconds": 433.4,
+        "iterations": 240,
+        "evaluations": 274,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 70,
+            "seconds": 70.904548,
+            "objective_initial": 0.039319,
+            "objective_final": 0.038304,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 153.509102,
+            "objective_initial": 0.018998,
+            "objective_final": 0.031151,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 69.894857,
+            "objective_initial": 0.039319,
+            "objective_final": 0.030909,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 139.076293,
+            "objective_initial": 0.0108,
+            "objective_final": 0.026761,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 14,
+        "params": {
+          "xi": 1,
+          "beta": 1,
+          "tikhonov_x": 1
+        },
+        "score": 0.521114,
+        "status": "ok",
+        "optimization_seconds": 406.1,
+        "iterations": 240,
+        "evaluations": 273,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 68.407687,
+            "objective_initial": 0.039319,
+            "objective_final": 0.038576,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 136.140013,
+            "objective_initial": 0.019786,
+            "objective_final": 0.031054,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 66.905197,
+            "objective_initial": 0.039319,
+            "objective_final": 0.031711,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 134.635417,
+            "objective_initial": 0.011323,
+            "objective_final": 0.028468,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 15,
+        "params": {
+          "xi": 1,
+          "beta": 1,
+          "tikhonov_x": 100
+        },
+        "score": 0.560926,
+        "status": "ok",
+        "optimization_seconds": 402.5,
+        "iterations": 240,
+        "evaluations": 271,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 68.808578,
+            "objective_initial": 0.039319,
+            "objective_final": 0.03223,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 135.073679,
+            "objective_initial": 0.015457,
+            "objective_final": 0.022796,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 67.937616,
+            "objective_initial": 0.039319,
+            "objective_final": 0.029923,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 130.684468,
+            "objective_initial": 0.009446,
+            "objective_final": 0.026959,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 16,
+        "params": {
+          "xi": 1,
+          "beta": 10,
+          "tikhonov_x": 0.01
+        },
+        "score": 0.521108,
+        "status": "ok",
+        "optimization_seconds": 444.0,
+        "iterations": 240,
+        "evaluations": 271,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 73.489125,
+            "objective_initial": 0.039319,
+            "objective_final": 0.037817,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 144.928519,
+            "objective_initial": 0.018602,
+            "objective_final": 0.03164,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 76.90172,
+            "objective_initial": 0.039319,
+            "objective_final": 0.030855,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 148.701649,
+            "objective_initial": 0.010902,
+            "objective_final": 0.027554,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 17,
+        "params": {
+          "xi": 1,
+          "beta": 10,
+          "tikhonov_x": 1
+        },
+        "score": 0.52329,
+        "status": "ok",
+        "optimization_seconds": 401.6,
+        "iterations": 240,
+        "evaluations": 270,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 66.289995,
+            "objective_initial": 0.039319,
+            "objective_final": 0.038975,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 133.210718,
+            "objective_initial": 0.022233,
+            "objective_final": 0.032624,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 65.849961,
+            "objective_initial": 0.039319,
+            "objective_final": 0.031604,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 70,
+            "seconds": 136.283707,
+            "objective_initial": 0.011908,
+            "objective_final": 0.029466,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 18,
+        "params": {
+          "xi": 1,
+          "beta": 10,
+          "tikhonov_x": 100
+        },
+        "score": 0.573789,
+        "status": "ok",
+        "optimization_seconds": 429.1,
+        "iterations": 240,
+        "evaluations": 271,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 78.236241,
+            "objective_initial": 0.039319,
+            "objective_final": 0.040235,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 147.282393,
+            "objective_initial": 0.016835,
+            "objective_final": 0.031162,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 70.700883,
+            "objective_initial": 0.039319,
+            "objective_final": 0.035489,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 132.881325,
+            "objective_initial": 0.012263,
+            "objective_final": 0.033269,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 19,
+        "params": {
+          "xi": 1,
+          "beta": 100,
+          "tikhonov_x": 0.01
+        },
+        "score": 0.63456,
+        "status": "ok",
+        "optimization_seconds": 398.2,
+        "iterations": 240,
+        "evaluations": 268,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 65.170465,
+            "objective_initial": 0.039319,
+            "objective_final": 0.047792,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 135.121427,
+            "objective_initial": 0.018773,
+            "objective_final": 0.042906,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 65.832076,
+            "objective_initial": 0.039319,
+            "objective_final": 0.031335,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 132.055517,
+            "objective_initial": 0.01163,
+            "objective_final": 0.031397,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 20,
+        "params": {
+          "xi": 1,
+          "beta": 100,
+          "tikhonov_x": 1
+        },
+        "score": 0.65608,
+        "status": "ok",
+        "optimization_seconds": 402.0,
+        "iterations": 240,
+        "evaluations": 267,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 66.233773,
+            "objective_initial": 0.039319,
+            "objective_final": 0.048109,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 135.010492,
+            "objective_initial": 0.019015,
+            "objective_final": 0.043597,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 66.614954,
+            "objective_initial": 0.039319,
+            "objective_final": 0.03089,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 134.179249,
+            "objective_initial": 0.011895,
+            "objective_final": 0.031237,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 21,
+        "params": {
+          "xi": 1,
+          "beta": 100,
+          "tikhonov_x": 100
+        },
+        "score": 0.668271,
+        "status": "ok",
+        "optimization_seconds": 403.2,
+        "iterations": 240,
+        "evaluations": 271,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 65.468844,
+            "objective_initial": 0.039319,
+            "objective_final": 0.068069,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 133.322836,
+            "objective_initial": 0.028281,
+            "objective_final": 0.059401,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 67.749735,
+            "objective_initial": 0.039319,
+            "objective_final": 0.048288,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 70,
+            "seconds": 136.689795,
+            "objective_initial": 0.020984,
+            "objective_final": 0.047209,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 22,
+        "params": {
+          "xi": 1,
+          "beta": 1000,
+          "tikhonov_x": 0.01
+        },
+        "score": 0.827214,
+        "status": "ok",
+        "optimization_seconds": 404.1,
+        "iterations": 240,
+        "evaluations": 271,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 68.247757,
+            "objective_initial": 0.039319,
+            "objective_final": 0.085934,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 135.139021,
+            "objective_initial": 0.028966,
+            "objective_final": 0.07454,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 71,
+            "seconds": 70.477459,
+            "objective_initial": 0.039319,
+            "objective_final": 0.040827,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 130.278526,
+            "objective_initial": 0.015009,
+            "objective_final": 0.042014,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 23,
+        "params": {
+          "xi": 1,
+          "beta": 1000,
+          "tikhonov_x": 1
+        },
+        "score": 0.757441,
+        "status": "ok",
+        "optimization_seconds": 400.4,
+        "iterations": 240,
+        "evaluations": 269,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 66.301179,
+            "objective_initial": 0.039319,
+            "objective_final": 0.088303,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 133.614843,
+            "objective_initial": 0.030623,
+            "objective_final": 0.074777,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 65.927181,
+            "objective_initial": 0.039319,
+            "objective_final": 0.039765,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 134.524532,
+            "objective_initial": 0.015787,
+            "objective_final": 0.040965,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 24,
+        "params": {
+          "xi": 1,
+          "beta": 1000,
+          "tikhonov_x": 100
+        },
+        "score": 0.743376,
+        "status": "ok",
+        "optimization_seconds": 434.9,
+        "iterations": 240,
+        "evaluations": 289,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 73,
+            "seconds": 73.207629,
+            "objective_initial": 0.039319,
+            "objective_final": 0.114048,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 72,
+            "seconds": 147.396994,
+            "objective_initial": 0.035704,
+            "objective_final": 0.101864,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 72,
+            "seconds": 72.366457,
+            "objective_initial": 0.039319,
+            "objective_final": 0.063153,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 72,
+            "seconds": 141.892368,
+            "objective_initial": 0.034438,
+            "objective_final": 0.06749,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 25,
+        "params": {
+          "xi": 10,
+          "beta": 1,
+          "tikhonov_x": 0.01
+        },
+        "score": 0.559997,
+        "status": "ok",
+        "optimization_seconds": 400.1,
+        "iterations": 240,
+        "evaluations": 276,
+        "rejected_nonfinite_steps": 1,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 73,
+            "seconds": 71.811081,
+            "objective_initial": 0.039319,
+            "objective_final": 0.040938,
+            "rejected_steps": 1,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 132.543799,
+            "objective_initial": 0.020477,
+            "objective_final": 0.035596,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 66.366965,
+            "objective_initial": 0.039319,
+            "objective_final": 0.033988,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 129.407608,
+            "objective_initial": 0.01086,
+            "objective_final": 0.029129,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 26,
+        "params": {
+          "xi": 10,
+          "beta": 1,
+          "tikhonov_x": 1
+        },
+        "score": 0.558705,
+        "status": "ok",
+        "optimization_seconds": 447.7,
+        "iterations": 240,
+        "evaluations": 311,
+        "rejected_nonfinite_steps": 7,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 105,
+            "seconds": 103.774507,
+            "objective_initial": 0.039319,
+            "objective_final": 0.044093,
+            "rejected_steps": 7,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 70,
+            "seconds": 142.199307,
+            "objective_initial": 0.018849,
+            "objective_final": 0.038298,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 65.181654,
+            "objective_initial": 0.039319,
+            "objective_final": 0.033631,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 70,
+            "seconds": 136.517601,
+            "objective_initial": 0.011141,
+            "objective_final": 0.029855,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 27,
+        "params": {
+          "xi": 10,
+          "beta": 1,
+          "tikhonov_x": 100
+        },
+        "score": 0.579104,
+        "status": "ok",
+        "optimization_seconds": 403.5,
+        "iterations": 240,
+        "evaluations": 272,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 67.247345,
+            "objective_initial": 0.039319,
+            "objective_final": 0.040827,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 135.055124,
+            "objective_initial": 0.018939,
+            "objective_final": 0.035169,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 68.638575,
+            "objective_initial": 0.039319,
+            "objective_final": 0.037027,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 132.537853,
+            "objective_initial": 0.011236,
+            "objective_final": 0.033762,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 28,
+        "params": {
+          "xi": 10,
+          "beta": 10,
+          "tikhonov_x": 0.01
+        },
+        "score": 0.547021,
+        "status": "ok",
+        "optimization_seconds": 455.4,
+        "iterations": 240,
+        "evaluations": 325,
+        "rejected_nonfinite_steps": 6,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 121,
+            "seconds": 118.927286,
+            "objective_initial": 0.039319,
+            "objective_final": 0.046334,
+            "rejected_steps": 6,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 70,
+            "seconds": 141.487642,
+            "objective_initial": 0.017929,
+            "objective_final": 0.038661,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 65.437248,
+            "objective_initial": 0.039319,
+            "objective_final": 0.033703,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 129.500868,
+            "objective_initial": 0.011292,
+            "objective_final": 0.029887,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 29,
+        "params": {
+          "xi": 10,
+          "beta": 10,
+          "tikhonov_x": 1
+        },
+        "score": 0.536657,
+        "status": "ok",
+        "optimization_seconds": 412.1,
+        "iterations": 240,
+        "evaluations": 285,
+        "rejected_nonfinite_steps": 2,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 80,
+            "seconds": 78.420813,
+            "objective_initial": 0.039319,
+            "objective_final": 0.044926,
+            "rejected_steps": 2,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 134.103797,
+            "objective_initial": 0.020461,
+            "objective_final": 0.039072,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 66.22254,
+            "objective_initial": 0.039319,
+            "objective_final": 0.033796,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 133.335758,
+            "objective_initial": 0.011862,
+            "objective_final": 0.031267,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 30,
+        "params": {
+          "xi": 10,
+          "beta": 10,
+          "tikhonov_x": 100
+        },
+        "score": 0.592066,
+        "status": "ok",
+        "optimization_seconds": 409.3,
+        "iterations": 240,
+        "evaluations": 268,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 66.892119,
+            "objective_initial": 0.039319,
+            "objective_final": 0.04159,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 135.566289,
+            "objective_initial": 0.019149,
+            "objective_final": 0.035882,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 68.938933,
+            "objective_initial": 0.039319,
+            "objective_final": 0.037464,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 137.928023,
+            "objective_initial": 0.012928,
+            "objective_final": 0.034934,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 31,
+        "params": {
+          "xi": 10,
+          "beta": 100,
+          "tikhonov_x": 0.01
+        },
+        "score": 0.603739,
+        "status": "ok",
+        "optimization_seconds": 413.2,
+        "iterations": 240,
+        "evaluations": 282,
+        "rejected_nonfinite_steps": 3,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 73,
+            "seconds": 72.153143,
+            "objective_initial": 0.039319,
+            "objective_final": 0.054975,
+            "rejected_steps": 1,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 75,
+            "seconds": 146.258948,
+            "objective_initial": 0.023764,
+            "objective_final": 0.047369,
+            "rejected_steps": 2,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 65.309274,
+            "objective_initial": 0.039319,
+            "objective_final": 0.032071,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 129.516538,
+            "objective_initial": 0.011474,
+            "objective_final": 0.032039,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 32,
+        "params": {
+          "xi": 10,
+          "beta": 100,
+          "tikhonov_x": 1
+        },
+        "score": 0.619503,
+        "status": "ok",
+        "optimization_seconds": 527.5,
+        "iterations": 223,
+        "evaluations": 337,
+        "rejected_nonfinite_steps": 10,
+        "bands_converged_early": 2,
+        "bands_iteration_limit": 22,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 52,
+            "evaluations": 72,
+            "seconds": 79.897063,
+            "objective_initial": 0.039319,
+            "objective_final": 0.061499,
+            "rejected_steps": 2,
+            "bands_converged_early": 1,
+            "bands_iteration_limit": 5
+          },
+          "dv_sim": {
+            "iterations": 51,
+            "evaluations": 127,
+            "seconds": 247.629495,
+            "objective_initial": 0.022713,
+            "objective_final": 0.059899,
+            "rejected_steps": 8,
+            "bands_converged_early": 1,
+            "bands_iteration_limit": 5
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 70,
+            "seconds": 68.467368,
+            "objective_initial": 0.039319,
+            "objective_final": 0.031451,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 131.537123,
+            "objective_initial": 0.011759,
+            "objective_final": 0.031626,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 33,
+        "params": {
+          "xi": 10,
+          "beta": 100,
+          "tikhonov_x": 100
+        },
+        "score": 0.635414,
+        "status": "ok",
+        "optimization_seconds": 403.2,
+        "iterations": 240,
+        "evaluations": 271,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 65.433195,
+            "objective_initial": 0.039319,
+            "objective_final": 0.067489,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 134.161804,
+            "objective_initial": 0.028832,
+            "objective_final": 0.058881,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 70,
+            "seconds": 68.821437,
+            "objective_initial": 0.039319,
+            "objective_final": 0.04681,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 134.805976,
+            "objective_initial": 0.020029,
+            "objective_final": 0.04529,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 34,
+        "params": {
+          "xi": 10,
+          "beta": 1000,
+          "tikhonov_x": 0.01
+        },
+        "score": 0.763846,
+        "status": "ok",
+        "optimization_seconds": 396.1,
+        "iterations": 240,
+        "evaluations": 269,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 67.088903,
+            "objective_initial": 0.039319,
+            "objective_final": 0.079968,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 133.240441,
+            "objective_initial": 0.025891,
+            "objective_final": 0.070474,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 67.481948,
+            "objective_initial": 0.039319,
+            "objective_final": 0.039474,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 128.242031,
+            "objective_initial": 0.014491,
+            "objective_final": 0.040832,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 35,
+        "params": {
+          "xi": 10,
+          "beta": 1000,
+          "tikhonov_x": 1
+        },
+        "score": 0.717059,
+        "status": "ok",
+        "optimization_seconds": 400.8,
+        "iterations": 240,
+        "evaluations": 270,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 67.48098,
+            "objective_initial": 0.039319,
+            "objective_final": 0.080558,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 135.506082,
+            "objective_initial": 0.027107,
+            "objective_final": 0.070036,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 66.944125,
+            "objective_initial": 0.039319,
+            "objective_final": 0.038567,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 130.851793,
+            "objective_initial": 0.014998,
+            "objective_final": 0.039902,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 36,
+        "params": {
+          "xi": 10,
+          "beta": 1000,
+          "tikhonov_x": 100
+        },
+        "score": 0.737989,
+        "status": "ok",
+        "optimization_seconds": 426.6,
+        "iterations": 240,
+        "evaluations": 288,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 73,
+            "seconds": 72.156838,
+            "objective_initial": 0.039319,
+            "objective_final": 0.11065,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 71,
+            "seconds": 143.467542,
+            "objective_initial": 0.037335,
+            "objective_final": 0.099072,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 72,
+            "seconds": 70.641825,
+            "objective_initial": 0.039319,
+            "objective_final": 0.060408,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 72,
+            "seconds": 140.367936,
+            "objective_initial": 0.032709,
+            "objective_final": 0.063657,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 37,
+        "params": {
+          "xi": 100,
+          "beta": 1,
+          "tikhonov_x": 0.01
+        },
+        "score": 0.617736,
+        "status": "ok",
+        "optimization_seconds": 463.4,
+        "iterations": 240,
+        "evaluations": 329,
+        "rejected_nonfinite_steps": 9,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 117,
+            "seconds": 115.041987,
+            "objective_initial": 0.039319,
+            "objective_final": 0.078305,
+            "rejected_steps": 9,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 77,
+            "seconds": 152.196022,
+            "objective_initial": 0.024673,
+            "objective_final": 0.065004,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 66.449092,
+            "objective_initial": 0.039319,
+            "objective_final": 0.045127,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 129.706835,
+            "objective_initial": 0.013146,
+            "objective_final": 0.039143,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 38,
+        "params": {
+          "xi": 100,
+          "beta": 1,
+          "tikhonov_x": 1
+        },
+        "score": 0.600678,
+        "status": "ok",
+        "optimization_seconds": 451.6,
+        "iterations": 240,
+        "evaluations": 275,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 71,
+            "seconds": 81.065298,
+            "objective_initial": 0.039319,
+            "objective_final": 0.068955,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 142.638487,
+            "objective_initial": 0.028412,
+            "objective_final": 0.06015,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 68.103159,
+            "objective_initial": 0.039319,
+            "objective_final": 0.046031,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 159.784803,
+            "objective_initial": 0.013206,
+            "objective_final": 0.040826,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 39,
+        "params": {
+          "xi": 100,
+          "beta": 1,
+          "tikhonov_x": 100
+        },
+        "score": 0.613776,
+        "status": "ok",
+        "optimization_seconds": 400.8,
+        "iterations": 240,
+        "evaluations": 268,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 68.149657,
+            "objective_initial": 0.039319,
+            "objective_final": 0.067995,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 135.634078,
+            "objective_initial": 0.027501,
+            "objective_final": 0.059716,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 65.714639,
+            "objective_initial": 0.039319,
+            "objective_final": 0.057236,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 131.327757,
+            "objective_initial": 0.017647,
+            "objective_final": 0.052853,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 40,
+        "params": {
+          "xi": 100,
+          "beta": 10,
+          "tikhonov_x": 0.01
+        },
+        "score": 0.626656,
+        "status": "ok",
+        "optimization_seconds": 401.4,
+        "iterations": 240,
+        "evaluations": 275,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 67.865019,
+            "objective_initial": 0.039319,
+            "objective_final": 0.065981,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 135.123178,
+            "objective_initial": 0.024598,
+            "objective_final": 0.056927,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 70,
+            "seconds": 68.570371,
+            "objective_initial": 0.039319,
+            "objective_final": 0.042434,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 129.851897,
+            "objective_initial": 0.012631,
+            "objective_final": 0.038591,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 41,
+        "params": {
+          "xi": 100,
+          "beta": 10,
+          "tikhonov_x": 1
+        },
+        "score": 0.599644,
+        "status": "ok",
+        "optimization_seconds": 401.3,
+        "iterations": 240,
+        "evaluations": 269,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 67.482975,
+            "objective_initial": 0.039319,
+            "objective_final": 0.063649,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 135.79437,
+            "objective_initial": 0.024763,
+            "objective_final": 0.057174,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 65.105613,
+            "objective_initial": 0.039319,
+            "objective_final": 0.04316,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 132.925972,
+            "objective_initial": 0.013104,
+            "objective_final": 0.039597,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 42,
+        "params": {
+          "xi": 100,
+          "beta": 10,
+          "tikhonov_x": 100
+        },
+        "score": 0.617653,
+        "status": "ok",
+        "optimization_seconds": 401.0,
+        "iterations": 240,
+        "evaluations": 270,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 68.134714,
+            "objective_initial": 0.039319,
+            "objective_final": 0.06754,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 133.446895,
+            "objective_initial": 0.026881,
+            "objective_final": 0.060619,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 64.836344,
+            "objective_initial": 0.039319,
+            "objective_final": 0.05483,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 134.575697,
+            "objective_initial": 0.019281,
+            "objective_final": 0.051642,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 43,
+        "params": {
+          "xi": 100,
+          "beta": 100,
+          "tikhonov_x": 0.01
+        },
+        "score": 0.658542,
+        "status": "ok",
+        "optimization_seconds": 458.7,
+        "iterations": 240,
+        "evaluations": 300,
+        "rejected_nonfinite_steps": 4,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 65.335567,
+            "objective_initial": 0.039319,
+            "objective_final": 0.067139,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 100,
+            "seconds": 198.279147,
+            "objective_initial": 0.025547,
+            "objective_final": 0.063578,
+            "rejected_steps": 4,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 65.446388,
+            "objective_initial": 0.039319,
+            "objective_final": 0.037228,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 129.67133,
+            "objective_initial": 0.012624,
+            "objective_final": 0.037106,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 44,
+        "params": {
+          "xi": 100,
+          "beta": 100,
+          "tikhonov_x": 1
+        },
+        "score": 0.636253,
+        "status": "ok",
+        "optimization_seconds": 419.0,
+        "iterations": 240,
+        "evaluations": 280,
+        "rejected_nonfinite_steps": 1,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 64.967794,
+            "objective_initial": 0.039319,
+            "objective_final": 0.064215,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 76,
+            "seconds": 152.593996,
+            "objective_initial": 0.026742,
+            "objective_final": 0.058526,
+            "rejected_steps": 1,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 67.471066,
+            "objective_initial": 0.039319,
+            "objective_final": 0.037578,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 133.958902,
+            "objective_initial": 0.013519,
+            "objective_final": 0.037482,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 45,
+        "params": {
+          "xi": 100,
+          "beta": 100,
+          "tikhonov_x": 100
+        },
+        "score": 0.669568,
+        "status": "ok",
+        "optimization_seconds": 409.9,
+        "iterations": 240,
+        "evaluations": 274,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 67.224525,
+            "objective_initial": 0.039319,
+            "objective_final": 0.071099,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 138.07958,
+            "objective_initial": 0.028975,
+            "objective_final": 0.062246,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 65.888293,
+            "objective_initial": 0.039319,
+            "objective_final": 0.048241,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 71,
+            "seconds": 138.74623,
+            "objective_initial": 0.020335,
+            "objective_final": 0.047231,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 46,
+        "params": {
+          "xi": 100,
+          "beta": 1000,
+          "tikhonov_x": 0.01
+        },
+        "score": 0.690215,
+        "status": "ok",
+        "optimization_seconds": 403.8,
+        "iterations": 240,
+        "evaluations": 271,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 68.13177,
+            "objective_initial": 0.039319,
+            "objective_final": 0.079773,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 133.455369,
+            "objective_initial": 0.025031,
+            "objective_final": 0.073616,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 70,
+            "seconds": 69.532343,
+            "objective_initial": 0.039319,
+            "objective_final": 0.039979,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 132.694823,
+            "objective_initial": 0.014805,
+            "objective_final": 0.041226,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 47,
+        "params": {
+          "xi": 100,
+          "beta": 1000,
+          "tikhonov_x": 1
+        },
+        "score": 0.672483,
+        "status": "ok",
+        "optimization_seconds": 399.6,
+        "iterations": 240,
+        "evaluations": 270,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 68,
+            "seconds": 67.478555,
+            "objective_initial": 0.039319,
+            "objective_final": 0.080104,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 66,
+            "seconds": 133.616578,
+            "objective_initial": 0.027028,
+            "objective_final": 0.073352,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 69,
+            "seconds": 67.86875,
+            "objective_initial": 0.039319,
+            "objective_final": 0.04076,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 67,
+            "seconds": 130.680531,
+            "objective_initial": 0.015943,
+            "objective_final": 0.041791,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      },
+      {
+        "trial": 48,
+        "params": {
+          "xi": 100,
+          "beta": 1000,
+          "tikhonov_x": 100
+        },
+        "score": 0.699287,
+        "status": "ok",
+        "optimization_seconds": 432.2,
+        "iterations": 240,
+        "evaluations": 290,
+        "rejected_nonfinite_steps": 0,
+        "bands_converged_early": 0,
+        "bands_iteration_limit": 24,
+        "stages": {
+          "dv_baseline": {
+            "iterations": 60,
+            "evaluations": 74,
+            "seconds": 72.996649,
+            "objective_initial": 0.039319,
+            "objective_final": 0.107159,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "dv_sim": {
+            "iterations": 60,
+            "evaluations": 72,
+            "seconds": 145.552173,
+            "objective_initial": 0.042091,
+            "objective_final": 0.095325,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_baseline": {
+            "iterations": 60,
+            "evaluations": 72,
+            "seconds": 71.538399,
+            "objective_initial": 0.039319,
+            "objective_final": 0.059496,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          },
+          "pcs_sim": {
+            "iterations": 60,
+            "evaluations": 72,
+            "seconds": 142.158419,
+            "objective_initial": 0.031181,
+            "objective_final": 0.062087,
+            "rejected_steps": 0,
+            "bands_converged_early": 0,
+            "bands_iteration_limit": 6
+          }
+        }
+      }
+    ]
+  },
+  "marmousi": {
+    "params": {
+      "xi": 0.1,
+      "beta": 1,
+      "tikhonov_x": 0.01,
+      "sigmas": [
+        11,
+        5,
+        9,
+        14
+      ],
+      "commissioned_sigma": 11
+    },
+    "results": {
+      "11": {
+        "dv": {
+          "stages": {
+            "dv_baseline": {
+              "iterations": 60,
+              "evaluations": 68,
+              "seconds": 78.805438,
+              "objective_initial": 0.013721,
+              "objective_final": 0.002441,
+              "rejected_steps": 0,
+              "bands_converged_early": 0,
+              "bands_iteration_limit": 6
+            },
+            "dv_sim": {
+              "iterations": 60,
+              "evaluations": 69,
+              "seconds": 158.646986,
+              "objective_initial": 0.002647,
+              "objective_final": 0.002238,
+              "rejected_steps": 0,
+              "bands_converged_early": 0,
+              "bands_iteration_limit": 6
+            }
+          },
+          "optimization_seconds": 237.5,
+          "iterations": 120,
+          "evaluations": 137,
+          "rejected_nonfinite_steps": 0,
+          "bands_converged_early": 0,
+          "bands_iteration_limit": 12
+        },
+        "pcs": {
+          "stages": {
+            "pcs_baseline": {
+              "iterations": 60,
+              "evaluations": 82,
+              "seconds": 95.368864,
+              "objective_initial": 0.012398,
+              "objective_final": 0.002638,
+              "rejected_steps": 0,
+              "bands_converged_early": 0,
+              "bands_iteration_limit": 6
+            },
+            "pcs_sim": {
+              "iterations": 60,
+              "evaluations": 66,
+              "seconds": 151.183119,
+              "objective_initial": 0.001995,
+              "objective_final": 0.002567,
+              "rejected_steps": 0,
+              "bands_converged_early": 0,
+              "bands_iteration_limit": 6
+            }
+          },
+          "optimization_seconds": 246.6,
+          "iterations": 120,
+          "evaluations": 148,
+          "rejected_nonfinite_steps": 0,
+          "bands_converged_early": 0,
+          "bands_iteration_limit": 12
+        },
+        "combined": {
+          "columns": [
+            157,
+            79
+          ],
+          "max_percent": {
+            "phi": 0.0,
+            "cc": 0.0,
+            "sw": 39.99999761581421,
+            "vp": 3.706360429757657,
+            "vs": 3.046171870996732,
+            "rho": 5.824859902435944
+          },
+          "rmse": {
+            "DV": {
+              "phi": {
+                "all": 0.0,
+                "outside": 0.0,
+                "reservoir": 0.0,
+                "increase": 0.0,
+                "decrease": 0.0,
+                "line1": 0.0,
+                "line2": 0.0
+              },
+              "cc": {
+                "all": 0.0,
+                "outside": 0.0,
+                "reservoir": 0.0,
+                "increase": 0.0,
+                "decrease": 0.0,
+                "line1": 0.0,
+                "line2": 0.0
+              },
+              "sw": {
+                "all": 0.005832903832165626,
+                "outside": 0.003839618907055233,
+                "reservoir": 0.08594083396043166,
+                "increase": 0.11120340261660064,
+                "decrease": 0.08107222298608227,
+                "line1": 0.016678676599404536,
+                "line2": 0.014620248717707448
+              },
+              "vp": {
+                "all": 0.0023303155777158343,
+                "outside": 0.0020497318537611186,
+                "reservoir": 0.021772828109530684,
+                "increase": 0.02254940233211705,
+                "decrease": 0.021643394683227082,
+                "line1": 0.005841661602728406,
+                "line2": 0.006019255363773707
+              },
+              "vs": {
+                "all": 0.0012844695195130395,
+                "outside": 3.781483300808141e-05,
+                "reservoir": 0.025104242782570747,
+                "increase": 0.02463246648783051,
+                "decrease": 0.025180428130903335,
+                "line1": 0.004491555485695572,
+                "line2": 0.003527740937162106
+              },
+              "rho": {
+                "all": 0.0032228673364443376,
+                "outside": 0.0013866317914680386,
+                "reservoir": 0.05690247636413793,
+                "increase": 0.0630685580149792,
+                "decrease": 0.0558311392618361,
+                "line1": 0.009786885057339486,
+                "line2": 0.008597338824528603
+              }
+            },
+            "PCS": {
+              "phi": {
+                "all": 0.0,
+                "outside": 0.0,
+                "reservoir": 0.0,
+                "increase": 0.0,
+                "decrease": 0.0,
+                "line1": 0.0,
+                "line2": 0.0
+              },
+              "cc": {
+                "all": 0.0,
+                "outside": 0.0,
+                "reservoir": 0.0,
+                "increase": 0.0,
+                "decrease": 0.0,
+                "line1": 0.0,
+                "line2": 0.0
+              },
+              "sw": {
+                "all": 0.0067386829195266295,
+                "outside": 0.005667000469944551,
+                "reservoir": 0.07151912617664992,
+                "increase": 0.14274636972942173,
+                "decrease": 0.0512182125909647,
+                "line1": 0.013739631748009353,
+                "line2": 0.028917147767951384
+              },
+              "vp": {
+                "all": 0.002086378737282955,
+                "outside": 0.0016331419149447962,
+                "reservoir": 0.025439814844766876,
+                "increase": 0.05359522992531158,
+                "decrease": 0.016848610949938562,
+                "line1": 0.004214071330524033,
+                "line2": 0.00980433925329808
+              },
+              "vs": {
+                "all": 0.0007396219267263886,
+                "outside": 0.0005265966862231801,
+                "reservoir": 0.010168669352692799,
+                "increase": 0.0191057293335454,
+                "decrease": 0.007790199924233517,
+                "line1": 0.0017139535511923913,
+                "line2": 0.003120161220986534
+              },
+              "rho": {
+                "all": 0.0029448802778839433,
+                "outside": 0.0023558189778837293,
+                "reservoir": 0.034631008810491644,
+                "increase": 0.06294584149271754,
+                "decrease": 0.02735371267955747,
+                "line1": 0.006919738155644924,
+                "line2": 0.01138712259711395
+              }
+            }
+          }
+        }
+      },
+      "5": {
+        "dv": {
+          "stages": {
+            "dv_baseline": {
+              "iterations": 60,
+              "evaluations": 71,
+              "seconds": 82.673178,
+              "objective_initial": 0.004744,
+              "objective_final": 0.000521,
+              "rejected_steps": 0,
+              "bands_converged_early": 0,
+              "bands_iteration_limit": 6
+            },
+            "dv_sim": {
+              "iterations": 60,
+              "evaluations": 71,
+              "seconds": 163.698769,
+              "objective_initial": 0.001201,
+              "objective_final": 0.000428,
+              "rejected_steps": 0,
+              "bands_converged_early": 0,
+              "bands_iteration_limit": 6
+            }
+          },
+          "optimization_seconds": 246.4,
+          "iterations": 120,
+          "evaluations": 142,
+          "rejected_nonfinite_steps": 0,
+          "bands_converged_early": 0,
+          "bands_iteration_limit": 12
+        },
+        "pcs": {
+          "stages": {
+            "pcs_baseline": {
+              "iterations": 60,
+              "evaluations": 69,
+              "seconds": 80.699511,
+              "objective_initial": 0.004636,
+              "objective_final": 0.000397,
+              "rejected_steps": 0,
+              "bands_converged_early": 0,
+              "bands_iteration_limit": 6
+            },
+            "pcs_sim": {
+              "iterations": 60,
+              "evaluations": 66,
+              "seconds": 152.064398,
+              "objective_initial": 0.000844,
+              "objective_final": 0.000369,
+              "rejected_steps": 0,
+              "bands_converged_early": 0,
+              "bands_iteration_limit": 6
+            }
+          },
+          "optimization_seconds": 232.8,
+          "iterations": 120,
+          "evaluations": 135,
+          "rejected_nonfinite_steps": 0,
+          "bands_converged_early": 0,
+          "bands_iteration_limit": 12
+        },
+        "combined": {
+          "columns": [
+            157,
+            79
+          ],
+          "max_percent": {
+            "phi": 0.0,
+            "cc": 0.0,
+            "sw": 39.99999761581421,
+            "vp": 3.706360429757657,
+            "vs": 3.046171870996732,
+            "rho": 5.824859902435944
+          },
+          "rmse": {
+            "DV": {
+              "phi": {
+                "all": 0.0,
+                "outside": 0.0,
+                "reservoir": 0.0,
+                "increase": 0.0,
+                "decrease": 0.0,
+                "line1": 0.0,
+                "line2": 0.0
+              },
+              "cc": {
+                "all": 0.0,
+                "outside": 0.0,
+                "reservoir": 0.0,
+                "increase": 0.0,
+                "decrease": 0.0,
+                "line1": 0.0,
+                "line2": 0.0
+              },
+              "sw": {
+                "all": 0.005387062444210081,
+                "outside": 0.0031178979111593477,
+                "reservoir": 0.08595401523765064,
+                "increase": 0.10306663034823683,
+                "decrease": 0.08282504841363317,
+                "line1": 0.016281996145425137,
+                "line2": 0.014052910102058478
+              },
+              "vp": {
+                "all": 0.002185036006611832,
+                "outside": 0.0018635657673219614,
+                "reservoir": 0.022384342333547587,
+                "increase": 0.018169523175782864,
+                "decrease": 0.022999244875682244,
+                "line1": 0.005703886413895886,
+                "line2": 0.005577878011793501
+              },
+              "vs": {
+                "all": 0.0012828357136040714,
+                "outside": 3.539498286457269e-05,
+                "reservoir": 0.025073630431613484,
+                "increase": 0.024572579482110314,
+                "decrease": 0.02515448694221111,
+                "line1": 0.0044854494031724935,
+                "line2": 0.0035161995800537887
+              },
+              "rho": {
+                "all": 0.00314932468900081,
+                "outside": 0.001346671323574818,
+                "reservoir": 0.055681027690651606,
+                "increase": 0.06114370240279722,
+                "decrease": 0.054737417974453396,
+                "line1": 0.009647679532723554,
+                "line2": 0.00822524642962947
+              }
+            },
+            "PCS": {
+              "phi": {
+                "all": 0.0,
+                "outside": 0.0,
+                "reservoir": 0.0,
+                "increase": 0.0,
+                "decrease": 0.0,
+                "line1": 0.0,
+                "line2": 0.0
+              },
+              "cc": {
+                "all": 0.0,
+                "outside": 0.0,
+                "reservoir": 0.0,
+                "increase": 0.0,
+                "decrease": 0.0,
+                "line1": 0.0,
+                "line2": 0.0
+              },
+              "sw": {
+                "all": 0.005653189751241254,
+                "outside": 0.004606574309661057,
+                "reservoir": 0.06423813497673227,
+                "increase": 0.12273718974159666,
+                "decrease": 0.04838141893207117,
+                "line1": 0.011821978334557294,
+                "line2": 0.024839237393850584
+              },
+              "vp": {
+                "all": 0.0017792092622041348,
+                "outside": 0.0013161870662432463,
+                "reservoir": 0.023445288696586342,
+                "increase": 0.04846078542637206,
+                "decrease": 0.016000170435731858,
+                "line1": 0.0036804357987410973,
+                "line2": 0.00860955288621812
+              },
+              "vs": {
+                "all": 0.0006447044488883885,
+                "outside": 0.00042898465536709917,
+                "reservoir": 0.009419898015550045,
+                "increase": 0.016939038802199716,
+                "decrease": 0.007508385784278624,
+                "line1": 0.0015456909780696506,
+                "line2": 0.002741655445784503
+              },
+              "rho": {
+                "all": 0.002491341520030974,
+                "outside": 0.0019092591502798573,
+                "reservoir": 0.0313520617895274,
+                "increase": 0.05282295744942151,
+                "decrease": 0.026227471460855873,
+                "line1": 0.005961246676200986,
+                "line2": 0.009727053795360877
+              }
+            }
+          }
+        }
+      },
+      "9": {
+        "dv": {
+          "stages": {
+            "dv_baseline": {
+              "iterations": 60,
+              "evaluations": 69,
+              "seconds": 80.348493,
+              "objective_initial": 0.010073,
+              "objective_final": 0.001374,
+              "rejected_steps": 0,
+              "bands_converged_early": 0,
+              "bands_iteration_limit": 6
+            },
+            "dv_sim": {
+              "iterations": 60,
+              "evaluations": 68,
+              "seconds": 156.400465,
+              "objective_initial": 0.002073,
+              "objective_final": 0.001223,
+              "rejected_steps": 0,
+              "bands_converged_early": 0,
+              "bands_iteration_limit": 6
+            }
+          },
+          "optimization_seconds": 236.7,
+          "iterations": 120,
+          "evaluations": 137,
+          "rejected_nonfinite_steps": 0,
+          "bands_converged_early": 0,
+          "bands_iteration_limit": 12
+        },
+        "pcs": {
+          "stages": {
+            "pcs_baseline": {
+              "iterations": 60,
+              "evaluations": 68,
+              "seconds": 79.018479,
+              "objective_initial": 0.009294,
+              "objective_final": 0.001308,
+              "rejected_steps": 0,
+              "bands_converged_early": 0,
+              "bands_iteration_limit": 6
+            },
+            "pcs_sim": {
+              "iterations": 60,
+              "evaluations": 66,
+              "seconds": 151.901418,
+              "objective_initial": 0.001425,
+              "objective_final": 0.00126,
+              "rejected_steps": 0,
+              "bands_converged_early": 0,
+              "bands_iteration_limit": 6
+            }
+          },
+          "optimization_seconds": 230.9,
+          "iterations": 120,
+          "evaluations": 134,
+          "rejected_nonfinite_steps": 0,
+          "bands_converged_early": 0,
+          "bands_iteration_limit": 12
+        },
+        "combined": {
+          "columns": [
+            157,
+            79
+          ],
+          "max_percent": {
+            "phi": 0.0,
+            "cc": 0.0,
+            "sw": 39.99999761581421,
+            "vp": 3.706360429757657,
+            "vs": 3.046171870996732,
+            "rho": 5.824859902435944
+          },
+          "rmse": {
+            "DV": {
+              "phi": {
+                "all": 0.0,
+                "outside": 0.0,
+                "reservoir": 0.0,
+                "increase": 0.0,
+                "decrease": 0.0,
+                "line1": 0.0,
+                "line2": 0.0
+              },
+              "cc": {
+                "all": 0.0,
+                "outside": 0.0,
+                "reservoir": 0.0,
+                "increase": 0.0,
+                "decrease": 0.0,
+                "line1": 0.0,
+                "line2": 0.0
+              },
+              "sw": {
+                "all": 0.005566464847252728,
+                "outside": 0.003483040972360174,
+                "reservoir": 0.08497232979613518,
+                "increase": 0.10761325212039802,
+                "decrease": 0.0806747087686747,
+                "line1": 0.016201973259894087,
+                "line2": 0.01484359943678245
+              },
+              "vp": {
+                "all": 0.002276185977578698,
+                "outside": 0.0019935040822570646,
+                "reservoir": 0.02157349028514663,
+                "increase": 0.020791468074878496,
+                "decrease": 0.021698491143855816,
+                "line1": 0.005633152009862674,
+                "line2": 0.005841286247672415
+              },
+              "vs": {
+                "all": 0.0012842733618322602,
+                "outside": 3.700708217773415e-05,
+                "reservoir": 0.025100864739749675,
+                "increase": 0.024608518147921334,
+                "decrease": 0.025180333711559828,
+                "line1": 0.004490464265703558,
+                "line2": 0.003523685949712246
+              },
+              "rho": {
+                "all": 0.0031830582659509356,
+                "outside": 0.0013993951341603895,
+                "reservoir": 0.055918125368053226,
+                "increase": 0.062123837746866764,
+                "decrease": 0.05483830121280587,
+                "line1": 0.009646663368099459,
+                "line2": 0.008439842625720007
+              }
+            },
+            "PCS": {
+              "phi": {
+                "all": 0.0,
+                "outside": 0.0,
+                "reservoir": 0.0,
+                "increase": 0.0,
+                "decrease": 0.0,
+                "line1": 0.0,
+                "line2": 0.0
+              },
+              "cc": {
+                "all": 0.0,
+                "outside": 0.0,
+                "reservoir": 0.0,
+                "increase": 0.0,
+                "decrease": 0.0,
+                "line1": 0.0,
+                "line2": 0.0
+              },
+              "sw": {
+                "all": 0.006110242258619237,
+                "outside": 0.005098941671369392,
+                "reservoir": 0.06602935172168628,
+                "increase": 0.12566664946825454,
+                "decrease": 0.04993384136344882,
+                "line1": 0.012621222069614055,
+                "line2": 0.025865195636612805
+              },
+              "vp": {
+                "all": 0.0019050178217682476,
+                "outside": 0.0014661589054650863,
+                "reservoir": 0.02382802408913258,
+                "increase": 0.049106566436478837,
+                "decrease": 0.01633296452971509,
+                "line1": 0.00392114567232855,
+                "line2": 0.008904494212945716
+              },
+              "vs": {
+                "all": 0.000680754691671608,
+                "outside": 0.0004710246745662469,
+                "reservoir": 0.009621595551969345,
+                "increase": 0.017299688509242173,
+                "decrease": 0.007669908036206121,
+                "line1": 0.001638757081298307,
+                "line2": 0.002789044978299628
+              },
+              "rho": {
+                "all": 0.0026718508570252653,
+                "outside": 0.0021042918078655803,
+                "reservoir": 0.032261244398155725,
+                "increase": 0.05453316430614013,
+                "decrease": 0.02692922760200001,
+                "line1": 0.0064184757187738814,
+                "line2": 0.009991937314976003
+              }
+            }
+          }
+        }
+      },
+      "14": {
+        "dv": {
+          "stages": {
+            "dv_baseline": {
+              "iterations": 60,
+              "evaluations": 67,
+              "seconds": 78.120553,
+              "objective_initial": 0.020644,
+              "objective_final": 0.005404,
+              "rejected_steps": 0,
+              "bands_converged_early": 0,
+              "bands_iteration_limit": 6
+            },
+            "dv_sim": {
+              "iterations": 60,
+              "evaluations": 68,
+              "seconds": 156.586455,
+              "objective_initial": 0.004107,
+              "objective_final": 0.00505,
+              "rejected_steps": 0,
+              "bands_converged_early": 0,
+              "bands_iteration_limit": 6
+            }
+          },
+          "optimization_seconds": 234.7,
+          "iterations": 120,
+          "evaluations": 135,
+          "rejected_nonfinite_steps": 0,
+          "bands_converged_early": 0,
+          "bands_iteration_limit": 12
+        },
+        "pcs": {
+          "stages": {
+            "pcs_baseline": {
+              "iterations": 57,
+              "evaluations": 114,
+              "seconds": 131.784489,
+              "objective_initial": 0.018405,
+              "objective_final": 0.005999,
+              "rejected_steps": 0,
+              "bands_converged_early": 1,
+              "bands_iteration_limit": 5
+            },
+            "pcs_sim": {
+              "iterations": 60,
+              "evaluations": 66,
+              "seconds": 151.372073,
+              "objective_initial": 0.003417,
+              "objective_final": 0.005898,
+              "rejected_steps": 0,
+              "bands_converged_early": 0,
+              "bands_iteration_limit": 6
+            }
+          },
+          "optimization_seconds": 283.2,
+          "iterations": 117,
+          "evaluations": 180,
+          "rejected_nonfinite_steps": 0,
+          "bands_converged_early": 1,
+          "bands_iteration_limit": 11
+        },
+        "combined": {
+          "columns": [
+            157,
+            79
+          ],
+          "max_percent": {
+            "phi": 0.0,
+            "cc": 0.0,
+            "sw": 39.99999761581421,
+            "vp": 3.706360429757657,
+            "vs": 3.046171870996732,
+            "rho": 5.824859902435944
+          },
+          "rmse": {
+            "DV": {
+              "phi": {
+                "all": 0.0,
+                "outside": 0.0,
+                "reservoir": 0.0,
+                "increase": 0.0,
+                "decrease": 0.0,
+                "line1": 0.0,
+                "line2": 0.0
+              },
+              "cc": {
+                "all": 0.0,
+                "outside": 0.0,
+                "reservoir": 0.0,
+                "increase": 0.0,
+                "decrease": 0.0,
+                "line1": 0.0,
+                "line2": 0.0
+              },
+              "sw": {
+                "all": 0.00639907556343884,
+                "outside": 0.004603315616980625,
+                "reservoir": 0.08703363356378303,
+                "increase": 0.11700602517483796,
+                "decrease": 0.08109497615824734,
+                "line1": 0.015944044890699144,
+                "line2": 0.016664101241350336
+              },
+              "vp": {
+                "all": 0.002563359889476979,
+                "outside": 0.0023054504018972027,
+                "reservoir": 0.02203165374271969,
+                "increase": 0.02567981184872974,
+                "decrease": 0.02137699641267053,
+                "line1": 0.006438611586930837,
+                "line2": 0.006719879542225776
+              },
+              "vs": {
+                "all": 0.0012864064295405907,
+                "outside": 4.3834287271017e-05,
+                "reservoir": 0.025138404047567686,
+                "increase": 0.02467622286610596,
+                "decrease": 0.025213057683509905,
+                "line1": 0.004505329587556294,
+                "line2": 0.0035358357108286258
+              },
+              "rho": {
+                "all": 0.003251839915858349,
+                "outside": 0.0014606675661842248,
+                "reservoir": 0.056826295895830006,
+                "increase": 0.0642398782929363,
+                "decrease": 0.05552199323268288,
+                "line1": 0.009711076339886222,
+                "line2": 0.008816361534382516
+              }
+            },
+            "PCS": {
+              "phi": {
+                "all": 0.0,
+                "outside": 0.0,
+                "reservoir": 0.0,
+                "increase": 0.0,
+                "decrease": 0.0,
+                "line1": 0.0,
+                "line2": 0.0
+              },
+              "cc": {
+                "all": 0.0,
+                "outside": 0.0,
+                "reservoir": 0.0,
+                "increase": 0.0,
+                "decrease": 0.0,
+                "line1": 0.0,
+                "line2": 0.0
+              },
+              "sw": {
+                "all": 0.008322242643774043,
+                "outside": 0.007403241268146044,
+                "reservoir": 0.07469897511881983,
+                "increase": 0.15236877261710383,
+                "decrease": 0.05196672000699319,
+                "line1": 0.015781865147862346,
+                "line2": 0.028382394849008924
+              },
+              "vp": {
+                "all": 0.002519666980826023,
+                "outside": 0.002135338379628956,
+                "reservoir": 0.026240091131926147,
+                "increase": 0.056086284662762234,
+                "decrease": 0.01695224095155106,
+                "line1": 0.004724731388006046,
+                "line2": 0.00965835881383235
+              },
+              "vs": {
+                "all": 0.0009481923279937567,
+                "outside": 0.0007832310870647559,
+                "reservoir": 0.010479008945160469,
+                "increase": 0.020245025852887004,
+                "decrease": 0.007798822842458307,
+                "line1": 0.0018514476772457929,
+                "line2": 0.0031712944379600773
+              },
+              "rho": {
+                "all": 0.0039810379993315105,
+                "outside": 0.0035323659799882433,
+                "reservoir": 0.03607332577688508,
+                "increase": 0.0681143926707339,
+                "decrease": 0.027500156417839986,
+                "line1": 0.007605894760266738,
+                "line2": 0.011492754147034719
+              }
+            }
+          }
+        }
+      }
+    },
+    "total_optimization_seconds": 1948.8
+  },
+  "layered_selected_audit": {
+    "columns": [
+      50
+    ],
+    "max_percent": {
+      "phi": 0.0,
+      "cc": 0.0,
+      "sw": 25.0,
+      "vp": 2.0809279680465247,
+      "vs": 0.5024876865733906,
+      "rho": 1.012601260126011
+    },
+    "rmse": {
+      "DV": {
+        "phi": {
+          "all": 0.0,
+          "outside": 0.0,
+          "reservoir": 0.0,
+          "increase": 0.0,
+          "line1": 0.0
+        },
+        "cc": {
+          "all": 0.0,
+          "outside": 0.0,
+          "reservoir": 0.0,
+          "increase": 0.0,
+          "line1": 0.0
+        },
+        "sw": {
+          "all": 0.03111935348498047,
+          "outside": 0.029998222224394328,
+          "reservoir": 0.0865357392819199,
+          "increase": 0.0865357392819199,
+          "line1": 0.04141297010121716
+        },
+        "vp": {
+          "all": 0.006529329859940877,
+          "outside": 0.006146898745236401,
+          "reservoir": 0.022448106017508383,
+          "increase": 0.022448106017508383,
+          "line1": 0.017068070958799888
+        },
+        "vs": {
+          "all": 0.0006804996047086545,
+          "outside": 0.00023743143821675832,
+          "reservoir": 0.006258012636955268,
+          "increase": 0.006258012636955268,
+          "line1": 0.0018107394439336193
+        },
+        "rho": {
+          "all": 0.0031389928795226532,
+          "outside": 0.0028822538297126592,
+          "reservoir": 0.012527991678042716,
+          "increase": 0.012527991678042716,
+          "line1": 0.005712131227197966
+        }
+      },
+      "PCS": {
+        "phi": {
+          "all": 0.0,
+          "outside": 0.0,
+          "reservoir": 0.0,
+          "increase": 0.0,
+          "line1": 0.0
+        },
+        "cc": {
+          "all": 0.0,
+          "outside": 0.0,
+          "reservoir": 0.0,
+          "increase": 0.0,
+          "line1": 0.0
+        },
+        "sw": {
+          "all": 0.008921026231928973,
+          "outside": 0.00843471096979261,
+          "reservoir": 0.029710560667628158,
+          "increase": 0.029710560667628158,
+          "line1": 0.015655249157425763
+        },
+        "vp": {
+          "all": 0.004427504815678736,
+          "outside": 0.004210713349910879,
+          "reservoir": 0.014064019455203367,
+          "increase": 0.014064019455203367,
+          "line1": 0.00816404544961401
+        },
+        "vs": {
+          "all": 0.0006562328555031693,
+          "outside": 0.0006360473260816811,
+          "reservoir": 0.001706682119605108,
+          "increase": 0.001706682119605108,
+          "line1": 0.0010419742148130014
+        },
+        "rho": {
+          "all": 0.002225192434138146,
+          "outside": 0.0021112234068005977,
+          "reservoir": 0.0072095865930672355,
+          "increase": 0.0072095865930672355,
+          "line1": 0.003632229575442123
+        }
+      },
+      "DV_free": {
+        "phi": {
+          "all": 0.0014773797898590148,
+          "outside": 0.0012329342164626514,
+          "reservoir": 0.008076161382864742,
+          "increase": 0.008076161382864742,
+          "line1": 0.002820042160926659
+        },
+        "cc": {
+          "all": 0.003214804630385301,
+          "outside": 0.002979265499009261,
+          "reservoir": 0.012213078331559381,
+          "increase": 0.012213078331559381,
+          "line1": 0.00432787162895237
+        },
+        "sw": {
+          "all": 0.01488259237354901,
+          "outside": 0.01126787015672003,
+          "reservoir": 0.09600034696769817,
+          "increase": 0.09600034696769817,
+          "line1": 0.038168662330026935
+        }
+      }
+    }
+  }
+}
