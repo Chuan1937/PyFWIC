@@ -141,13 +141,57 @@ PCS 仅 Sw 同时式；各分 data（无正则）与 total（+tikhonov 0.01 / co
 - 说明：矩形网格（Marmousi 136×267）与旧内核逐值一致（已单独用矩形同输入 probe 验证，
   0.2 s 窗口下远处道为零是物理传播距离所致，非 bug）。
 
+## 追加（第二轮）：检查点回推缺陷与 chpr=100 复测
+
+**根因之二：伴随反演中检查点之间的正向场重建不精确。**
+`__kernel_gradient` 在检查点之间用 `update_tau(-1)/update_vel(-1)` 逆推正向波场，
+但逆推时**没有扣除该步注入的源项**（正向 `injSrc` 加的源留在场里），且 PML 阻尼项
+的“逆”是近似（1−dt·a 用 1+dt·a）→ 重建的正向场在震源附近误差最大。
+
+- 修复：新增 `__subSrc`（逆更新后按 `t // dt_scale` 用 injSrc 负值扣除源项），见 `wave_propagation.py`
+- 同时把复现驱动/检查脚本的 `chpr` 调为 100（每步保存检查点、完全不走逆推；Layered ns=7 约 4.4 GB、
+  Marmousi 约 5.6 GB 显存，可承受）
+
+**修复前后（同一 lmd_probe 方向）**
+
+| 检查 | 修复前 | +`__subSrc`（chpr=10） | chpr=100（无逆推） |
+|---|---|---|---|
+| λ core | 1.4% | 5.3% | 1.4% |
+| λ top | 108.8% | 39.0% | **4.8%** |
+| λ border | 100%（清零） | 9.8% | 10.5% |
+| μ top | 93.9% | — | **8.3%** |
+| μ core（另向） | 51.3% | — | 1.9%（+DzpVx 修复） |
+
+**全量 `gradient_check`（`gradient_check_chpr100.csv/json`，相对误差最小值）**
+对 `gradient_check.csv`（chpr=10）→ `gradient_check_chpr100.csv`（+subSrc & chpr=100）：
+
+| setting/variant | 方向 | chpr=10 | chpr=100 |
+|---|---|---|---|
+| dv_baseline/data | rho | 0.727 | **0.010** |
+| dv_baseline/data | vs | 0.078 | **0.020** |
+| dv_baseline/data | vp | 0.415 | 0.148 |
+| dv_simultaneous/data | rho | 0.665 | **0.007** |
+| dv_simultaneous/data | vp | 1.296 | 0.070 |
+| pcs_baseline/data | cc | 0.381 | **0.011** |
+| pcs_baseline/data | sw | 0.953 | 0.075 |
+| pcs_baseline/data | phi | 1.347 | **0.356** |
+| pcs_sw_simultaneous/data | sw | 1.205 | **0.013** |
+| pcs_sw_simultaneous/data | random_all | 0.040 | 0.007 |
+
+- 梯度范数从 0.0559(chpr10 3 修复) → 0.374(dv_baseline)，接近 FD 量级；ρ/sw/cc/vs 已基本与 FD 一致
+- 仍偏大者：**phi ~34–36%**（PCS 基线的 φ 方向）、**vp 7–15%**（含边条/整域的 vp 方向）、
+  antiphase（g·v ~1e-7 量级的小信号，相对误差无意义）——待继续
+- 小盒（6×6）逐格 FD（chpr=100）：vp 2.9–6.8%、vs 1.3–25%、rho 40–160%（该盒样本与整域方向结果不一致，待核）
+- 试验性把 `Grad` 调用挪到 `Adj_update_tau` 与 `Adj_update_v` 之间：rho 40%→12.5%、vp 2.9→1.1%、
+  vs 仍 25%（未提交，仅候选）
+- 多炮 vs 逐炮梯度（chpr=100）：vp 11.7%、vs 20.3%、rho 19.8%（与 chpr=10 的 8/14.5/16% 接近，仍待查）
+
 ## 结论与下一步建议
 
-1. **P0-1 未通过**：修复 3 处代码缺陷后，∂λ 核心区正确（~1–2%）、∂μ 核心区修复后正确（~2%），
-   但 **ρ 梯度（~100%）、近地表（含震源/检波器）区（λ 39–43%，μ 43%）、边条（55–115%）**
-   仍显著偏离有限差分；并且 **多炮伴随与逐炮累加差 5–16%**。
-   这些足以解释第一轮 Fig. 4–5/6–8 深部不恢复与弧状伪影。建议先把伴随修到与 FD 一致
-   （重点排查 Grho 公式、近地表/边界处理、Ns 相关累加），再进入 P1 迭代上限与 P2 Marmousi 复核。
-2. 第一轮结果（`../results/`）保留不动；本轮产物全部在 `results_round2/p0/`。
-3. 修复提交仅包含：`Grad` 的 `DzpVx`（vz→vx）、`Grad` 去掉 `sdo` 边缩进、
-   `gradient_reading` 非 energy_balancing 用全 1 `factor`；未改动反演配置/权重。
+1. P0-1 仍未通过但已大幅推进：修复 6 处（3 处上一轮 + `__subSrc` + chpr=100 + 检查脚本 chpr 化），
+   ρ / sw / cc / vs 已与有限差分一致至 ~1%；剩余 **phi ~35%、vp 7–15%（整域/边条）** 与
+   **多炮伴随差 12–20%** 待解决。建议继续修到所有参数/方向 ≤ 几 % 再进入 P1/P2。
+2. 第一轮结果（`../results/`）保留不动；本轮产物全部在 `results_round2/p0/`（chpr=100 复测见
+   `gradient_check_chpr100.*`、`chpr100_gradient_error_*.png/pdf`、`acquisition_check_chpr100.json`）。
+3. 本轮代码改动：`elastic.cl`（DzpVx、Grad 边缩进）、`wave_propagation.py`（`__subSrc`、
+   gradient_reading factor）、`run.py`（chpr=100）、`checks/*.py`（chpr 可由 `MONITOR_CHPR` 切换）。

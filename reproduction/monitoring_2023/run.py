@@ -140,7 +140,7 @@ def main():
     if workers > 1:
         wave = ParallelWave(parameters, sources, receivers, shape, workers)
     else:
-        wave = WavePropagator(parameters, source, receivers, shape, components=0, chpr=10,
+        wave = WavePropagator(parameters, source, receivers, shape, components=0, chpr=100,
                               n_well_rec=nr_well)
     actual = wave.queue.device
     if (workers == 1 and actual != device) or actual.name != device.name:

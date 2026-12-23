@@ -68,8 +68,9 @@ def build_case(device):
     receivers[nr_well:nr_well + nr_surface, 1] -= 2 * dh
     source = acquisition.Source(sources, dh, DT)
     source.Ricker(parameters["fdom"])
+    chpr = int(os.environ.get("MONITOR_CHPR", "100"))
     wave = WavePropagator(parameters, source, receivers, shape, components=0,
-                          chpr=10, n_well_rec=nr_well)
+                          chpr=chpr, n_well_rec=nr_well)
     observations = [pressure(wave, model) for model in elastic]
     return wave, observations, shape, pcs_to_dv(initial_pcs), initial_pcs
 

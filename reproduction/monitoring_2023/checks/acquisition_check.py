@@ -52,10 +52,11 @@ def geometry(ns, acq_type, shape, dh=DH):
 
 
 def make_wave(parameters, sources, receivers, shape, nr_well):
+    chpr = int(os.environ.get("MONITOR_CHPR", "100"))
     source = acquisition.Source(np.asarray(sources, dtype=np.float32), parameters["dh"], DT)
     source.Ricker(parameters["fdom"])
     return WavePropagator(parameters, source, receivers, shape, components=0,
-                          chpr=10, n_well_rec=nr_well)
+                          chpr=chpr, n_well_rec=nr_well)
 
 
 def blocks_slices(nr, nr_well, nr_surface):

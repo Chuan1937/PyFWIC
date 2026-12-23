@@ -715,6 +715,19 @@ class WavePropagator(WavePreparation):
                 else (self.tnz, self.tnx, int(self.ns)))
         cl.enqueue_nd_range_kernel(self.queue, kernel, size, None)
         
+    def __subSrc(self, t):
+        """Subtract the forward source injection while unwinding between checkpoints."""
+        src_kv_x, src_kv_z, src_kt_x, src_kt_z, _ = np.float32(self.src(t))
+        kernel = self.prg.injSrc
+        kernel.set_arg(13, np.float32(-src_kv_x))
+        kernel.set_arg(14, np.float32(-src_kv_z))
+        kernel.set_arg(15, np.float32(-src_kt_x))
+        kernel.set_arg(16, np.float32(-src_kt_z))
+        kernel.set_arg(17, np.int32(t))
+        size = ((self.n_surface_rec + 1, int(self.ns)) if self.acq_type == 1
+                else (self.tnz, self.tnx, int(self.ns)))
+        cl.enqueue_nd_range_kernel(self.queue, kernel, size, None)
+
     def __update_fwd(self, coeff):
         self.__enqueue(self.prg.update_vel)
         self.__enqueue(self.prg.update_tau)
@@ -797,6 +810,8 @@ class WavePropagator(WavePreparation):
                 """ Backward propagation  """
                 self.__enqueue(self.prg.update_tau)
                 self.__enqueue(self.prg.update_vel)
+                if t % self.dt_scale == 0:
+                    self.__subSrc(np.int32(t // self.dt_scale))
 
             """ Adjoint modeling """
             if t % self.dt_scale == 0:
