@@ -118,7 +118,7 @@ def main():
                             capture_output=True, text=True).stdout.strip()
     config = {"xi": args.xi, "beta": args.beta, "profile": args.profile, "truth": args.truth, "frequencies_Hz": frequencies,
               "iterations_per_band": iterations, "coupling": args.coupling, "sigma_grid": args.sigma,
-              "forward": parameters, "checkpoint_percentage": 10, "shape_zx": list(shape),
+              "forward": parameters, "checkpoint_percentage": 100, "shape_zx": list(shape),
               "sources_xz_m": sources.tolist(), "receivers_xz_m": receivers.tolist(),
               "dv_scale": list(DV_SCALE), "pcs_scale": list(PCS_SCALE),
               "dv_bounds": [list(bound) for bound in DV_LIMITS],

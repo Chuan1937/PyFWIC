@@ -50,7 +50,8 @@ def main():
     rec[nrw:nrw + nrs, 1] -= 2 * dh
     source = acquisition.Source(src, dh, DT)
     source.Ricker(30.0)
-    wave = WavePropagator(params, source, rec, shape, components=0, chpr=10, n_well_rec=nrw)
+    chpr = int(os.environ.get("MONITOR_CHPR", "100"))
+    wave = WavePropagator(params, source, rec, shape, components=0, chpr=chpr, n_well_rec=nrw)
     model = {k: np.ascontiguousarray(v, np.float32) for k, v in pcs_to_dv(initial_pcs).items()}
     truth = {k: np.ascontiguousarray(v, np.float32) for k, v in pcs_to_dv(pcs[0]).items()}
     obs = wave.forward_modeling(truth)["taux"]
@@ -77,7 +78,7 @@ def main():
     print("L0", L0, flush=True)
     rng = np.random.default_rng(3)
     rho, vp, vs = model["rho"], model["vp"], model["vs"]
-    A = 3e6  # delta(lambda), delta(mu) in Pa
+    A = 3e7  # delta(lambda), delta(mu) in Pa
     boxes = {"core": (slice(30, 60), slice(30, 60)),
              "top": (slice(2, 20), slice(30, 70)),
              "border": (slice(0, 2), slice(20, 80))}
@@ -97,7 +98,8 @@ def main():
                      "rho": np.zeros(shape, np.float32)}
                 gf = gl["mu"]
             else:
-                d = {"vp": np.zeros(shape, np.float32), "vs": np.zeros(shape, np.float32),
+                d = {"vp": (-dfull * vp / (2 * rho)).astype(np.float32),
+                     "vs": (-dfull * vs / (2 * rho)).astype(np.float32),
                      "rho": dfull}
                 gf = gl["rho"]
             gv = float(np.sum(gf.astype(np.float64) * dfull.astype(np.float64)))

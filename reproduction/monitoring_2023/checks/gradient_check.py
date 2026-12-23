@@ -131,6 +131,8 @@ def run_setting(wave, observations, initial, selected, scale, limits, cutoff,
             lo, hi = dict(zip(selected, limits))[key]
             margin[key] = [float(vals.min() - lo), float(hi - vals.max())]
         result["bound_margin"] = margin
+        grad_norm = float(np.linalg.norm(g0))
+        result["curves"] = {}
         for dname, v in directions.items():
             gv = float(g0 @ v)
             curve = []
@@ -140,11 +142,25 @@ def run_setting(wave, observations, initial, selected, scale, limits, cutoff,
                 fp, _ = fun(x0 + h * v)
                 fm, _ = fun(x0 - h * v)
                 fd = (fp - fm) / (2 * h)
-                rel = abs(fd - gv) / max(abs(fd), abs(gv), 1e-30)
+                abs_err = abs(fd - gv)
+                rel = abs_err / max(abs(fd), abs(gv), 1e-30)
+                sign = int(np.sign(fd) == np.sign(gv))
                 curve.append({"h": h, "fd": float(fd), "grad_dot_v": gv,
-                              "rel_error": float(rel), "in_bounds": bool(inb)})
-                rows.append(["", "", dname, h, float(fd), gv, float(rel), int(inb)])
-            result["curves"][dname] = {"grad_dot_v": gv, "curve": curve}
+                              "rel_error": float(rel), "abs_error": float(abs_err),
+                              "sign_agree": sign, "in_bounds": bool(inb)})
+                rows.append(["", "", dname, h, float(fd), gv, float(rel), float(abs_err),
+                             sign, int(inb)])
+            best = min(curve, key=lambda c: c["rel_error"])
+            stable = [c["h"] for c in curve if c["in_bounds"] and c["rel_error"] <= 0.05]
+            near_zero = bool(max(abs(gv), max(abs(c["fd"]) for c in curve if c["in_bounds"]))
+                             < 1e-4 * max(grad_norm, 1e-30))
+            result["curves"][dname] = {
+                "grad_dot_v": gv, "curve": curve,
+                "best_h": best["h"], "best_fd": best["fd"],
+                "best_rel_error": best["rel_error"], "best_abs_error": best["abs_error"],
+                "best_sign_agree": best["sign_agree"],
+                "stable_h_range": [min(stable), max(stable)] if stable else [],
+                "near_zero": near_zero, "gradient_l2": grad_norm}
         # dummy result so run_stage finishes its cleanup without another objective call
         return SimpleNamespace(x=x0 * (1.0 + 1e-13), nit=1, nfev=1, status=0,
                                fun=float(f0), message="captured")
@@ -215,13 +231,16 @@ def main():
             summary["settings"][f"{name}/{variant}"] = res
             print(f"[{name}/{variant}] J={res['objective']:.6e} |g|={res['gradient_l2']:.3e}", flush=True)
             for dname, d in res["curves"].items():
-                best = min(c["rel_error"] for c in d["curve"])
-                print(f"    {dname:12s} g.v={d['grad_dot_v']:+.3e}  min rel err={best:.2e}", flush=True)
+                tag = " [near-zero]" if d["near_zero"] else ""
+                print(f"    {dname:12s} g.v={d['grad_dot_v']:+.3e}  "
+                      f"min rel err={d['best_rel_error']:.2e} @h={d['best_h']:g}  "
+                      f"abs={d['best_abs_error']:.2e} sign={d['best_sign_agree']}  "
+                      f"stable={d['stable_h_range']}{tag}", flush=True)
 
     with (out / "gradient_check.csv").open("w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["setting", "variant", "direction", "h", "fd", "grad_dot_v",
-                    "rel_error", "in_bounds"])
+                    "rel_error", "abs_error", "sign_agree", "in_bounds"])
         w.writerows(rows)
     (out / "gradient_check.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False))
 

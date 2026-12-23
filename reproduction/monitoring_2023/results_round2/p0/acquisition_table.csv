@@ -1,12 +1,22 @@
 item,check,value
-geometry,receivers_left_well,"[40.0, 40.0] x [20.0, 970.0] m, rows [0, 95]"
-geometry,receivers_surface,"[20.0, 970.0] x [20.0, 20.0] m, rows [96, 191]"
-geometry,receivers_right_well,"[960.0, 960.0] x [20.0, 970.0] m, rows [192, 287]"
-geometry,nr,nr=288 surface=96 well_each=96 dxr=1
-trace_order,R2 by block,left_well=0.9964; surface=0.9962; right_well=0.9960
-trace_order,left well reversed R2,0.8627 (vs 0.9964 normal)
-7shot_vs_1shot,acq_type=2 forward rel L2,0.000e+00
-7shot_vs_1shot,acq_type=2 gradient rel L2,"vp=7.898e-02, vs=1.450e-01, rho=1.604e-01"
-receiver_groups,adjoint energy share (7-shot),"all=1.000, surface=0.302, left_well=0.338, right_well=0.360"
-acq_type=1 surface,7shot_vs_1shot forward rel L2,0.000e+00
-acq_type=1 surface,7shot_vs_1shot gradient rel L2,"vp=1.086e-01, vs=9.692e-02, rho=1.139e-01"
+geometry,acq2 tnz/tnx/nr,140/140/288
+geometry,acq2 blocks,"left_well=[0, 95] x=[40.0, 40.0] z=[20.0, 970.0]; surface=[96, 191] x=[20.0, 970.0] z=[20.0, 20.0]; right_well=[192, 287] x=[960.0, 960.0] z=[20.0, 970.0]"
+geometry,receiver collisions,"[4, 2]->traces[0, 98]; [96, 2]->traces[190, 192]"
+trace_order,left_well,R2=0.9964
+trace_order,surface,R2=0.9962
+trace_order,right_well,R2=0.9960
+trace_order,left_well_if_reversed,R2=0.8627
+acq2,forward 7-shot vs per-shot [bl],rel L2=0.000e+00
+acq2,forward 7-shot vs per-shot [ml],rel L2=0.000e+00
+acq2,"7-shot vs per-shot gradient, model=bl","vp=6.855e-07, vs=2.502e-06, rho=2.423e-06"
+acq2,"control shot3 residual, model=bl","vp=0.000e+00, vs=0.000e+00, rho=0.000e+00"
+acq2,"7-shot vs per-shot gradient, model=ml","vp=7.069e-07, vs=2.579e-06, rho=2.524e-06"
+acq2,"control shot3 residual, model=ml","vp=0.000e+00, vs=0.000e+00, rho=0.000e+00"
+acq2,"same adjoint source, gradient model BL vs ML","vp=1.068e-01, vs=1.836e-01, rho=1.886e-01"
+acq1,forward 7-shot vs per-shot [bl],rel L2=0.000e+00
+acq1,forward 7-shot vs per-shot [ml],rel L2=0.000e+00
+acq1,"7-shot vs per-shot gradient, model=bl","vp=9.892e-07, vs=1.645e-06, rho=9.632e-07"
+acq1,"control shot3 residual, model=bl","vp=0.000e+00, vs=0.000e+00, rho=0.000e+00"
+acq1,"7-shot vs per-shot gradient, model=ml","vp=9.127e-07, vs=1.609e-06, rho=9.508e-07"
+acq1,"control shot3 residual, model=ml","vp=0.000e+00, vs=0.000e+00, rho=0.000e+00"
+acq1,"same adjoint source, gradient model BL vs ML","vp=1.362e-01, vs=1.257e-01, rho=1.280e-01"
