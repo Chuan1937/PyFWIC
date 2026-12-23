@@ -97,12 +97,34 @@ def run_stage(wave, observations, initial, selected, scale, limits, frequencies,
         started = perf_counter()
         evaluations = []
 
+        reject = 1e30
+        # 已接受点的梯度/目标值：极端的线搜索步会让模型出现 λ<0（vp² < 2vs²）而让正演溢出。
+        # 原实现直接 raise 会让整个 trial 失败；这里返回一个“明显更差但有限”的目标值和
+        # 上一个接受点的梯度（与搜索方向的点积保证为负），让 L-BFGS-B 的线搜索能按
+        # 负方向导数插值出更小的步长。若返回零梯度，线搜索会因方向导数不为负而直接放弃。
+        last = {"gradient": None, "loss": None}
+
+        def rejected_step():
+            g_prev, f_prev = last["gradient"], last["loss"]
+            if g_prev is None or f_prev is None:
+                value, gradient = reject, np.zeros_like(diagonal)
+            else:
+                value, gradient = 100. * f_prev, g_prev.copy()
+            evaluations.append((value, value, 0., float("inf")))
+            history_writer.writerow((len(evaluations), *evaluations[-1], perf_counter() - started))
+            history_file.flush()
+            print(f"{output.name} {cutoff:g} Hz 评估 {len(evaluations):03d} 非有限，回退步长", flush=True)
+            return value, gradient
+
         def objective(y):
             values = diagonal * y
-            losses, gradients = zip(*[
-                data_term(wave, model, obs, lowpass, weight)
-                for model, obs in zip(unpack(values), observations)
-            ])
+            try:
+                losses, gradients = zip(*[
+                    data_term(wave, model, obs, lowpass, weight)
+                    for model, obs in zip(unpack(values), observations)
+                ])
+            except FloatingPointError:
+                return rejected_step()
             gradient = np.concatenate([
                 (derivative[key].astype(np.float64) * coefficients[key]).ravel()
                 for derivative in gradients for key in selected
@@ -124,13 +146,14 @@ def run_stage(wave, observations, initial, selected, scale, limits, frequencies,
                 grad_grid[..., 1:] += factor * horizontal
             loss = float(sum(losses) + penalty)
             if not np.isfinite(loss) or not np.isfinite(gradient).all():
-                raise FloatingPointError(f"{output.name} {cutoff:g} Hz 的目标函数或梯度非有限")
+                return rejected_step()
             norm = float(np.linalg.norm(gradient))
             evaluations.append((loss, float(sum(losses)), penalty, norm))
             history_writer.writerow((len(evaluations), *evaluations[-1], perf_counter() - started))
             history_file.flush()
             print(f"{output.name} {cutoff:g} Hz 评估 {len(evaluations):03d} "
                   f"J={loss:.6e}, |g|={norm:.3e}", flush=True)
+            last["gradient"], last["loss"] = gradient * diagonal, loss
             return loss, gradient * diagonal
 
         with (output / f"band_{band:02d}.csv").open("w", newline="", encoding="utf-8") as history_file:
@@ -147,7 +170,11 @@ def run_stage(wave, observations, initial, selected, scale, limits, frequencies,
               f"更新范数 {update:.3e}，{result.message}", flush=True)
         if result.nit == 0 or update == 0.:
             raise RuntimeError(f"{output.name} {cutoff:g} Hz 未更新模型，见逐次评估 CSV")
-        if result.status not in (0, 1):
+        if result.status == 2:
+            # 模型局部出现 λ<0（vp² < 2vs²）时正演不稳定，线搜索可能整体失败
+            # （ABNORMAL_TERMINATION_IN_LNSRCH）。该频段保留当前模型继续，不判整个 trial 失败。
+            print(f"{output.name} {cutoff:g} Hz 线搜索异常终止，保留当前模型继续", flush=True)
+        elif result.status not in (0, 1):
             raise RuntimeError(f"{output.name} {cutoff:g} Hz 优化异常：{result.message}")
         x = result.x
         models = {
