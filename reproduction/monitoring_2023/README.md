@@ -41,3 +41,5 @@ Fig. 2/3、9/10 为 BL、ML、初始、ML−BL，Fig. 11 为绝对相对变化�
 按表 1、式 (9)–(15) 和假设 cs=20，Layered 的 Sw/Vp/Vs/ρ 最大绝对相对变化为 25/2.081/0.502/1.013%，论文约 25/3/0.4/0.8%。Marmousi 为 40/3.706/3.046/5.825%，Fig. 11 为 40/6.2/2.31/4.46%。sensitivity.py 对两个模型各扫描 81 个 cs（5 至 45，步长 0.5）。仅改变 cs 不能消除 Vs 和密度相对变化偏差。保留真实计算值。CPU 测试覆盖岩石物理方向导数、替代二次数据项下的优化梯度、参数冻结与续算，完整波场和双卡数值表现需在服务器核验。
 
 第二轮 P2 复核（精确伴随 + `chpr=100` 重跑 Marmousi σ=11/5/9/14，以及表 1、式 (9)–(15)、单位、储层掩膜的独立审计与 A1/A2/储层外/全域 ΔSw RMSE、峰值、剖面）另存于 `results_round2/p2/`，详见该目录 `README.md`。
+
+第三轮 Layered PCS 诊断（低频/周波跳跃、每段迭代上限 10–100、参数串扰五组、分层梯度/更新/边界与同色标 Fig. 4–5 审计）另存于 `results_round3/`，运行脚本为 `checks/round3_run.py`、`checks/round3_lowfreq.py`、`checks/round3_metrics.py`、`checks/round3_figures.py`，详见 `results_round3/README.md`。

@@ -1,0 +1,86 @@
+[
+  {
+    "label": "part1_A",
+    "section": "part1",
+    "display_name": "A/10 formal baseline (10,20,25,35,40,55 Hz; joint phi,C,Sw)",
+    "description": "A sequence, max 10 iterations per band; exact reproduction of round-2 P1 (final models bitwise identical)",
+    "run": "runs/round3/part1_A"
+  },
+  {
+    "label": "part1_B",
+    "section": "part1",
+    "display_name": "B (5,10,20,25,35,40,55 Hz)",
+    "description": "B sequence, max 10 iterations per band",
+    "run": "runs/round3/part1_B"
+  },
+  {
+    "label": "part1_C",
+    "section": "part1",
+    "display_name": "C (3,5,8,10,15,20,25,35,40,55 Hz)",
+    "description": "C sequence, max 10 iterations per band",
+    "run": "runs/round3/part1_C"
+  },
+  {
+    "label": "part1_D",
+    "section": "part1",
+    "display_name": "D (2,3,5,8,10,15,20,25,35,40,55 Hz)",
+    "description": "D sequence, max 10 iterations per band",
+    "run": "runs/round3/part1_D"
+  },
+  {
+    "label": "part2_iter20",
+    "section": "part2",
+    "display_name": "max 20 iter/band",
+    "description": "A sequence, max 20 L-BFGS-B iterations per band",
+    "run": "runs/round3/part2_iter20"
+  },
+  {
+    "label": "part2_iter30",
+    "section": "part2",
+    "display_name": "max 30 iter/band",
+    "description": "A sequence, max 30 L-BFGS-B iterations per band",
+    "run": "runs/round3/part2_iter30"
+  },
+  {
+    "label": "part2_iter50",
+    "section": "part2",
+    "display_name": "max 50 iter/band",
+    "description": "A sequence, max 50 L-BFGS-B iterations per band",
+    "run": "runs/round3/part2_iter50"
+  },
+  {
+    "label": "part2_iter100",
+    "section": "part2",
+    "display_name": "max 100 iter/band",
+    "description": "A sequence, max 100 L-BFGS-B iterations per band",
+    "run": "runs/round3/part2_iter100"
+  },
+  {
+    "label": "part3_only_phi",
+    "section": "part3",
+    "display_name": "only phi (C,Sw fixed truth; diagnostic)",
+    "description": "Diagnostic crosstalk group: update phi only; C and Sw fixed at truth",
+    "run": "runs/round3/part3_only_phi"
+  },
+  {
+    "label": "part3_only_cc",
+    "section": "part3",
+    "display_name": "only C (phi,Sw fixed truth; diagnostic)",
+    "description": "Diagnostic crosstalk group: update C only; phi and Sw fixed at truth",
+    "run": "runs/round3/part3_only_cc"
+  },
+  {
+    "label": "part3_only_sw",
+    "section": "part3",
+    "display_name": "only Sw (phi,C fixed truth; diagnostic)",
+    "description": "Diagnostic crosstalk group: update Sw only; phi and C fixed at truth",
+    "run": "runs/round3/part3_only_sw"
+  },
+  {
+    "label": "part3_phi_cc",
+    "section": "part3",
+    "display_name": "phi+C (Sw fixed truth; diagnostic)",
+    "description": "Diagnostic crosstalk group: update phi and C; Sw fixed at truth",
+    "run": "runs/round3/part3_phi_cc"
+  }
+]
