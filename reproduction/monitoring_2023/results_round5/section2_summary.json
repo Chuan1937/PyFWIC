@@ -1,0 +1,318 @@
+{
+  "archive_checks": {
+    "runtime": {
+      "python_prefix": "/home1/hexc/miniforge3/envs/pyfwi",
+      "python": "3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]",
+      "PyFWI_file": "/polaris/home/hexc/code/PyFWIC/runs/round5/archive_pyfwi_4e0e727/src/PyFWI/__init__.py",
+      "rock_physics_file": "/polaris/home/hexc/code/PyFWIC/runs/round5/archive_pyfwi_4e0e727/src/PyFWI/rock_physics.py",
+      "grad_switcher_file": "/polaris/home/hexc/code/PyFWIC/runs/round5/archive_pyfwi_4e0e727/src/PyFWI/grad_switcher.py",
+      "numpy": "1.26.4"
+    },
+    "source_lines": {
+      "rock_physics.py": {
+        "line": 589,
+        "text": "    vp = np.sqrt((k_u + 0.75 * mu_d) / rho)",
+        "context": [
+          "    rho = weighted_average(rho_f, rho_s, phi)",
+          "    ",
+          "    vp = np.sqrt((k_u + 0.75 * mu_d) / rho)",
+          "    vs = np.sqrt(mu_d / rho)",
+          "    ",
+          "    dv_model = {"
+        ]
+      },
+      "grad_switcher.py": {
+        "line": 256,
+        "text": "    gvp_mu = 2 / (3 * rho * vp)",
+        "context": [
+          "    gk = gvp * gvp_k + gvs * gvs_k + grho * grho_k",
+          "    ",
+          "    gvp_mu = 2 / (3 * rho * vp)",
+          "    gvs_mu = 1 / (2 * rho * vs)  ",
+          "    grho_mu = 0",
+          "    gmu = gvp * gvp_mu + gvs * gvs_mu + grho * grho_mu"
+        ]
+      },
+      "elastic.cl": {
+        "line": 485,
+        "text": "  float DzpVx= (c1*(vz[below]-vz[center]) + c2*(vz[below2]-vz[above])+",
+        "context": [
+          "  if(i>Nz-sdo - npml || j>Nx-sdo - npml){return;}",
+          "",
+          "  float DzpVx= (c1*(vz[below]-vz[center]) + c2*(vz[below2]-vz[above])+",
+          "               c3*(vz[below3]-vz[above2]) + c4*(vz[below4]-vz[above3]))/dz;",
+          "",
+          "  float DxmVz= (c1*(vz[center]-vz[left]) + c2*(vz[right]-vz[left2])+"
+        ]
+      }
+    },
+    "pcs_chain_checks": {
+      "archive_as_is_forward_075_grad_43": {
+        "relative_errors": {
+          "phi": 0.2290372478984284,
+          "cc": 0.4493341837421517,
+          "sw": 0.200410003136994
+        },
+        "max_relative_error": 0.4493341837421517
+      },
+      "archive_grad_43_with_forward_43": {
+        "relative_errors": {
+          "phi": 1.1211016292956065e-08,
+          "cc": 4.3641064170805165e-07,
+          "sw": 0.00047772960343198025
+        },
+        "max_relative_error": 0.00047772960343198025
+      }
+    }
+  },
+  "branch_checks": {
+    "0.75": {
+      "vp_mu_coeff": 0.75,
+      "pcs_chain_relative_errors": {
+        "phi": 6.898793637305155e-11,
+        "cc": 5.680642695345147e-11,
+        "sw": 1.2295332459195142e-10
+      },
+      "pcs_chain_max_relative_error": 1.2295332459195142e-10,
+      "objective_initial": 0.12403048013649705,
+      "objective_data": 0.12403048013649705,
+      "objective_penalty": 0.0,
+      "gradient_l2_y": 0.5973483888320723,
+      "best_h": 0.001,
+      "best_fd": 0.5815696711760423,
+      "best_grad_dot": 0.5795824608005613,
+      "best_rel_error": 0.003416977318405354,
+      "best_sign_agree": true,
+      "stable_h_range": [
+        0.0003,
+        0.03
+      ],
+      "directional_curve": [
+        {
+          "h": 0.03,
+          "fd": 0.5819164019660336,
+          "grad_dot": 0.5795824608005613,
+          "rel_error": 0.004010784294078869,
+          "sign_agree": true
+        },
+        {
+          "h": 0.01,
+          "fd": 0.5816709874509925,
+          "grad_dot": 0.5795824608005613,
+          "rel_error": 0.0035905635582472784,
+          "sign_agree": true
+        },
+        {
+          "h": 0.003,
+          "fd": 0.581644736562907,
+          "grad_dot": 0.5795824608005613,
+          "rel_error": 0.003545593439961786,
+          "sign_agree": true
+        },
+        {
+          "h": 0.001,
+          "fd": 0.5815696711760423,
+          "grad_dot": 0.5795824608005613,
+          "rel_error": 0.003416977318405354,
+          "sign_agree": true
+        },
+        {
+          "h": 0.0003,
+          "fd": 0.5817714568533139,
+          "grad_dot": 0.5795824608005613,
+          "rel_error": 0.0037626391376992317,
+          "sign_agree": true
+        }
+      ]
+    },
+    "4/3": {
+      "vp_mu_coeff": 1.3333333333333333,
+      "pcs_chain_relative_errors": {
+        "phi": 5.4548031163597806e-11,
+        "cc": 1.1670406621975466e-11,
+        "sw": 9.052159409010967e-11
+      },
+      "pcs_chain_max_relative_error": 9.052159409010967e-11,
+      "objective_initial": 0.039318752245157206,
+      "objective_data": 0.039318752245157206,
+      "objective_penalty": 0.0,
+      "gradient_l2_y": 0.03370047419346251,
+      "best_h": 0.03,
+      "best_fd": 0.03295530391128979,
+      "best_grad_dot": 0.032691391404736286,
+      "best_rel_error": 0.008008195198682259,
+      "best_sign_agree": true,
+      "stable_h_range": [
+        0.0003,
+        0.03
+      ],
+      "directional_curve": [
+        {
+          "h": 0.03,
+          "fd": 0.03295530391128979,
+          "grad_dot": 0.032691391404736286,
+          "rel_error": 0.008008195198682259,
+          "sign_agree": true
+        },
+        {
+          "h": 0.01,
+          "fd": 0.032965432145472956,
+          "grad_dot": 0.032691391404736286,
+          "rel_error": 0.008312972799123545,
+          "sign_agree": true
+        },
+        {
+          "h": 0.003,
+          "fd": 0.032975192196276155,
+          "grad_dot": 0.032691391404736286,
+          "rel_error": 0.008606493931881263,
+          "sign_agree": true
+        },
+        {
+          "h": 0.001,
+          "fd": 0.032981720117994384,
+          "grad_dot": 0.032691391404736286,
+          "rel_error": 0.008802715935355306,
+          "sign_agree": true
+        },
+        {
+          "h": 0.0003,
+          "fd": 0.032980548120726635,
+          "grad_dot": 0.032691391404736286,
+          "rel_error": 0.008767492733349343,
+          "sign_agree": true
+        }
+      ]
+    }
+  },
+  "v0_archive": {
+    "status": "failed",
+    "literal_example_errors": {
+      "wave_constructor": "TypeError: WavePropagator.__init__() got multiple values for argument 'components'",
+      "wave_traceback": "Traceback (most recent call last):\n  File \"/polaris/home/hexc/code/PyFWIC/reproduction/monitoring_2023/checks/round5_archive_native.py\", line 76, in main\n    WavePropagator(inpa, src, rec_loc, model_shape, n_well_rec, chpr=0,\nTypeError: WavePropagator.__init__() got multiple values for argument 'components'\n",
+      "fwi_constructor": "TypeError: FWI.__init__() got multiple values for argument 'components'",
+      "fwi_traceback": "Traceback (most recent call last):\n  File \"/polaris/home/hexc/code/PyFWIC/reproduction/monitoring_2023/checks/round5_archive_native.py\", line 83, in main\n    FWI({}, inpa, src, rec_loc, model_shape, n_well_rec, chpr=chpr,\nTypeError: FWI.__init__() got multiple values for argument 'components'\n"
+    },
+    "compat_test_error": "Traceback (most recent call last):\n  File \"/polaris/home/hexc/code/PyFWIC/reproduction/monitoring_2023/checks/round5_archive_native.py\", line 98, in main\n    d_obs = wave.forward_modeling(model, False)\n  File \"/polaris/home/hexc/code/PyFWIC/runs/round5/archive_pyfwi_4e0e727/src/PyFWI/wave_propagation.py\", line 885, in forward_modeling\n    seismo = self.forward_propagator(model)\n  File \"/polaris/home/hexc/code/PyFWIC/runs/round5/archive_pyfwi_4e0e727/src/PyFWI/wave_propagation.py\", line 645, in forward_propagator\n    self.__kernel(s, coeff)\n  File \"/polaris/home/hexc/code/PyFWIC/runs/round5/archive_pyfwi_4e0e727/src/PyFWI/wave_propagation.py\", line 705, in __kernel\n    self.__injSrc(t_src, s)\n  File \"/polaris/home/hexc/code/PyFWIC/runs/round5/archive_pyfwi_4e0e727/src/PyFWI/wave_propagation.py\", line 655, in __injSrc\n    self.prg.injSrc(self.queue, (self.tnz, self.tnx), None,\n  File \"<generated: 'pyopencl invoker for 'injSrc'-434bc3a078c7b320'>\", line 7, in enqueue_knl_injSrc\npyopencl._cl.LogicError: clSetKernelArg failed: INVALID_ARG_SIZE - when processing arg#18 (1-based): \n",
+    "compat_segfault": "exit 139 (SIGSEGV) in archive forward on Intel CPU OpenCL after np.int32 t shim"
+  },
+  "v1_original_fwi": {
+    "status": "failed_band1_nonfinite",
+    "summary_band1": {
+      "band": 1,
+      "cutoff_Hz": 10.0,
+      "fdom_Hz": 30.0,
+      "duration_s": 0.8,
+      "stage": 1,
+      "active": "phi,cc,sw",
+      "maxiter": 10,
+      "iterations_nit": 0,
+      "evaluations_nfev": 11,
+      "evaluations_logged": 11,
+      "diagnostic_evaluations": 0,
+      "total_evaluations_actual": 11,
+      "status": 99,
+      "stop_reason": "abnormal_or_failed",
+      "message": "FloatingPointError: non-finite original FWI objective; unbounded step diverged",
+      "objective_initial": 0.15643620491027832,
+      "objective_final": NaN,
+      "data_final": NaN,
+      "penalty_final": 0.0,
+      "unified_objective_end": null,
+      "unified_data_end": null,
+      "unified_penalty_end": null,
+      "original_fwi_rms_hist": null,
+      "seconds": 91.02539778780192,
+      "update_l2": 0.0,
+      "error": "Traceback (most recent call last):\n  File \"/polaris/home/hexc/code/PyFWIC/reproduction/monitoring_2023/checks/round5_v1_run.py\", line 269, in main\n    raise FloatingPointError(\"non-finite original FWI objective; unbounded step diverged\")\nFloatingPointError: non-finite original FWI objective; unbounded step diverged\n"
+    },
+    "failure_artifact": "archive_failures/v1_failure_band_01.log"
+  },
+  "v2_current": {
+    "status": "exact_alias_of_p5_baseline_A"
+  },
+  "comparison_rows": [
+    {
+      "label": "p5_V0_archive",
+      "status": "not_completed_or_failed_before_final_model"
+    },
+    {
+      "label": "p5_V1_original",
+      "section": "V1",
+      "sw_top_rmse": "0.0",
+      "sw_middle_rmse": "0.3",
+      "sw_deep_rmse": "0.6000000000000002",
+      "sw_top_mean": "0.20000000000000004",
+      "sw_middle_mean": "0.2",
+      "sw_deep_mean": "0.2",
+      "nrmse_phi": "0.648074069840786",
+      "nrmse_cc": "0.648074069840786",
+      "nrmse_sw": "0.6480740698407861",
+      "nrmse_vp": "0.6269826787545454",
+      "nrmse_vs": "0.6132474844704627",
+      "nrmse_rho": "0.6600409250558766",
+      "ref30_last_cutoff_unified_final": "",
+      "ref30_last_cutoff_unified_start": "",
+      "total_evaluations_nfev": "11",
+      "total_iterations": "0",
+      "n_status_maxiter": "0",
+      "n_status_converged": "0",
+      "n_status_abnormal": "0",
+      "n_nonfinite_logged_evals": "0",
+      "bounds_json": "{\"phi\": {\"whole_touch\": 0.0, \"whole_near\": 0.0, \"min\": 0.3, \"max\": 0.3}, \"cc\": {\"whole_touch\": 0.0, \"whole_near\": 0.0, \"min\": 0.05, \"max\": 0.05}, \"sw\": {\"whole_touch\": 0.0, \"whole_near\": 0.0, \"min\": 0.2, \"max\": 0.2}}",
+      "elapsed_s": "91.4580466337502"
+    },
+    {
+      "label": "p5_V2_current",
+      "section": "V2",
+      "sw_top_rmse": "0.008047474179781054",
+      "sw_middle_rmse": "0.2958790225077503",
+      "sw_deep_rmse": "0.6019118440489065",
+      "sw_top_mean": "0.20098664399695",
+      "sw_middle_mean": "0.2044514309615738",
+      "sw_deep_mean": "0.19815223621611344",
+      "nrmse_phi": "0.661107998371748",
+      "nrmse_cc": "0.6496831312493409",
+      "nrmse_sw": "0.6483754196967848",
+      "nrmse_vp": "0.6248520860675671",
+      "nrmse_vs": "0.6214120820643071",
+      "nrmse_rho": "0.6682945100202685",
+      "ref30_last_cutoff_unified_final": "0.06068421892356209",
+      "ref30_last_cutoff_unified_start": "0.16375832574505747",
+      "total_evaluations_nfev": "68",
+      "total_iterations": "60",
+      "n_status_maxiter": "6",
+      "n_status_converged": "0",
+      "n_status_abnormal": "0",
+      "n_nonfinite_logged_evals": "0",
+      "bounds_json": "{\"phi\": {\"whole_touch\": 0.0, \"whole_near\": 0.0, \"min\": 0.10064505843729013, \"max\": 0.6190045099149465}, \"cc\": {\"whole_touch\": 0.0, \"whole_near\": 0.0, \"min\": 0.039724102015353896, \"max\": 0.05741336442444646}, \"sw\": {\"whole_touch\": 0.0, \"whole_near\": 0.0, \"min\": 0.10072662533100572, \"max\": 0.29111792248938617}}",
+      "elapsed_s": "463.0721608251333"
+    },
+    {
+      "label": "p5_branch_075",
+      "section": "branch",
+      "sw_top_rmse": "0.02555012059239162",
+      "sw_middle_rmse": "0.3032438201042321",
+      "sw_deep_rmse": "0.6015243414258468",
+      "sw_top_mean": "0.21101619836727412",
+      "sw_middle_mean": "0.19725474441680246",
+      "sw_deep_mean": "0.19852293308536048",
+      "nrmse_phi": "0.6907790986091071",
+      "nrmse_cc": "0.6487708583377013",
+      "nrmse_sw": "0.6511325260023865",
+      "nrmse_vp": "0.6410997199405909",
+      "nrmse_vs": "0.6377110887861893",
+      "nrmse_rho": "0.6992082871583629",
+      "ref30_last_cutoff_unified_final": "0.5275436901104403",
+      "ref30_last_cutoff_unified_start": "0.16375832574505747",
+      "total_evaluations_nfev": "70",
+      "total_iterations": "60",
+      "n_status_maxiter": "6",
+      "n_status_converged": "0",
+      "n_status_abnormal": "0",
+      "n_nonfinite_logged_evals": "0",
+      "bounds_json": "{\"phi\": {\"whole_touch\": 0.0001, \"whole_near\": 0.0003, \"min\": 0.06, \"max\": 0.6405106437358636}, \"cc\": {\"whole_touch\": 0.0, \"whole_near\": 0.0, \"min\": 0.03753818951359453, \"max\": 0.08360343670581316}, \"sw\": {\"whole_touch\": 0.0, \"whole_near\": 0.0, \"min\": 0.033340049763857786, \"max\": 0.5194827337050371}}",
+      "elapsed_s": "291.6725162481889"
+    }
+  ]
+}

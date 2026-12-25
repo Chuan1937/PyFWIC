@@ -1,0 +1,490 @@
+[
+  {
+    "label": "p5_V1_original",
+    "section": "V1",
+    "display_name": "original archived FWI on corrected backend: failed at band 1 with non-finite objective (unbounded step)",
+    "description": "original archived FWI on corrected backend: failed at band 1 with non-finite objective (unbounded step)",
+    "diagnostic": true,
+    "run": "runs/round5/p5_V1_original"
+  },
+  {
+    "label": "p5_V2_current",
+    "section": "V2",
+    "display_name": "V2: PR current bounded inverter (exact config/result of p5_baseline_A)",
+    "description": "Same 30 Hz observation, corrected backend, unified bounded inverter; exact result alias of p5_baseline_A",
+    "diagnostic": false,
+    "run": "runs/round5/p5_baseline_A"
+  },
+  {
+    "label": "p5_baseline_A",
+    "section": "baseline",
+    "display_name": "A/10 baseline (30 Hz, uniform M0; Round-4 re-verification)",
+    "description": "A/10 baseline (30 Hz, uniform M0; Round-4 re-verification)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_baseline_A"
+  },
+  {
+    "label": "p5_branch_075",
+    "section": "branch",
+    "display_name": "consistent PCS chain: 075",
+    "description": "consistent PCS chain: 075",
+    "diagnostic": true,
+    "run": "runs/round5/p5_branch_075"
+  },
+  {
+    "label": "p5_cal_xi0.01_beta0.1",
+    "section": "calibration",
+    "display_name": "calibration xi=0.01 beta=0.1 tikhonov=0.01",
+    "description": "calibration xi=0.01 beta=0.1 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi0.01_beta0.1"
+  },
+  {
+    "label": "p5_cal_xi0.01_beta1",
+    "section": "calibration",
+    "display_name": "calibration xi=0.01 beta=1 tikhonov=0.01",
+    "description": "calibration xi=0.01 beta=1 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi0.01_beta1"
+  },
+  {
+    "label": "p5_cal_xi0.01_beta10",
+    "section": "calibration",
+    "display_name": "calibration xi=0.01 beta=10 tikhonov=0.01",
+    "description": "calibration xi=0.01 beta=10 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi0.01_beta10"
+  },
+  {
+    "label": "p5_cal_xi0.01_beta100",
+    "section": "calibration",
+    "display_name": "calibration xi=0.01 beta=100 tikhonov=0.01",
+    "description": "calibration xi=0.01 beta=100 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi0.01_beta100"
+  },
+  {
+    "label": "p5_cal_xi0.01_beta1000",
+    "section": "calibration",
+    "display_name": "calibration xi=0.01 beta=1000 tikhonov=0.01",
+    "description": "calibration xi=0.01 beta=1000 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi0.01_beta1000"
+  },
+  {
+    "label": "p5_cal_xi0.01_beta10000",
+    "section": "calibration",
+    "display_name": "calibration xi=0.01 beta=10000 tikhonov=0.01",
+    "description": "calibration xi=0.01 beta=10000 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi0.01_beta10000"
+  },
+  {
+    "label": "p5_cal_xi0.1_beta0.1",
+    "section": "calibration",
+    "display_name": "calibration xi=0.1 beta=0.1 tikhonov=0.01",
+    "description": "calibration xi=0.1 beta=0.1 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi0.1_beta0.1"
+  },
+  {
+    "label": "p5_cal_xi0.1_beta1",
+    "section": "calibration",
+    "display_name": "calibration xi=0.1 beta=1 tikhonov=0.01",
+    "description": "calibration xi=0.1 beta=1 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi0.1_beta1"
+  },
+  {
+    "label": "p5_cal_xi0.1_beta10",
+    "section": "calibration",
+    "display_name": "calibration xi=0.1 beta=10 tikhonov=0.01",
+    "description": "calibration xi=0.1 beta=10 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi0.1_beta10"
+  },
+  {
+    "label": "p5_cal_xi0.1_beta100",
+    "section": "calibration",
+    "display_name": "calibration xi=0.1 beta=100 tikhonov=0.01",
+    "description": "calibration xi=0.1 beta=100 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi0.1_beta100"
+  },
+  {
+    "label": "p5_cal_xi0.1_beta1000",
+    "section": "calibration",
+    "display_name": "calibration xi=0.1 beta=1000 tikhonov=0.01",
+    "description": "calibration xi=0.1 beta=1000 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi0.1_beta1000"
+  },
+  {
+    "label": "p5_cal_xi0.1_beta10000",
+    "section": "calibration",
+    "display_name": "calibration xi=0.1 beta=10000 tikhonov=0.01",
+    "description": "calibration xi=0.1 beta=10000 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi0.1_beta10000"
+  },
+  {
+    "label": "p5_cal_xi100_beta0.1",
+    "section": "calibration",
+    "display_name": "calibration xi=100 beta=0.1 tikhonov=0.01",
+    "description": "calibration xi=100 beta=0.1 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi100_beta0.1"
+  },
+  {
+    "label": "p5_cal_xi100_beta1",
+    "section": "calibration",
+    "display_name": "calibration xi=100 beta=1 tikhonov=0.01",
+    "description": "calibration xi=100 beta=1 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi100_beta1"
+  },
+  {
+    "label": "p5_cal_xi100_beta10",
+    "section": "calibration",
+    "display_name": "calibration xi=100 beta=10 tikhonov=0.01",
+    "description": "calibration xi=100 beta=10 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi100_beta10"
+  },
+  {
+    "label": "p5_cal_xi100_beta100",
+    "section": "calibration",
+    "display_name": "calibration xi=100 beta=100 tikhonov=0.01",
+    "description": "calibration xi=100 beta=100 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi100_beta100"
+  },
+  {
+    "label": "p5_cal_xi100_beta1000",
+    "section": "calibration",
+    "display_name": "calibration xi=100 beta=1000 tikhonov=0.01",
+    "description": "calibration xi=100 beta=1000 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi100_beta1000"
+  },
+  {
+    "label": "p5_cal_xi100_beta10000",
+    "section": "calibration",
+    "display_name": "calibration xi=100 beta=10000 tikhonov=0.01",
+    "description": "calibration xi=100 beta=10000 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi100_beta10000"
+  },
+  {
+    "label": "p5_cal_xi10_beta0.1",
+    "section": "calibration",
+    "display_name": "calibration xi=10 beta=0.1 tikhonov=0.01",
+    "description": "calibration xi=10 beta=0.1 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi10_beta0.1"
+  },
+  {
+    "label": "p5_cal_xi10_beta1",
+    "section": "calibration",
+    "display_name": "calibration xi=10 beta=1 tikhonov=0.01",
+    "description": "calibration xi=10 beta=1 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi10_beta1"
+  },
+  {
+    "label": "p5_cal_xi10_beta10",
+    "section": "calibration",
+    "display_name": "calibration xi=10 beta=10 tikhonov=0.01",
+    "description": "calibration xi=10 beta=10 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi10_beta10"
+  },
+  {
+    "label": "p5_cal_xi10_beta100",
+    "section": "calibration",
+    "display_name": "calibration xi=10 beta=100 tikhonov=0.01",
+    "description": "calibration xi=10 beta=100 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi10_beta100"
+  },
+  {
+    "label": "p5_cal_xi10_beta1000",
+    "section": "calibration",
+    "display_name": "calibration xi=10 beta=1000 tikhonov=0.01",
+    "description": "calibration xi=10 beta=1000 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi10_beta1000"
+  },
+  {
+    "label": "p5_cal_xi10_beta10000",
+    "section": "calibration",
+    "display_name": "calibration xi=10 beta=10000 tikhonov=0.01",
+    "description": "calibration xi=10 beta=10000 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi10_beta10000"
+  },
+  {
+    "label": "p5_cal_xi1_beta0.1",
+    "section": "calibration",
+    "display_name": "calibration xi=1 beta=0.1 tikhonov=0.01",
+    "description": "calibration xi=1 beta=0.1 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi1_beta0.1"
+  },
+  {
+    "label": "p5_cal_xi1_beta1",
+    "section": "calibration",
+    "display_name": "calibration xi=1 beta=1 tikhonov=0.01",
+    "description": "calibration xi=1 beta=1 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi1_beta1"
+  },
+  {
+    "label": "p5_cal_xi1_beta10",
+    "section": "calibration",
+    "display_name": "calibration xi=1 beta=10 tikhonov=0.01",
+    "description": "calibration xi=1 beta=10 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi1_beta10"
+  },
+  {
+    "label": "p5_cal_xi1_beta100",
+    "section": "calibration",
+    "display_name": "calibration xi=1 beta=100 tikhonov=0.01",
+    "description": "calibration xi=1 beta=100 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi1_beta100"
+  },
+  {
+    "label": "p5_cal_xi1_beta1000",
+    "section": "calibration",
+    "display_name": "calibration xi=1 beta=1000 tikhonov=0.01",
+    "description": "calibration xi=1 beta=1000 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi1_beta1000"
+  },
+  {
+    "label": "p5_cal_xi1_beta10000",
+    "section": "calibration",
+    "display_name": "calibration xi=1 beta=10000 tikhonov=0.01",
+    "description": "calibration xi=1 beta=10000 tikhonov=0.01",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cal_xi1_beta10000"
+  },
+  {
+    "label": "p5_cross_xi0.1_beta1_reg0_seqc",
+    "section": "cross_validation",
+    "display_name": "source cross-validation xi0.1_beta1_reg0_seqc",
+    "description": "source cross-validation xi0.1_beta1_reg0_seqc",
+    "diagnostic": false,
+    "run": "runs/round5/p5_cross_xi0.1_beta1_reg0_seqc"
+  },
+  {
+    "label": "p5_gas300_A",
+    "section": "rock_physics_variant",
+    "display_name": "paired complete inversion with diagnostic rho_gas=0.30 g/cm3 (paper gas=0.10 main)",
+    "description": "paired complete inversion with diagnostic rho_gas=0.30 g/cm3 (paper gas=0.10 main)",
+    "diagnostic": true,
+    "run": "runs/round5/p5_gas300_A"
+  },
+  {
+    "label": "p5_reg_xi0.01_beta0.1_reg0",
+    "section": "regularization",
+    "display_name": "top-3 refined reg=0 (xi=0.01, beta=0.1)",
+    "description": "top-3 refined reg=0 (xi=0.01, beta=0.1)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_reg_xi0.01_beta0.1_reg0"
+  },
+  {
+    "label": "p5_reg_xi0.01_beta0.1_reg0.001",
+    "section": "regularization",
+    "display_name": "top-3 refined reg=0.001 (xi=0.01, beta=0.1)",
+    "description": "top-3 refined reg=0.001 (xi=0.01, beta=0.1)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_reg_xi0.01_beta0.1_reg0.001"
+  },
+  {
+    "label": "p5_reg_xi0.01_beta0.1_reg0.1",
+    "section": "regularization",
+    "display_name": "top-3 refined reg=0.1 (xi=0.01, beta=0.1)",
+    "description": "top-3 refined reg=0.1 (xi=0.01, beta=0.1)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_reg_xi0.01_beta0.1_reg0.1"
+  },
+  {
+    "label": "p5_reg_xi0.01_beta0.1_reg1",
+    "section": "regularization",
+    "display_name": "top-3 refined reg=1 (xi=0.01, beta=0.1)",
+    "description": "top-3 refined reg=1 (xi=0.01, beta=0.1)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_reg_xi0.01_beta0.1_reg1"
+  },
+  {
+    "label": "p5_reg_xi0.01_beta1_reg0",
+    "section": "regularization",
+    "display_name": "top-3 refined reg=0 (xi=0.01, beta=1)",
+    "description": "top-3 refined reg=0 (xi=0.01, beta=1)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_reg_xi0.01_beta1_reg0"
+  },
+  {
+    "label": "p5_reg_xi0.01_beta1_reg0.001",
+    "section": "regularization",
+    "display_name": "top-3 refined reg=0.001 (xi=0.01, beta=1)",
+    "description": "top-3 refined reg=0.001 (xi=0.01, beta=1)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_reg_xi0.01_beta1_reg0.001"
+  },
+  {
+    "label": "p5_reg_xi0.01_beta1_reg0.1",
+    "section": "regularization",
+    "display_name": "top-3 refined reg=0.1 (xi=0.01, beta=1)",
+    "description": "top-3 refined reg=0.1 (xi=0.01, beta=1)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_reg_xi0.01_beta1_reg0.1"
+  },
+  {
+    "label": "p5_reg_xi0.01_beta1_reg1",
+    "section": "regularization",
+    "display_name": "top-3 refined reg=1 (xi=0.01, beta=1)",
+    "description": "top-3 refined reg=1 (xi=0.01, beta=1)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_reg_xi0.01_beta1_reg1"
+  },
+  {
+    "label": "p5_reg_xi0.1_beta1_reg0",
+    "section": "regularization",
+    "display_name": "top-3 refined reg=0 (xi=0.1, beta=1)",
+    "description": "top-3 refined reg=0 (xi=0.1, beta=1)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_reg_xi0.1_beta1_reg0"
+  },
+  {
+    "label": "p5_reg_xi0.1_beta1_reg0.001",
+    "section": "regularization",
+    "display_name": "top-3 refined reg=0.001 (xi=0.1, beta=1)",
+    "description": "top-3 refined reg=0.001 (xi=0.1, beta=1)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_reg_xi0.1_beta1_reg0.001"
+  },
+  {
+    "label": "p5_reg_xi0.1_beta1_reg0.1",
+    "section": "regularization",
+    "display_name": "top-3 refined reg=0.1 (xi=0.1, beta=1)",
+    "description": "top-3 refined reg=0.1 (xi=0.1, beta=1)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_reg_xi0.1_beta1_reg0.1"
+  },
+  {
+    "label": "p5_reg_xi0.1_beta1_reg1",
+    "section": "regularization",
+    "display_name": "top-3 refined reg=1 (xi=0.1, beta=1)",
+    "description": "top-3 refined reg=1 (xi=0.1, beta=1)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_reg_xi0.1_beta1_reg1"
+  },
+  {
+    "label": "p5_seq_b",
+    "section": "six_stage_seq",
+    "display_name": "six-stage source fdom sequence 5,10,15,20,30,30 Hz at cutoffs A",
+    "description": "six-stage source fdom sequence 5,10,15,20,30,30 Hz at cutoffs A",
+    "diagnostic": false,
+    "run": "runs/round5/p5_seq_b"
+  },
+  {
+    "label": "p5_seq_c",
+    "section": "six_stage_seq",
+    "display_name": "six-stage source fdom sequence 5,5,10,15,20,30 Hz at cutoffs A",
+    "description": "six-stage source fdom sequence 5,5,10,15,20,30 Hz at cutoffs A",
+    "diagnostic": false,
+    "run": "runs/round5/p5_seq_c"
+  },
+  {
+    "label": "p5_seq_d",
+    "section": "six_stage_seq",
+    "display_name": "six-stage source fdom sequence 10,10,15,20,30,30 Hz at cutoffs A",
+    "description": "six-stage source fdom sequence 10,10,15,20,30,30 Hz at cutoffs A",
+    "diagnostic": false,
+    "run": "runs/round5/p5_seq_d"
+  },
+  {
+    "label": "p5_single_f005",
+    "section": "single_freq",
+    "display_name": "single band 10 Hz, 10 L-BFGS-B iters, Ricker fdom=5 Hz (t=0.8 s)",
+    "description": "single band 10 Hz, 10 L-BFGS-B iters, Ricker fdom=5 Hz (t=0.8 s)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_single_f005"
+  },
+  {
+    "label": "p5_single_f0075",
+    "section": "single_freq",
+    "display_name": "single band 10 Hz, 10 L-BFGS-B iters, Ricker fdom=7.5 Hz (t=0.8 s)",
+    "description": "single band 10 Hz, 10 L-BFGS-B iters, Ricker fdom=7.5 Hz (t=0.8 s)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_single_f0075"
+  },
+  {
+    "label": "p5_single_f010",
+    "section": "single_freq",
+    "display_name": "single band 10 Hz, 10 L-BFGS-B iters, Ricker fdom=10 Hz (t=0.8 s)",
+    "description": "single band 10 Hz, 10 L-BFGS-B iters, Ricker fdom=10 Hz (t=0.8 s)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_single_f010"
+  },
+  {
+    "label": "p5_single_f015",
+    "section": "single_freq",
+    "display_name": "single band 10 Hz, 10 L-BFGS-B iters, Ricker fdom=15 Hz (t=0.8 s)",
+    "description": "single band 10 Hz, 10 L-BFGS-B iters, Ricker fdom=15 Hz (t=0.8 s)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_single_f015"
+  },
+  {
+    "label": "p5_single_f020",
+    "section": "single_freq",
+    "display_name": "single band 10 Hz, 10 L-BFGS-B iters, Ricker fdom=20 Hz (t=0.8 s)",
+    "description": "single band 10 Hz, 10 L-BFGS-B iters, Ricker fdom=20 Hz (t=0.8 s)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_single_f020"
+  },
+  {
+    "label": "p5_single_f030",
+    "section": "single_freq",
+    "display_name": "single band 10 Hz, 10 L-BFGS-B iters, Ricker fdom=30 Hz (t=0.8 s)",
+    "description": "single band 10 Hz, 10 L-BFGS-B iters, Ricker fdom=30 Hz (t=0.8 s)",
+    "diagnostic": false,
+    "run": "runs/round5/p5_single_f030"
+  },
+  {
+    "label": "p5_window_t1.2_f30",
+    "section": "window",
+    "display_name": "single band 10 Hz, duration 1.2 s, fdom=30 Hz",
+    "description": "single band 10 Hz, duration 1.2 s, fdom=30 Hz",
+    "diagnostic": false,
+    "run": "runs/round5/p5_window_t1.2_f30"
+  },
+  {
+    "label": "p5_window_t1.2_f5",
+    "section": "window",
+    "display_name": "single band 10 Hz, duration 1.2 s, fdom=5 Hz",
+    "description": "single band 10 Hz, duration 1.2 s, fdom=5 Hz",
+    "diagnostic": false,
+    "run": "runs/round5/p5_window_t1.2_f5"
+  },
+  {
+    "label": "p5_window_t1.6_f30",
+    "section": "window",
+    "display_name": "single band 10 Hz, duration 1.6 s, fdom=30 Hz",
+    "description": "single band 10 Hz, duration 1.6 s, fdom=30 Hz",
+    "diagnostic": false,
+    "run": "runs/round5/p5_window_t1.6_f30"
+  },
+  {
+    "label": "p5_window_t1.6_f5",
+    "section": "window",
+    "display_name": "single band 10 Hz, duration 1.6 s, fdom=5 Hz",
+    "description": "single band 10 Hz, duration 1.6 s, fdom=5 Hz",
+    "diagnostic": false,
+    "run": "runs/round5/p5_window_t1.6_f5"
+  }
+]

@@ -44,6 +44,25 @@ __kernel void MakeGradZero(__global float *Gmu,__global float *Glam, __global fl
         ////                        source injection                        ////
         ////////////////////////////////////////////////////////////////////////
         ////////////////////////////////////////////////////////////////////////
+__kernel void injSrcOnly(__global float *vx,__global float *vz,
+                         __global float *taux, __global float *tauz, __global float *tauxz,
+                         __global int *sourcex, __global int *sourcez,
+                         float vsrcx, float vsrcz,
+                         float tsrcx, float tsrcz)
+{
+  int i = get_global_id(0) ;
+  int j = get_global_id(1) ;
+  int s = get_global_id(2);
+  int o = s * Nx * Nz;
+
+  if (i==sourcez[s] && j==sourcex[s]){
+    vx[o + center] += vsrcx;
+    vz[o + center] += vsrcz;
+    taux[o + center] += tsrcx;
+    tauz[o + center] += tsrcz;
+  }
+}
+
 __kernel void injSrc(__global float *vx,__global float *vz,
                      __global float *taux, __global float *tauz, __global float *tauxz,
                      __global float *seismogram_vxi,__global float *seismogram_vzi,

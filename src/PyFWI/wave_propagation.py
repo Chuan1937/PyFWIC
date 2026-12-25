@@ -195,6 +195,7 @@ class WavePreparation:
             setattr(self.prg, name, cl.Kernel(self.prg, name))
         if self.acq_type == 2:
             self.prg.injSrc = cl.Kernel(self.prg, "injSrc")
+            self.prg.injSrcOnly = cl.Kernel(self.prg, "injSrcOnly")
             self.prg.Adj_injSrc = cl.Kernel(self.prg, "Adj_injSrc")
 
         self.mf = cl.mem_flags
@@ -709,6 +710,12 @@ class WavePropagator(WavePreparation):
             self.srcx_b, self.srcz_b,
             np.float32(0), np.float32(0), np.float32(0), np.float32(0),
             np.int32(0))
+        if self.acq_type == 2:
+            self.prg.injSrcOnly.set_args(
+                self.vx_b, self.vz_b,
+                self.taux_b, self.tauz_b, self.tauxz_b,
+                self.srcx_b, self.srcz_b,
+                np.float32(0), np.float32(0), np.float32(0), np.float32(0))
 
     def forward_propagator(self, model):
         """ This function is in charge of forward modelling for acoustic case
@@ -736,6 +743,17 @@ class WavePropagator(WavePreparation):
     
     def __injSrc(self, t):
         src_kv_x, src_kv_z, src_kt_x, src_kt_z, src_kt_xz = np.float32(self.src(t))
+        if self.acq_type == 2:
+            # Deterministic ordering: inject the source first, then record the
+            # receivers with zero-amplitude injection (avoids the co-located
+            # source/receiver race present in the single-kernel form).
+            inj = self.prg.injSrcOnly
+            inj.set_arg(7, np.float32(src_kv_x))
+            inj.set_arg(8, np.float32(src_kv_z))
+            inj.set_arg(9, np.float32(src_kt_x))
+            inj.set_arg(10, np.float32(src_kt_z))
+            cl.enqueue_nd_range_kernel(self.queue, inj, (self.tnz, self.tnx, int(self.ns)), None)
+            src_kv_x = src_kv_z = src_kt_x = src_kt_z = np.float32(0)
         kernel = self.prg.injSrc
         kernel.set_arg(13, np.float32(src_kv_x))
         kernel.set_arg(14, np.float32(src_kv_z))

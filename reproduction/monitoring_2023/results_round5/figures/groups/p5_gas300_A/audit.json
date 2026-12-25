@@ -1,0 +1,64 @@
+{
+  "columns": [
+    50
+  ],
+  "panels": {
+    "4a": {
+      "min": 0.09342079905465325,
+      "max": 0.6163042663590436,
+      "limits": [
+        0.1,
+        0.3
+      ],
+      "clipped_fraction": 0.5109
+    },
+    "4b": {
+      "min": 0.03895290455568789,
+      "max": 0.05771546323854682,
+      "limits": [
+        0.05,
+        0.15
+      ],
+      "clipped_fraction": 0.4989
+    },
+    "4c": {
+      "min": 0.10063181407716486,
+      "max": 0.2733244341923029,
+      "limits": [
+        0.2,
+        0.8
+      ],
+      "clipped_fraction": 0.5106
+    },
+    "4d": {
+      "min": 1.4765277495060671,
+      "max": 3.3157869528074655,
+      "limits": [
+        1.92,
+        3.11
+      ],
+      "clipped_fraction": 0.0155
+    },
+    "4e": {
+      "min": 0.8278659708063988,
+      "max": 1.9911392643051573,
+      "limits": [
+        1.17,
+        1.75
+      ],
+      "clipped_fraction": 0.1426
+    },
+    "4f": {
+      "min": 1.1328349925920411,
+      "max": 2.4266974491061517,
+      "limits": [
+        2.03,
+        2.51
+      ],
+      "clipped_fraction": 0.8655
+    }
+  },
+  "label": "p5_gas300_A",
+  "section": "rock_physics_variant",
+  "display_name": "paired complete inversion with diagnostic rho_gas=0.30 g/cm3 (paper gas=0.10 main)"
+}

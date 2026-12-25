@@ -1,0 +1,64 @@
+{
+  "columns": [
+    50
+  ],
+  "panels": {
+    "4a": {
+      "min": 0.24237789967489223,
+      "max": 0.3098600926211582,
+      "limits": [
+        0.1,
+        0.3
+      ],
+      "clipped_fraction": 0.3035
+    },
+    "4b": {
+      "min": 0.04905563523148969,
+      "max": 0.05040054890635294,
+      "limits": [
+        0.05,
+        0.15
+      ],
+      "clipped_fraction": 0.7349
+    },
+    "4c": {
+      "min": 0.19900139810241543,
+      "max": 0.2158712473012786,
+      "limits": [
+        0.2,
+        0.8
+      ],
+      "clipped_fraction": 0.3121
+    },
+    "4d": {
+      "min": 2.07744614383584,
+      "max": 2.3126851194000104,
+      "limits": [
+        1.92,
+        3.11
+      ],
+      "clipped_fraction": 0.0
+    },
+    "4e": {
+      "min": 1.18301906258717,
+      "max": 1.3290780489897123,
+      "limits": [
+        1.17,
+        1.75
+      ],
+      "clipped_fraction": 0.0
+    },
+    "4f": {
+      "min": 1.9122101723611427,
+      "max": 2.075198949364556,
+      "limits": [
+        2.03,
+        2.51
+      ],
+      "clipped_fraction": 0.9994
+    }
+  },
+  "label": "p5_window_t1.6_f5",
+  "section": "window",
+  "display_name": "single band 10 Hz, duration 1.6 s, fdom=5 Hz"
+}

@@ -1,0 +1,64 @@
+{
+  "columns": [
+    50
+  ],
+  "panels": {
+    "4a": {
+      "min": 0.09120560421036145,
+      "max": 0.6216472788517817,
+      "limits": [
+        0.1,
+        0.3
+      ],
+      "clipped_fraction": 0.5263
+    },
+    "4b": {
+      "min": 0.039202025716464174,
+      "max": 0.05969284897150354,
+      "limits": [
+        0.05,
+        0.15
+      ],
+      "clipped_fraction": 0.4876
+    },
+    "4c": {
+      "min": 0.10641959274213872,
+      "max": 0.2779520220401283,
+      "limits": [
+        0.2,
+        0.8
+      ],
+      "clipped_fraction": 0.5241
+    },
+    "4d": {
+      "min": 1.4782818594050493,
+      "max": 3.3430111377726175,
+      "limits": [
+        1.92,
+        3.11
+      ],
+      "clipped_fraction": 0.0109
+    },
+    "4e": {
+      "min": 0.8205150925652887,
+      "max": 2.0086047614152633,
+      "limits": [
+        1.17,
+        1.75
+      ],
+      "clipped_fraction": 0.1339
+    },
+    "4f": {
+      "min": 1.1269904314883272,
+      "max": 2.432097676813242,
+      "limits": [
+        2.03,
+        2.51
+      ],
+      "clipped_fraction": 0.8464
+    }
+  },
+  "label": "p5_seq_b",
+  "section": "six_stage_seq",
+  "display_name": "six-stage source fdom sequence 5,10,15,20,30,30 Hz at cutoffs A"
+}

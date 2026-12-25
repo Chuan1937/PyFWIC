@@ -1,0 +1,133 @@
+literal example errors: {'wave_constructor': "TypeError: WavePropagator.__init__() got multiple values for argument 'components'", 'fwi_constructor': "TypeError: FWI.__init__() got multiple values for argument 'components'"}
+/home1/hexc/miniforge3/envs/pyfwi/lib/python3.10/site-packages/pyopencl/cache.py:527: CompilerWarning: Built kernel retrieved from cache. Original from-source build had warnings:
+Build on <pyopencl.Device 'AMD EPYC 7513 32-Core Processor' on 'Intel(R) OpenCL' at 0x55e9ca27ead8> succeeded, but said:
+
+Compilation started
+Compilation done
+Linking started
+Linking done
+Device build started
+Options used by backend compiler: -I /home1/hexc/miniforge3/envs/pyfwi/lib/python3.10/site-packages/pyopencl/cl
+Device build done
+remark: <unknown>:0:0: Kernel was 8-way vectorized4 gathers4 scatters
+remark: <unknown>:0:0: Kernel was 8-way vectorized10 gathers5 scatters
+remark: <unknown>:0:0: Kernel was 8-way vectorized4 gathers5 scatters
+remark: <unknown>:0:0: 11 instructions in function
+remark: <unknown>:0:0: 9 instructions in function
+remark: <unknown>:0:0: 9 instructions in function
+remark: <unknown>:0:0: 21 instructions in function
+remark: <unknown>:0:0: 35 instructions in function
+remark: <unknown>:0:0: 62 instructions in function
+remark: <unknown>:0:0: 11 instructions in function
+remark: <unknown>:0:0: 9 instructions in function
+remark: <unknown>:0:0: 9 instructions in function
+remark: <unknown>:0:0: 21 instructions in function
+remark: <unknown>:0:0: 35 instructions in function
+remark: <unknown>:0:0: 62 instructions in function
+remark: <unknown>:0:0: 544 instructions in function
+remark: <unknown>:0:0: 518 instructions in function
+remark: <unknown>:0:0: 474 instructions in function
+Kernel "injSrc" was successfully vectorized (8)
+Kernel "Adj_injSrc" was successfully vectorized (8)
+Kernel "hessian_seismogram" was successfully vectorized (8)
+Done.
+  _create_built_program_from_source_cached(
+/home1/hexc/miniforge3/envs/pyfwi/lib/python3.10/site-packages/pyopencl/cache.py:531: CompilerWarning: From-binary build succeeded, but resulted in non-empty logs:
+Build on <pyopencl.Device 'AMD EPYC 7513 32-Core Processor' on 'Intel(R) OpenCL' at 0x55e9ca27ead8> succeeded, but said:
+
+Device build started
+Options used by backend compiler: -I /home1/hexc/miniforge3/envs/pyfwi/lib/python3.10/site-packages/pyopencl/cl
+Device build done
+Reload Program Binary Object.
+  prg.build(options_bytes, devices)
+/home1/hexc/miniforge3/envs/pyfwi/lib/python3.10/site-packages/pyopencl/cache.py:527: CompilerWarning: Built kernel retrieved from cache. Original from-source build had warnings:
+Build on <pyopencl.Device 'AMD EPYC 7513 32-Core Processor' on 'Intel(R) OpenCL' at 0x55e9ca27ead8> succeeded, but said:
+
+Compilation started
+Compilation done
+Linking started
+Linking done
+Device build started
+Options used by backend compiler: -I /home1/hexc/miniforge3/envs/pyfwi/lib/python3.10/site-packages/pyopencl/cl
+Device build done
+remark: <unknown>:0:0: Kernel was 8-way vectorized5 scatters
+remark: <unknown>:0:0: Kernel was 8-way vectorized6 scatters
+remark: <unknown>:0:0: Kernel was 8-way vectorized14 gathers14 scatters
+remark: <unknown>:0:0: Kernel was 8-way vectorized33 gathers5 scatters
+remark: <unknown>:0:0: Kernel was 8-way vectorized
+remark: <unknown>:0:0: Kernel was 8-way vectorized
+remark: <unknown>:0:0: Kernel was 8-way vectorized
+remark: <unknown>:0:0: Kernel was 8-way vectorized
+remark: <unknown>:0:0: Kernel was 8-way vectorized20 gathers10 scatters
+remark: <unknown>:0:0: Kernel was 8-way vectorized
+remark: <unknown>:0:0: Kernel was 8-way vectorized
+remark: <unknown>:0:0: Kernel was 8-way vectorized
+remark: <unknown>:0:0: 11 instructions in function
+remark: <unknown>:0:0: 9 instructions in function
+remark: <unknown>:0:0: 9 instructions in function
+remark: <unknown>:0:0: 21 instructions in function
+remark: <unknown>:0:0: 35 instructions in function
+remark: <unknown>:0:0: 62 instructions in function
+remark: <unknown>:0:0: 11 instructions in function
+remark: <unknown>:0:0: 9 instructions in function
+remark: <unknown>:0:0: 9 instructions in function
+remark: <unknown>:0:0: 21 instructions in function
+remark: <unknown>:0:0: 35 instructions in function
+remark: <unknown>:0:0: 62 instructions in function
+remark: <unknown>:0:0: 54 instructions in function
+remark: <unknown>:0:0: 56 instructions in function
+remark: <unknown>:0:0: 1409 instructions in function
+remark: <unknown>:0:0: 2918 instructions in function
+remark: <unknown>:0:0: 401 instructions in function
+remark: <unknown>:0:0: 387 instructions in function
+remark: <unknown>:0:0: 554 instructions in function
+remark: <unknown>:0:0: 387 instructions in function
+remark: <unknown>:0:0: 1095 instructions in function
+remark: <unknown>:0:0: 591 instructions in function
+remark: <unknown>:0:0: 863 instructions in function
+remark: <unknown>:0:0: 1051 instructions in function
+Kernel "MakeAllZero" was not vectorized
+Kernel "MakeGradZero" was not vectorized
+Kernel "injSrc" was successfully vectorized (8)
+Kernel "forward_hessian_src_preparing" was successfully vectorized (8)
+Kernel "update_velx" was successfully vectorized (8)
+Kernel "update_velz" was successfully vectorized (8)
+Kernel "update_tauz" was successfully vectorized (8)
+Kernel "update_tauxz" was successfully vectorized (8)
+Kernel "Adj_injSrc" was successfully vectorized (8)
+Kernel "Adj_update_tau" was successfully vectorized (8)
+Kernel "Adj_update_v" was successfully vectorized (8)
+Kernel "Grad" was successfully vectorized (8)
+Done.
+  _create_built_program_from_source_cached(
+/home1/hexc/miniforge3/envs/pyfwi/lib/python3.10/site-packages/pyopencl/cache.py:527: CompilerWarning: Built kernel retrieved from cache. Original from-source build had warnings:
+Build on <pyopencl.Device 'AMD EPYC 7513 32-Core Processor' on 'Intel(R) OpenCL' at 0x55e9ca27ead8> succeeded, but said:
+
+Compilation started
+Compilation done
+Linking started
+Linking done
+Device build started
+Options used by backend compiler: -I /home1/hexc/miniforge3/envs/pyfwi/lib/python3.10/site-packages/pyopencl/cl
+Device build done
+remark: <unknown>:0:0: Kernel was 8-way vectorized4 gathers4 scatters
+remark: <unknown>:0:0: Kernel was 8-way vectorized
+remark: <unknown>:0:0: 11 instructions in function
+remark: <unknown>:0:0: 9 instructions in function
+remark: <unknown>:0:0: 9 instructions in function
+remark: <unknown>:0:0: 21 instructions in function
+remark: <unknown>:0:0: 35 instructions in function
+remark: <unknown>:0:0: 62 instructions in function
+remark: <unknown>:0:0: 11 instructions in function
+remark: <unknown>:0:0: 9 instructions in function
+remark: <unknown>:0:0: 9 instructions in function
+remark: <unknown>:0:0: 21 instructions in function
+remark: <unknown>:0:0: 35 instructions in function
+remark: <unknown>:0:0: 62 instructions in function
+remark: <unknown>:0:0: 547 instructions in function
+remark: <unknown>:0:0: 140 instructions in function
+Kernel "injSrc" was successfully vectorized (8)
+Kernel "Adj_injSrc" was successfully vectorized (8)
+Done.
+  _create_built_program_from_source_cached(
+timeout: the monitored command dumped core
