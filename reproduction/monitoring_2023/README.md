@@ -43,3 +43,5 @@ Fig. 2/3、9/10 为 BL、ML、初始、ML−BL，Fig. 11 为绝对相对变化�
 第二轮 P2 复核（精确伴随 + `chpr=100` 重跑 Marmousi σ=11/5/9/14，以及表 1、式 (9)–(15)、单位、储层掩膜的独立审计与 A1/A2/储层外/全域 ΔSw RMSE、峰值、剖面）另存于 `results_round2/p2/`，详见该目录 `README.md`。
 
 第三轮 Layered PCS 诊断（低频/周波跳跃、每段迭代上限 10–100、参数串扰五组、分层梯度/更新/边界与同色标 Fig. 4–5 审计）另存于 `results_round3/`，运行脚本为 `checks/round3_run.py`、`checks/round3_lowfreq.py`、`checks/round3_metrics.py`、`checks/round3_figures.py`，详见 `results_round3/README.md`。
+
+第四轮 Layered 分阶段更新顺序、均匀初模 only-Sw 对照、初始模型 α 敏感性、BG 诊断及深部照明/参数尺度/近似 Hessian 对角预条件另存于 `results_round4/`，运行脚本为 `checks/round4_run.py`、`round4_common.py`、`round4_checks.py`、`round4_metrics.py`、`round4_alpha_report.py`、`round4_figures.py`，详见 `results_round4/README.md`。

@@ -1,0 +1,23 @@
+{
+  "manifest": "reproduction/monitoring_2023/results_round4/manifest.json",
+  "device": "0:1",
+  "n_runs": 17,
+  "n_stage_records": 162,
+  "layer_ranges": {
+    "top": [
+      0,
+      37
+    ],
+    "middle": [
+      37,
+      65
+    ],
+    "deep": [
+      65,
+      100
+    ]
+  },
+  "center_column": 50,
+  "nrmse_definition": "RMS(estimate - truth) / ptp(truth) in displayed units",
+  "unified_objective": "data loss (weight=1/filtered observation energy) + Tikhonov with denominator fixed to 3 parameters"
+}
