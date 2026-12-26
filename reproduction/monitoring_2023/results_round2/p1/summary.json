@@ -1,0 +1,84 @@
+{
+  "commit": "3654364a759619b1909ca0325d7807b59fb0e79c",
+  "elapsed_s": 66.79484316986054,
+  "bands": [
+    {
+      "band": 1,
+      "cutoff_Hz": 10,
+      "iterations": 10,
+      "evaluations": 11,
+      "status": 1,
+      "objective_initial": 0.039318752245157206,
+      "objective_final": 0.03154048513108865,
+      "update_l2": 1.1765874771741636,
+      "gradient_l2_initial": 0.03422092724632124,
+      "gradient_l2_final": 0.016295677468157535,
+      "seconds": 10.852628430351615
+    },
+    {
+      "band": 2,
+      "cutoff_Hz": 20,
+      "iterations": 10,
+      "evaluations": 12,
+      "status": 1,
+      "objective_initial": 0.09695020076941391,
+      "objective_final": 0.06762550949859028,
+      "update_l2": 2.061343019336746,
+      "gradient_l2_initial": 0.05036919311039713,
+      "gradient_l2_final": 0.03666817987424033,
+      "seconds": 11.716408374719322
+    },
+    {
+      "band": 3,
+      "cutoff_Hz": 25,
+      "iterations": 10,
+      "evaluations": 11,
+      "status": 1,
+      "objective_initial": 0.08163835914025934,
+      "objective_final": 0.06702095052770883,
+      "update_l2": 1.672793402848922,
+      "gradient_l2_initial": 0.053786440229621604,
+      "gradient_l2_final": 0.07170182910411632,
+      "seconds": 10.652056594379246
+    },
+    {
+      "band": 4,
+      "cutoff_Hz": 35,
+      "iterations": 10,
+      "evaluations": 12,
+      "status": 1,
+      "objective_initial": 0.07821794417066004,
+      "objective_final": 0.06557460466313204,
+      "update_l2": 1.0182075573613514,
+      "gradient_l2_initial": 0.08881897799792968,
+      "gradient_l2_final": 0.01939119976662174,
+      "seconds": 11.65250900015235
+    },
+    {
+      "band": 5,
+      "cutoff_Hz": 40,
+      "iterations": 10,
+      "evaluations": 11,
+      "status": 1,
+      "objective_initial": 0.06754758216326028,
+      "objective_final": 0.06196553068724634,
+      "update_l2": 1.027220173757853,
+      "gradient_l2_initial": 0.022218665488171783,
+      "gradient_l2_final": 0.019489753941694686,
+      "seconds": 10.675259098410606
+    },
+    {
+      "band": 6,
+      "cutoff_Hz": 55,
+      "iterations": 10,
+      "evaluations": 11,
+      "status": 1,
+      "objective_initial": 0.06416854875228276,
+      "objective_final": 0.06068421892356209,
+      "update_l2": 0.5756369710242656,
+      "gradient_l2_initial": 0.02390707683992883,
+      "gradient_l2_final": 0.014088205327337304,
+      "seconds": 10.858565378002822
+    }
+  ]
+}

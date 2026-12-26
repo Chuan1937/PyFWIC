@@ -1,0 +1,64 @@
+{
+  "columns": [
+    50
+  ],
+  "panels": {
+    "4a": {
+      "min": 0.3,
+      "max": 0.3,
+      "limits": [
+        0.1,
+        0.3
+      ],
+      "clipped_fraction": 0.0
+    },
+    "4b": {
+      "min": 0.05,
+      "max": 0.05,
+      "limits": [
+        0.05,
+        0.15
+      ],
+      "clipped_fraction": 0.0
+    },
+    "4c": {
+      "min": 0.2,
+      "max": 0.2,
+      "limits": [
+        0.2,
+        0.8
+      ],
+      "clipped_fraction": 0.0
+    },
+    "4d": {
+      "min": 2.1065009264554955,
+      "max": 2.1065009264554955,
+      "limits": [
+        1.92,
+        3.11
+      ],
+      "clipped_fraction": 0.0
+    },
+    "4e": {
+      "min": 1.2020690240750842,
+      "max": 1.2020690240750842,
+      "limits": [
+        1.17,
+        1.75
+      ],
+      "clipped_fraction": 0.0
+    },
+    "4f": {
+      "min": 1.9354999999999998,
+      "max": 1.9354999999999998,
+      "limits": [
+        2.03,
+        2.51
+      ],
+      "clipped_fraction": 1.0
+    }
+  },
+  "label": "p5_V1_original",
+  "section": "V1",
+  "display_name": "original archived FWI on corrected backend: failed at band 1 with non-finite objective (unbounded step)"
+}

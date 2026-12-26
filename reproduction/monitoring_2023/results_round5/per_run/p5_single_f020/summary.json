@@ -1,0 +1,264 @@
+{
+  "label": "p5_single_f020",
+  "commit": "ef22a2a0f78ae51ac07d89001706fd8007e822f5",
+  "git_dirty_at_run": true,
+  "config_hash": "f75c398d8d0d6e9b19ddb4d6ee7781dd2d1e0b9b309666c434e125f605f6fb53",
+  "device": {
+    "arg": "1:0",
+    "index": "1:0",
+    "name": "AMD EPYC 7513 32-Core Processor                ",
+    "platform": "Intel(R) OpenCL",
+    "driver": "2026.20.3.0.19_160000.xmain-hotfix",
+    "memory_bytes": 810665988096,
+    "type": 2
+  },
+  "environment": {
+    "python": "3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "matplotlib": "3.10.9",
+    "pyopencl": "2026.1.3",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYOPENCL_CTX": "1:0",
+    "LD_LIBRARY_PATH": "/opt/intel/oneapi/tbb/2022.3/lib:/opt/intel/oneapi/compiler/latest/lib",
+    "OCL_ICD_VENDORS": "/etc/OpenCL/vendors"
+  },
+  "bands": [
+    {
+      "band": 1,
+      "cutoff_Hz": 10.0,
+      "band_seconds": 52.620527043007314,
+      "stages": [
+        {
+          "band": 1,
+          "cutoff_Hz": 10.0,
+          "fdom_Hz": 20.0,
+          "duration_s": 0.8,
+          "stage": 1,
+          "active": "phi,cc,sw",
+          "maxiter": 10,
+          "iterations_nit": 10,
+          "evaluations_nfev": 11,
+          "evaluations_logged": 11,
+          "diagnostic_evaluations": 1,
+          "total_evaluations_actual": 12,
+          "status": 1,
+          "stop_reason": "max_iterations",
+          "message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+          "seconds": 52.52063084207475,
+          "objective_initial": 0.030633303761919993,
+          "objective_final": 0.02520453696499312,
+          "data_final": 0.02520440162396574,
+          "penalty_final": 1.3534102737701536e-07,
+          "unified_objective_end": 0.02520453696499312,
+          "unified_data_end": 0.02520440162396574,
+          "unified_penalty_end": 1.3534102737701536e-07,
+          "endpoint_loss_minus_eval_final": 0.0,
+          "gradient_l2_u_initial": 0.02672773429313069,
+          "gradient_l2_u_final": 0.010123973218022605,
+          "gradient_l2_y_initial": 0.026321829652256996,
+          "gradient_l2_y_final": 0.00958511813829357,
+          "update_l2": 1.0138623575132588,
+          "cache_key": "f7534de42603d9fbafe4365b21b59b14e1545c72fc35bdcdeb93d8de6f2d2660",
+          "cache_path": "/polaris/home/hexc/code/PyFWIC/runs/round5/cache/obs_f20_t0.8_f7534de42603d9fb.npz"
+        }
+      ]
+    }
+  ],
+  "source_audits": [
+    {
+      "fdom_Hz": 20.0,
+      "duration_s": 0.8,
+      "cache_path": "/polaris/home/hexc/code/PyFWIC/runs/round5/cache/obs_f20_t0.8_f7534de42603d9fb.npz",
+      "cache_key": "f7534de42603d9fbafe4365b21b59b14e1545c72fc35bdcdeb93d8de6f2d2660",
+      "cache_hit": false,
+      "cache_verified_max_abs_diff": null,
+      "obs_sha256": "d3836b0dc8912a5fa9614775f3c6acc7104b40706f9aa0e50a467cf729e3c083",
+      "wavelet": {
+        "fdom_requested_Hz": 20.0,
+        "source_dt_s": 0.001,
+        "source_start_time_s": -0.05,
+        "source_samples": 101,
+        "source_nominal_first_time_s": -0.05,
+        "source_nominal_last_time_s": 0.050000000000000086,
+        "source_peak_sample_index": 50,
+        "source_injection_delay_s": 0.050000000000000044,
+        "source_last_injection_time_s": 0.1,
+        "record_duration_s": 0.8,
+        "record_samples_ext": 801,
+        "wavelet_truncated_by_record": false,
+        "wavelet_nonzero_index_range": [
+          0,
+          100
+        ],
+        "wavelet_min": -0.444946825504303,
+        "wavelet_max": 1.0,
+        "wavelet_energy_sum_w2": 14.960333649313116,
+        "wavelet_spectral_peak_Hz": 20.01953125,
+        "wavelet_spectral_centroid_Hz": 21.277096106848518
+      },
+      "gather": {
+        "gather_shape": [
+          801,
+          2016
+        ],
+        "gather_total_energy": 447.31554968878964,
+        "gather_per_shot_energy": [
+          158.7540854183294,
+          48.44782661062716,
+          47.32648468960364,
+          47.12091250806322,
+          47.180511006025775,
+          47.705493555789054,
+          50.7802359003512
+        ],
+        "gather_envelope_peak_time_s": 0.057,
+        "gather_first_significant_time_s": 0.008,
+        "gather_last_significant_time_s": 0.705,
+        "gather_late_10pct_energy_fraction": 2.212927453590682e-05,
+        "gather_late_10pct_env_fraction": 2.2129274535906823e-05,
+        "gather_spectral_peak_Hz": 21.22347066167291,
+        "gather_abs_max": 2.0590829849243164
+      }
+    },
+    {
+      "fdom_Hz": 30.0,
+      "duration_s": 0.8,
+      "cache_path": "/polaris/home/hexc/code/PyFWIC/runs/round5/cache/obs_f30_t0.8_c7e4a7fc640d9c45.npz",
+      "cache_key": "c7e4a7fc640d9c45253930bcee12d34c78d9236fb44076e91f946dbc0a3a2b38",
+      "cache_hit": true,
+      "cache_verified_max_abs_diff": 0.0,
+      "obs_sha256": "959b74aeb561e53d761a285e8d75aea6463b682adfbaae33cf75c33e37bd4748",
+      "wavelet": {
+        "fdom_requested_Hz": 30.0,
+        "source_dt_s": 0.001,
+        "source_start_time_s": -0.03333333333333333,
+        "source_samples": 67,
+        "source_nominal_first_time_s": -0.03333333333333333,
+        "source_nominal_last_time_s": 0.032666666666666726,
+        "source_peak_sample_index": 33,
+        "source_injection_delay_s": 0.03300000000000003,
+        "source_last_injection_time_s": 0.066,
+        "record_duration_s": 0.8,
+        "record_samples_ext": 801,
+        "wavelet_truncated_by_record": false,
+        "wavelet_nonzero_index_range": [
+          0,
+          66
+        ],
+        "wavelet_min": -0.444946825504303,
+        "wavelet_max": 0.9970415234565735,
+        "wavelet_energy_sum_w2": 9.973555461791895,
+        "wavelet_spectral_peak_Hz": 29.96826171875,
+        "wavelet_spectral_centroid_Hz": 31.91568169089558
+      },
+      "gather": {
+        "gather_shape": [
+          801,
+          2016
+        ],
+        "gather_total_energy": 392.600497328483,
+        "gather_per_shot_energy": [
+          90.88231907005235,
+          50.487215401904656,
+          49.547510224308766,
+          49.29245476100946,
+          49.3813082145857,
+          49.8488042157255,
+          53.16088544089658
+        ],
+        "gather_envelope_peak_time_s": 0.042,
+        "gather_first_significant_time_s": 0.006,
+        "gather_last_significant_time_s": 0.774,
+        "gather_late_10pct_energy_fraction": 0.00013616037467916074,
+        "gather_late_10pct_env_fraction": 0.00013616037467916066,
+        "gather_spectral_peak_Hz": 32.45942571785268,
+        "gather_abs_max": 1.4905422925949097
+      }
+    }
+  ],
+  "gradient_rows_file": "gradient_layers.csv",
+  "elapsed_s_so_far": 56.73159138858318,
+  "total_iterations": 10,
+  "total_evaluations_nfev": 11,
+  "total_evaluations_logged": 11,
+  "total_diagnostic_evaluations": 1,
+  "total_evaluations_actual": 12,
+  "total_stage_seconds": 52.52063084207475,
+  "reference_30hz": {
+    "observations": {
+      "fdom_Hz": 30.0,
+      "duration_s": 0.8,
+      "cache_path": "/polaris/home/hexc/code/PyFWIC/runs/round5/cache/obs_f30_t0.8_c7e4a7fc640d9c45.npz",
+      "cache_key": "c7e4a7fc640d9c45253930bcee12d34c78d9236fb44076e91f946dbc0a3a2b38",
+      "cache_hit": true,
+      "cache_verified_max_abs_diff": 0.0,
+      "obs_sha256": "959b74aeb561e53d761a285e8d75aea6463b682adfbaae33cf75c33e37bd4748",
+      "wavelet": {
+        "fdom_requested_Hz": 30.0,
+        "source_dt_s": 0.001,
+        "source_start_time_s": -0.03333333333333333,
+        "source_samples": 67,
+        "source_nominal_first_time_s": -0.03333333333333333,
+        "source_nominal_last_time_s": 0.032666666666666726,
+        "source_peak_sample_index": 33,
+        "source_injection_delay_s": 0.03300000000000003,
+        "source_last_injection_time_s": 0.066,
+        "record_duration_s": 0.8,
+        "record_samples_ext": 801,
+        "wavelet_truncated_by_record": false,
+        "wavelet_nonzero_index_range": [
+          0,
+          66
+        ],
+        "wavelet_min": -0.444946825504303,
+        "wavelet_max": 0.9970415234565735,
+        "wavelet_energy_sum_w2": 9.973555461791895,
+        "wavelet_spectral_peak_Hz": 29.96826171875,
+        "wavelet_spectral_centroid_Hz": 31.91568169089558
+      },
+      "gather": {
+        "gather_shape": [
+          801,
+          2016
+        ],
+        "gather_total_energy": 392.600497328483,
+        "gather_per_shot_energy": [
+          90.88231907005235,
+          50.487215401904656,
+          49.547510224308766,
+          49.29245476100946,
+          49.3813082145857,
+          49.8488042157255,
+          53.16088544089658
+        ],
+        "gather_envelope_peak_time_s": 0.042,
+        "gather_first_significant_time_s": 0.006,
+        "gather_last_significant_time_s": 0.774,
+        "gather_late_10pct_energy_fraction": 0.00013616037467916074,
+        "gather_late_10pct_env_fraction": 0.00013616037467916066,
+        "gather_spectral_peak_Hz": 32.45942571785268,
+        "gather_abs_max": 1.4905422925949097
+      }
+    },
+    "bands": [
+      {
+        "cutoff_Hz": 10.0,
+        "start_unified": 0.039318752245157206,
+        "start_data": 0.039318752245157206,
+        "start_penalty": 0.0,
+        "final_unified": 0.031839181590947487,
+        "final_data": 0.03183904624992011,
+        "final_penalty": 1.3534102737701536e-07,
+        "ratio_final_start": 0.8097709050487237,
+        "relative_reduction": 0.19022909495127632
+      }
+    ],
+    "sum_final_data": 0.03183904624992011,
+    "sum_start_data": 0.039318752245157206,
+    "seconds": 5.1360966097563505
+  },
+  "elapsed_s": 61.88417189847678,
+  "wall_time": "2026-12-25 15:32:17+0800"
+}

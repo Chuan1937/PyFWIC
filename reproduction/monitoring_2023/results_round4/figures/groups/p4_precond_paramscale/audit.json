@@ -1,0 +1,64 @@
+{
+  "columns": [
+    50
+  ],
+  "panels": {
+    "4a": {
+      "min": 0.11197069012649094,
+      "max": 0.610070255327443,
+      "limits": [
+        0.1,
+        0.3
+      ],
+      "clipped_fraction": 0.5091
+    },
+    "4b": {
+      "min": 0.04315644224330948,
+      "max": 0.05534861226187593,
+      "limits": [
+        0.05,
+        0.15
+      ],
+      "clipped_fraction": 0.5023
+    },
+    "4c": {
+      "min": 0.0,
+      "max": 0.3638507049118701,
+      "limits": [
+        0.2,
+        0.8
+      ],
+      "clipped_fraction": 0.5025
+    },
+    "4d": {
+      "min": 1.4145424657857792,
+      "max": 3.1379474202072193,
+      "limits": [
+        1.92,
+        3.11
+      ],
+      "clipped_fraction": 0.0155
+    },
+    "4e": {
+      "min": 0.8555708848529247,
+      "max": 1.852794774921759,
+      "limits": [
+        1.17,
+        1.75
+      ],
+      "clipped_fraction": 0.1229
+    },
+    "4f": {
+      "min": 1.0921626418902952,
+      "max": 2.3873480529475875,
+      "limits": [
+        2.03,
+        2.51
+      ],
+      "clipped_fraction": 0.8724
+    }
+  },
+  "label": "p4_precond_paramscale",
+  "section": "precond",
+  "display_name": "precond: parameter range scale normalization"
+}

@@ -1,0 +1,64 @@
+{
+  "columns": [
+    50
+  ],
+  "panels": {
+    "4a": {
+      "min": 0.05999999999999999,
+      "max": 0.6500000000000001,
+      "limits": [
+        0.1,
+        0.3
+      ],
+      "clipped_fraction": 0.5316
+    },
+    "4b": {
+      "min": 0.009178160658354967,
+      "max": 0.14602627240077315,
+      "limits": [
+        0.05,
+        0.15
+      ],
+      "clipped_fraction": 0.5195
+    },
+    "4c": {
+      "min": 0.0,
+      "max": 0.655331239713435,
+      "limits": [
+        0.2,
+        0.8
+      ],
+      "clipped_fraction": 0.4874
+    },
+    "4d": {
+      "min": 1.386305132128372,
+      "max": 3.9219400333661683,
+      "limits": [
+        1.92,
+        3.11
+      ],
+      "clipped_fraction": 0.1541
+    },
+    "4e": {
+      "min": 0.6850491921393913,
+      "max": 2.4010900519334952,
+      "limits": [
+        1.17,
+        1.75
+      ],
+      "clipped_fraction": 0.3096
+    },
+    "4f": {
+      "min": 0.9914994571333211,
+      "max": 2.5195595702115536,
+      "limits": [
+        2.03,
+        2.51
+      ],
+      "clipped_fraction": 0.7368
+    }
+  },
+  "label": "p4_precond_hessian",
+  "section": "precond",
+  "display_name": "precond: approximate pseudo-Hessian diagonal"
+}

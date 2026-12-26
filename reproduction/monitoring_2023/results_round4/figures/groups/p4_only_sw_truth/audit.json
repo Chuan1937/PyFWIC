@@ -1,0 +1,64 @@
+{
+  "columns": [
+    50
+  ],
+  "panels": {
+    "4a": {
+      "min": 0.1,
+      "max": 0.3,
+      "limits": [
+        0.1,
+        0.3
+      ],
+      "clipped_fraction": 0.0
+    },
+    "4b": {
+      "min": 0.05,
+      "max": 0.15,
+      "limits": [
+        0.05,
+        0.15
+      ],
+      "clipped_fraction": 0.0
+    },
+    "4c": {
+      "min": 0.0,
+      "max": 0.6878252583851346,
+      "limits": [
+        0.2,
+        0.8
+      ],
+      "clipped_fraction": 0.2692
+    },
+    "4d": {
+      "min": 1.9870502703947353,
+      "max": 3.2702917996237937,
+      "limits": [
+        1.92,
+        3.11
+      ],
+      "clipped_fraction": 0.166
+    },
+    "4e": {
+      "min": 1.1747906026166257,
+      "max": 1.792793057621282,
+      "limits": [
+        1.17,
+        1.75
+      ],
+      "clipped_fraction": 0.35
+    },
+    "4f": {
+      "min": 1.8814999999999997,
+      "max": 2.4397340413318096,
+      "limits": [
+        2.03,
+        2.51
+      ],
+      "clipped_fraction": 0.37
+    }
+  },
+  "label": "p4_only_sw_truth",
+  "section": "only_sw",
+  "display_name": "only Sw; phi,C fixed at truth (diagnostic)"
+}

@@ -1,0 +1,159 @@
+[
+  {
+    "label": "p4_baseline_A",
+    "section": "formal",
+    "display_name": "A/10 formal baseline (uniform M0, continuous joint)",
+    "description": "Round 4 baseline: exact reproduction of Round 3 A/10 and Round 2 P1; uniform M0; 10 iterations/band all 3 PCS parameters",
+    "run": "runs/round4/p4_baseline_A",
+    "diagnostic": false,
+    "alpha_report": true,
+    "mode": "alpha",
+    "alpha_value": 0.0
+  },
+  {
+    "label": "p4_S1",
+    "section": "staged",
+    "display_name": "S1: phi -> phi,C -> phi,C,Sw (3,3,4)",
+    "description": "Staged within each band from uniform M0; 3/3/4 max iterations; frozen parameters retain current estimates",
+    "run": "runs/round4/p4_S1",
+    "diagnostic": false
+  },
+  {
+    "label": "p4_S2",
+    "section": "staged",
+    "display_name": "S2: Sw -> phi,Sw -> phi,C,Sw (3,3,4)",
+    "description": "Staged within each band from uniform M0; 3/3/4 max iterations",
+    "run": "runs/round4/p4_S2",
+    "diagnostic": false
+  },
+  {
+    "label": "p4_S3",
+    "section": "staged",
+    "display_name": "S3: phi,C -> Sw -> phi,C,Sw (3,3,4)",
+    "description": "Staged within each band from uniform M0; 3/3/4 max iterations",
+    "run": "runs/round4/p4_S3",
+    "diagnostic": false
+  },
+  {
+    "label": "p4_S4",
+    "section": "staged",
+    "display_name": "S4: phi -> C -> Sw (3,3,4)",
+    "description": "Staged within each band from uniform M0; 3/3/4 max iterations",
+    "run": "runs/round4/p4_S4",
+    "diagnostic": false
+  },
+  {
+    "label": "p4_S5",
+    "section": "staged",
+    "display_name": "S5 restart control: all three -> all -> all (3,3,4)",
+    "description": "Restart control for S1-S4: same active set (phi,C,Sw) restarted at 3,3,4 iterations per band",
+    "run": "runs/round4/p4_S5",
+    "diagnostic": false
+  },
+  {
+    "label": "p4_only_sw_uniform",
+    "section": "only_sw",
+    "display_name": "only Sw; phi,C fixed at uniform M0",
+    "description": "Control requested in Round 4: update Sw only, phi and C fixed at uniform initial values (no truth)",
+    "run": "runs/round4/p4_only_sw_uniform",
+    "diagnostic": false
+  },
+  {
+    "label": "p4_only_sw_truth",
+    "section": "only_sw",
+    "display_name": "only Sw; phi,C fixed at truth (diagnostic)",
+    "description": "Truth-fixed diagnostic equivalent to Round 3 only-Sw but with unified full-objective regularization denominator",
+    "run": "runs/round4/p4_only_sw_truth",
+    "diagnostic": true
+  },
+  {
+    "label": "p4_alpha_010",
+    "section": "alpha",
+    "display_name": "alpha=0.10 initial (diagnostic)",
+    "description": "Diagnostic initial-model scan: m_alpha=(1-alpha)M0+alpha*truth for phi,C,Sw; continuous joint A/10",
+    "run": "runs/round4/p4_alpha_010",
+    "diagnostic": true,
+    "alpha_report": true,
+    "mode": "alpha",
+    "alpha_value": 0.1
+  },
+  {
+    "label": "p4_alpha_025",
+    "section": "alpha",
+    "display_name": "alpha=0.25 initial (diagnostic)",
+    "description": "Diagnostic initial-model scan",
+    "run": "runs/round4/p4_alpha_025",
+    "diagnostic": true,
+    "alpha_report": true,
+    "mode": "alpha",
+    "alpha_value": 0.25
+  },
+  {
+    "label": "p4_alpha_050",
+    "section": "alpha",
+    "display_name": "alpha=0.50 initial (diagnostic)",
+    "description": "Diagnostic initial-model scan",
+    "run": "runs/round4/p4_alpha_050",
+    "diagnostic": true,
+    "alpha_report": true,
+    "mode": "alpha",
+    "alpha_value": 0.5
+  },
+  {
+    "label": "p4_alpha_075",
+    "section": "alpha",
+    "display_name": "alpha=0.75 initial (diagnostic)",
+    "description": "Diagnostic initial-model scan",
+    "run": "runs/round4/p4_alpha_075",
+    "diagnostic": true,
+    "alpha_report": true,
+    "mode": "alpha",
+    "alpha_value": 0.75
+  },
+  {
+    "label": "p4_bg_050",
+    "section": "bg",
+    "display_name": "BG alpha=0.5 (phi,C improved; Sw=0.2) diagnostic",
+    "description": "Diagnostic truth-assisted background: phi,C interpolated alpha=0.5 toward truth, Sw fixed at uniform 0.2 start; all three updated",
+    "run": "runs/round4/p4_bg_050",
+    "diagnostic": true,
+    "alpha_report": true,
+    "mode": "bg",
+    "alpha_value": 0.5
+  },
+  {
+    "label": "p4_bg_100",
+    "section": "bg",
+    "display_name": "BG alpha=1.0 (phi,C truth; Sw=0.2) diagnostic",
+    "description": "Diagnostic truth-assisted background: phi,C equal truth, Sw start uniform 0.2; all three updated",
+    "run": "runs/round4/p4_bg_100",
+    "diagnostic": true,
+    "alpha_report": true,
+    "mode": "bg",
+    "alpha_value": 1.0
+  },
+  {
+    "label": "p4_precond_illum",
+    "section": "precond",
+    "display_name": "precond: source illumination 1/sqrt(I+eps)",
+    "description": "Uniform M0, continuous joint A/10; per-band fixed source-illumination diagonal weight, eps=0.01 relative to mean",
+    "run": "runs/round4/p4_precond_illum",
+    "diagnostic": false
+  },
+  {
+    "label": "p4_precond_paramscale",
+    "section": "precond",
+    "display_name": "precond: parameter range scale normalization",
+    "description": "Uniform M0, continuous joint A/10; per-parameter scalar scaling by PCS physical bound widths normalized to geometric mean",
+    "run": "runs/round4/p4_precond_paramscale",
+    "diagnostic": false
+  },
+  {
+    "label": "p4_precond_hessian",
+    "section": "precond",
+    "display_name": "precond: approximate pseudo-Hessian diagonal",
+    "description": "Uniform M0, continuous joint A/10; per-band fixed inverse sqrt of approximate pseudo-Hessian diagonal from PyFWI precond buffers mapped to PCS sensitivities",
+    "run": "runs/round4/p4_precond_hessian",
+    "diagnostic": false
+  }
+]

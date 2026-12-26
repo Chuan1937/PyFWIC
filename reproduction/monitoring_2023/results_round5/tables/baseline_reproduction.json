@@ -1,0 +1,37 @@
+{
+  "final_model_max_abs_diff_pcs": {
+    "phi": 0.0,
+    "cc": 0.0,
+    "sw": 0.0
+  },
+  "final_model_max_abs_diff_pcs_max": 0.0,
+  "band_objective_final_max_abs_diff": 0.0,
+  "band_iterations_p5": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+  ],
+  "band_nfev_p5": [
+    11,
+    12,
+    11,
+    12,
+    11,
+    11
+  ],
+  "device_p5": {
+    "arg": "1:0",
+    "index": "1:0",
+    "name": "AMD EPYC 7513 32-Core Processor                ",
+    "platform": "Intel(R) OpenCL",
+    "driver": "2026.20.3.0.19_160000.xmain-hotfix",
+    "memory_bytes": 810665988096,
+    "type": 2
+  },
+  "commit_p5": "ef22a2a0f78ae51ac07d89001706fd8007e822f5",
+  "observations_max_abs_diff_vs_round4_gpu": 0.0,
+  "pass_exact": true
+}

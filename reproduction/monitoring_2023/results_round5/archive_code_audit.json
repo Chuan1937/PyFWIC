@@ -1,0 +1,48 @@
+{
+  "src/PyFWI/rock_physics.py": {
+    "archive_lines": 652,
+    "current_lines": 652,
+    "archive_sha_len": 16422,
+    "current_sha_len": 16422
+  },
+  "src/PyFWI/grad_switcher.py": {
+    "archive_lines": 449,
+    "current_lines": 449,
+    "archive_sha_len": 12092,
+    "current_sha_len": 12092
+  },
+  "src/PyFWI/elastic.cl": {
+    "archive_lines": 526,
+    "current_lines": 881,
+    "archive_sha_len": 23044,
+    "current_sha_len": 39715
+  },
+  "src/PyFWI/wave_propagation.py": {
+    "archive_lines": 1031,
+    "current_lines": 1118,
+    "archive_sha_len": 40388,
+    "current_sha_len": 46402
+  },
+  "src/PyFWI/fwi.py": {
+    "archive_lines": 273,
+    "current_lines": 283,
+    "archive_sha_len": 9294,
+    "current_sha_len": 9595
+  },
+  "src/PyFWI/fwi_tools.py": {
+    "archive_lines": 1629,
+    "current_lines": 1629,
+    "archive_sha_len": 49903,
+    "current_sha_len": 49903
+  },
+  "evidence": {
+    "archive_rock_physics_L589": "    vp = np.sqrt((k_u + 0.75 * mu_d) / rho)",
+    "archive_grad_switcher_L256": "    gvp_mu = 2 / (3 * rho * vp)",
+    "archive_elastic_L485": "  float DzpVx= (c1*(vz[below]-vz[center]) + c2*(vz[below2]-vz[above])+",
+    "current_elastic_GradAll_DzpVx": [
+      "    float DzpVx= (c1*(vx[o+below]-vx[o+center]) + c2*(vx[o+below2]-vx[o+above])+",
+      "    float DzpVx= (c1*(vx[o+below]-vx[o+center]) + c2*(vx[o+below2]-vx[o+above])+"
+    ],
+    "archive_current_note": "current GradAll reads vx; archive Grad reads vz. archive forward pcs2dv_gassmann uses 0.75; archive grad_dv2kmd assumes 4/3."
+  }
+}

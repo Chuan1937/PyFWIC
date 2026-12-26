@@ -1,0 +1,20 @@
+{
+  "manifest": "reproduction/monitoring_2023/results_round5/manifest.json",
+  "n_runs": 61,
+  "layers": {
+    "top": [
+      0,
+      37
+    ],
+    "middle": [
+      37,
+      65
+    ],
+    "deep": [
+      65,
+      100
+    ]
+  },
+  "center_column": 50,
+  "display_units": "phi/cc/sw fraction, vp/vs km/s, rho g/cm3"
+}

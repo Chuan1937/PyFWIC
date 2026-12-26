@@ -1,0 +1,64 @@
+{
+  "round4_A_vs_round2_P1": {
+    "final_model_max_abs_diff": {
+      "bl_phi": 2.2676305277968822e-14,
+      "bl_cc": 7.563394355258879e-16,
+      "bl_sw": 6.217248937900877e-15
+    },
+    "final_model_max_abs_diff_vs_round3_part1_A": {
+      "bl_phi": 2.2676305277968822e-14,
+      "bl_cc": 7.563394355258879e-16,
+      "bl_sw": 6.217248937900877e-15
+    },
+    "objective_final_max_abs_diff": 0.0,
+    "per_band_iterations": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "per_band_evaluations": [
+      11,
+      12,
+      11,
+      12,
+      11,
+      11
+    ],
+    "per_band_status": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "total_evaluations": 68,
+    "total_iterations": 60,
+    "elapsed_s": 128.98173430003226
+  },
+  "run_environment": {
+    "recorded_commit": "a9412010dce10ec3802503757e4541d4cce7175e",
+    "device": {
+      "index": "0:1",
+      "name": "NVIDIA A10",
+      "platform": "NVIDIA CUDA",
+      "driver": "580.178.04",
+      "memory_bytes": 23684841472
+    },
+    "versions": {
+      "python": "3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]",
+      "numpy": "1.26.4",
+      "scipy": "1.11.4",
+      "matplotlib": "3.10.9",
+      "pyopencl": "2026.1.3"
+    },
+    "samples": {
+      "nt": 801,
+      "internal_nt": 1601,
+      "internal_dt_s": 0.0005
+    }
+  }
+}

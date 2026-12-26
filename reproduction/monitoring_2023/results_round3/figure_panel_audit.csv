@@ -1,0 +1,73 @@
+label,display_name,section,figure,panel,param,actual_min,actual_max,limit_lo,limit_hi,clipped_fraction
+part1_A,"A/10 formal baseline (10,20,25,35,40,55 Hz; joint phi,C,Sw)",part1,Fig04,4a,phi,0.10064505843729897,0.619004509914934,0.1,0.3,0.5032
+part1_A,"A/10 formal baseline (10,20,25,35,40,55 Hz; joint phi,C,Sw)",part1,Fig04,4b,cc,0.03972410201535394,0.0574133644244462,0.05,0.15,0.505
+part1_A,"A/10 formal baseline (10,20,25,35,40,55 Hz; joint phi,C,Sw)",part1,Fig04,4c,sw,0.10072662533101194,0.29111792248938667,0.2,0.8,0.5038
+part1_A,"A/10 formal baseline (10,20,25,35,40,55 Hz; joint phi,C,Sw)",part1,Fig04,4d,vp,1.4742550854492305,3.234934368482096,1.92,3.11,0.0151
+part1_A,"A/10 formal baseline (10,20,25,35,40,55 Hz; joint phi,C,Sw)",part1,Fig04,4e,vs,0.8253562710493317,1.9354338387735102,1.17,1.75,0.1399
+part1_A,"A/10 formal baseline (10,20,25,35,40,55 Hz; joint phi,C,Sw)",part1,Fig04,4f,rho,1.1268840644691762,2.4098618590654253,2.03,2.51,0.8653
+part1_B,"B (5,10,20,25,35,40,55 Hz)",part1,Fig04,4a,phi,0.08983203696605027,0.6264633493743093,0.1,0.3,0.5088
+part1_B,"B (5,10,20,25,35,40,55 Hz)",part1,Fig04,4b,cc,0.03990958500164297,0.057840811787464835,0.05,0.15,0.5085
+part1_B,"B (5,10,20,25,35,40,55 Hz)",part1,Fig04,4c,sw,0.09569497955791184,0.2800920489374199,0.2,0.8,0.5036
+part1_B,"B (5,10,20,25,35,40,55 Hz)",part1,Fig04,4d,vp,1.4619376266774886,3.358443921575203,1.92,3.11,0.0126
+part1_B,"B (5,10,20,25,35,40,55 Hz)",part1,Fig04,4e,vs,0.8204944725996959,2.020166838845196,1.17,1.75,0.1453
+part1_B,"B (5,10,20,25,35,40,55 Hz)",part1,Fig04,4f,rho,1.1050731665734383,2.4351233633507756,2.03,2.51,0.8457
+part1_C,"C (3,5,8,10,15,20,25,35,40,55 Hz)",part1,Fig04,4a,phi,0.06,0.65,0.1,0.3,0.4981
+part1_C,"C (3,5,8,10,15,20,25,35,40,55 Hz)",part1,Fig04,4b,cc,0.04267219227120869,0.05820326822422576,0.05,0.15,0.5226
+part1_C,"C (3,5,8,10,15,20,25,35,40,55 Hz)",part1,Fig04,4c,sw,0.07387922939813237,0.263760612661322,0.2,0.8,0.4892
+part1_C,"C (3,5,8,10,15,20,25,35,40,55 Hz)",part1,Fig04,4d,vp,1.4349561152211139,3.800380671363653,1.92,3.11,0.015
+part1_C,"C (3,5,8,10,15,20,25,35,40,55 Hz)",part1,Fig04,4e,vs,0.8009723336844877,2.3278266223787765,1.17,1.75,0.1957
+part1_C,"C (3,5,8,10,15,20,25,35,40,55 Hz)",part1,Fig04,4f,rho,1.0458728116802356,2.5056322851155124,2.03,2.51,0.7925
+part1_D,"D (2,3,5,8,10,15,20,25,35,40,55 Hz)",part1,Fig04,4a,phi,0.06,0.6455002542708367,0.1,0.3,0.5015
+part1_D,"D (2,3,5,8,10,15,20,25,35,40,55 Hz)",part1,Fig04,4b,cc,0.040887911154697525,0.05800523358896043,0.05,0.15,0.516
+part1_D,"D (2,3,5,8,10,15,20,25,35,40,55 Hz)",part1,Fig04,4c,sw,0.08278795368501334,0.2742591756508432,0.2,0.8,0.4938
+part1_D,"D (2,3,5,8,10,15,20,25,35,40,55 Hz)",part1,Fig04,4d,vp,1.443043766829559,3.800637326075749,1.92,3.11,0.0145
+part1_D,"D (2,3,5,8,10,15,20,25,35,40,55 Hz)",part1,Fig04,4e,vs,0.8043386854670024,2.328527698010451,1.17,1.75,0.1881
+part1_D,"D (2,3,5,8,10,15,20,25,35,40,55 Hz)",part1,Fig04,4f,rho,1.0598337699511349,2.5056246325699627,2.03,2.51,0.7978
+part2_iter20,max 20 iter/band,part2,Fig04,4a,phi,0.06,0.65,0.1,0.3,0.5038
+part2_iter20,max 20 iter/band,part2,Fig04,4b,cc,0.02671356283889639,0.06365401852538025,0.05,0.15,0.5049
+part2_iter20,max 20 iter/band,part2,Fig04,4c,sw,0.022946160088780556,0.3427067947257715,0.2,0.8,0.4774
+part2_iter20,max 20 iter/band,part2,Fig04,4d,vp,1.3828021225251237,3.8285351028690386,1.92,3.11,0.0256
+part2_iter20,max 20 iter/band,part2,Fig04,4e,vs,0.8032848168731737,2.338592104574397,1.17,1.75,0.2361
+part2_iter20,max 20 iter/band,part2,Fig04,4f,rho,1.0038343193824224,2.510046889205276,2.03,2.51,0.7971
+part2_iter30,max 30 iter/band,part2,Fig04,4a,phi,0.06,0.65,0.1,0.3,0.4992
+part2_iter30,max 30 iter/band,part2,Fig04,4b,cc,0.020813742989305453,0.07688383684652418,0.05,0.15,0.5029
+part2_iter30,max 30 iter/band,part2,Fig04,4c,sw,0.0,0.4673916436596147,0.2,0.8,0.4759
+part2_iter30,max 30 iter/band,part2,Fig04,4d,vp,1.3745611075181672,3.886713805373579,1.92,3.11,0.0413
+part2_iter30,max 30 iter/band,part2,Fig04,4e,vs,0.7361767234894914,2.3750330218988176,1.17,1.75,0.2442
+part2_iter30,max 30 iter/band,part2,Fig04,4f,rho,1.0001055776360737,2.515411240728843,2.03,2.51,0.7764
+part2_iter50,max 50 iter/band,part2,Fig04,4a,phi,0.06,0.65,0.1,0.3,0.4957
+part2_iter50,max 50 iter/band,part2,Fig04,4b,cc,0.0,0.1006927674037511,0.05,0.15,0.5059
+part2_iter50,max 50 iter/band,part2,Fig04,4c,sw,0.0,0.7181891064822257,0.2,0.8,0.4961
+part2_iter50,max 50 iter/band,part2,Fig04,4d,vp,1.3624735233320957,3.987544663599546,1.92,3.11,0.0809
+part2_iter50,max 50 iter/band,part2,Fig04,4e,vs,0.6949684020912286,2.426367245400535,1.17,1.75,0.2729
+part2_iter50,max 50 iter/band,part2,Fig04,4f,rho,0.9902904179800465,2.524515951730236,2.03,2.51,0.7464
+part2_iter100,max 100 iter/band,part2,Fig04,4a,phi,0.06,0.65,0.1,0.3,0.5101
+part2_iter100,max 100 iter/band,part2,Fig04,4b,cc,0.0,0.17628799201289028,0.05,0.15,0.5208
+part2_iter100,max 100 iter/band,part2,Fig04,4c,sw,0.0,0.9831181992901581,0.2,0.8,0.5224
+part2_iter100,max 100 iter/band,part2,Fig04,4d,vp,1.3109913553654267,4.088043635914854,1.92,3.11,0.159
+part2_iter100,max 100 iter/band,part2,Fig04,4e,vs,0.6221310259616621,2.4322150877031516,1.17,1.75,0.3471
+part2_iter100,max 100 iter/band,part2,Fig04,4f,rho,0.9891385447587511,2.539937440028853,2.03,2.51,0.7307
+part3_only_phi,"only phi (C,Sw fixed truth; diagnostic)",part3,Fig04,4a,phi,0.06,0.4997622568885733,0.1,0.3,0.4904
+part3_only_phi,"only phi (C,Sw fixed truth; diagnostic)",part3,Fig04,4b,cc,0.05,0.15,0.05,0.15,0.0
+part3_only_phi,"only phi (C,Sw fixed truth; diagnostic)",part3,Fig04,4c,sw,0.2,0.8,0.2,0.8,0.0
+part3_only_phi,"only phi (C,Sw fixed truth; diagnostic)",part3,Fig04,4d,vp,1.8383453190436447,3.8013780583637287,1.92,3.11,0.0044
+part3_only_phi,"only phi (C,Sw fixed truth; diagnostic)",part3,Fig04,4e,vs,0.7847403611280626,2.213312087150473,1.17,1.75,0.5253
+part3_only_phi,"only phi (C,Sw fixed truth; diagnostic)",part3,Fig04,4f,rho,1.6539529896786138,2.5260999999999996,2.03,2.51,0.4815
+part3_only_cc,"only C (phi,Sw fixed truth; diagnostic)",part3,Fig04,4a,phi,0.1,0.3,0.1,0.3,0.0
+part3_only_cc,"only C (phi,Sw fixed truth; diagnostic)",part3,Fig04,4b,cc,0.0,0.20256657428780891,0.05,0.15,0.2674
+part3_only_cc,"only C (phi,Sw fixed truth; diagnostic)",part3,Fig04,4c,sw,0.2,0.8,0.2,0.8,0.0
+part3_only_cc,"only C (phi,Sw fixed truth; diagnostic)",part3,Fig04,4d,vp,2.041789052493115,3.553440554575233,1.92,3.11,0.35
+part3_only_cc,"only C (phi,Sw fixed truth; diagnostic)",part3,Fig04,4e,vs,1.1374128094465321,2.003240180334198,1.17,1.75,0.3327
+part3_only_cc,"only C (phi,Sw fixed truth; diagnostic)",part3,Fig04,4f,rho,1.9307246727387117,2.467,2.03,2.51,0.37
+part3_only_sw,"only Sw (phi,C fixed truth; diagnostic)",part3,Fig04,4a,phi,0.1,0.3,0.1,0.3,0.0
+part3_only_sw,"only Sw (phi,C fixed truth; diagnostic)",part3,Fig04,4b,cc,0.05,0.15,0.05,0.15,0.0
+part3_only_sw,"only Sw (phi,C fixed truth; diagnostic)",part3,Fig04,4c,sw,0.0,0.6867891986719542,0.2,0.8,0.2716
+part3_only_sw,"only Sw (phi,C fixed truth; diagnostic)",part3,Fig04,4d,vp,1.9870502703947353,3.2747685323383466,1.92,3.11,0.1681
+part3_only_sw,"only Sw (phi,C fixed truth; diagnostic)",part3,Fig04,4e,vs,1.1739456400857249,1.792793057621282,1.17,1.75,0.35
+part3_only_sw,"only Sw (phi,C fixed truth; diagnostic)",part3,Fig04,4f,rho,1.8814999999999997,2.440837908969718,2.03,2.51,0.37
+part3_phi_cc,phi+C (Sw fixed truth; diagnostic),part3,Fig04,4a,phi,0.06,0.5135513729308009,0.1,0.3,0.4781
+part3_phi_cc,phi+C (Sw fixed truth; diagnostic),part3,Fig04,4b,cc,0.038452139933096825,0.06083702337697671,0.05,0.15,0.5241
+part3_phi_cc,phi+C (Sw fixed truth; diagnostic),part3,Fig04,4c,sw,0.2,0.8,0.2,0.8,0.0
+part3_phi_cc,phi+C (Sw fixed truth; diagnostic),part3,Fig04,4d,vp,1.8638008962141848,3.9917807468839683,1.92,3.11,0.0054
+part3_phi_cc,phi+C (Sw fixed truth; diagnostic),part3,Fig04,4e,vs,0.8290922444912412,2.3127753291254582,1.17,1.75,0.4397
+part3_phi_cc,phi+C (Sw fixed truth; diagnostic),part3,Fig04,4f,rho,1.6507669192866714,2.5360874160299973,2.03,2.51,0.4717

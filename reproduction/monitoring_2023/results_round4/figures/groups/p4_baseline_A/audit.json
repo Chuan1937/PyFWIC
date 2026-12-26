@@ -1,0 +1,64 @@
+{
+  "columns": [
+    50
+  ],
+  "panels": {
+    "4a": {
+      "min": 0.10064505843729013,
+      "max": 0.6190045099149465,
+      "limits": [
+        0.1,
+        0.3
+      ],
+      "clipped_fraction": 0.5032
+    },
+    "4b": {
+      "min": 0.039724102015353896,
+      "max": 0.05741336442444646,
+      "limits": [
+        0.05,
+        0.15
+      ],
+      "clipped_fraction": 0.505
+    },
+    "4c": {
+      "min": 0.10072662533100572,
+      "max": 0.29111792248938617,
+      "limits": [
+        0.2,
+        0.8
+      ],
+      "clipped_fraction": 0.5038
+    },
+    "4d": {
+      "min": 1.4742550854492131,
+      "max": 3.2349343684821914,
+      "limits": [
+        1.92,
+        3.11
+      ],
+      "clipped_fraction": 0.0151
+    },
+    "4e": {
+      "min": 0.8253562710493225,
+      "max": 1.9354338387735752,
+      "limits": [
+        1.17,
+        1.75
+      ],
+      "clipped_fraction": 0.1399
+    },
+    "4f": {
+      "min": 1.1268840644691427,
+      "max": 2.409861859065447,
+      "limits": [
+        2.03,
+        2.51
+      ],
+      "clipped_fraction": 0.8653
+    }
+  },
+  "label": "p4_baseline_A",
+  "section": "formal",
+  "display_name": "A/10 formal baseline (uniform M0, continuous joint)"
+}

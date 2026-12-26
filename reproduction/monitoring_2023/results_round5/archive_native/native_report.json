@@ -1,0 +1,52 @@
+{
+  "runtime": {
+    "python_prefix": "/polaris/home/hexc/code/PyFWIC/runs/round5/archive_env",
+    "PyFWI_file": "/polaris/home/hexc/code/PyFWIC/runs/round5/archive_pyfwi_4e0e727/src/PyFWI/__init__.py",
+    "wave_file": "/polaris/home/hexc/code/PyFWIC/runs/round5/archive_pyfwi_4e0e727/src/PyFWI/wave_propagation.py",
+    "fwi_file": "/polaris/home/hexc/code/PyFWIC/runs/round5/archive_pyfwi_4e0e727/src/PyFWI/fwi.py"
+  },
+  "native_config": {
+    "model": "ModelGenerator('louboutin')",
+    "shape": [
+      100,
+      100
+    ],
+    "inpa": {
+      "npml": 20,
+      "pmlR": 1e-05,
+      "pml_dir": 2,
+      "energy_balancing": false,
+      "seisout": 0,
+      "platform": 1,
+      "device": 0,
+      "fn": 125,
+      "dh": 2.0,
+      "dt": 0.00039036002917941325,
+      "t": 0.36,
+      "rec_dis": 2.0,
+      "acq_type": 0
+    },
+    "sources": [
+      [
+        8.0,
+        100.0
+      ]
+    ],
+    "n_receivers": 96,
+    "n_well_rec": 96,
+    "n_surface_rec": 0,
+    "fdom": 25,
+    "chpr": 100
+  },
+  "literal_archive_example": {
+    "wave_constructor": "TypeError: WavePropagator.__init__() got multiple values for argument 'components'",
+    "wave_traceback": "Traceback (most recent call last):\n  File \"/polaris/home/hexc/code/PyFWIC/reproduction/monitoring_2023/checks/round5_archive_native.py\", line 76, in main\n    WavePropagator(inpa, src, rec_loc, model_shape, n_well_rec, chpr=0,\nTypeError: WavePropagator.__init__() got multiple values for argument 'components'\n",
+    "fwi_constructor": "TypeError: FWI.__init__() got multiple values for argument 'components'",
+    "fwi_traceback": "Traceback (most recent call last):\n  File \"/polaris/home/hexc/code/PyFWIC/reproduction/monitoring_2023/checks/round5_archive_native.py\", line 83, in main\n    FWI({}, inpa, src, rec_loc, model_shape, n_well_rec, chpr=chpr,\nTypeError: FWI.__init__() got multiple values for argument 'components'\n"
+  },
+  "native_inversion": {
+    "status": "failed",
+    "traceback": "Traceback (most recent call last):\n  File \"/polaris/home/hexc/code/PyFWIC/reproduction/monitoring_2023/checks/round5_archive_native.py\", line 98, in main\n    d_obs = wave.forward_modeling(model, False)\n  File \"/polaris/home/hexc/code/PyFWIC/runs/round5/archive_pyfwi_4e0e727/src/PyFWI/wave_propagation.py\", line 885, in forward_modeling\n    seismo = self.forward_propagator(model)\n  File \"/polaris/home/hexc/code/PyFWIC/runs/round5/archive_pyfwi_4e0e727/src/PyFWI/wave_propagation.py\", line 645, in forward_propagator\n    self.__kernel(s, coeff)\n  File \"/polaris/home/hexc/code/PyFWIC/runs/round5/archive_pyfwi_4e0e727/src/PyFWI/wave_propagation.py\", line 705, in __kernel\n    self.__injSrc(t_src, s)\n  File \"/polaris/home/hexc/code/PyFWIC/runs/round5/archive_pyfwi_4e0e727/src/PyFWI/wave_propagation.py\", line 655, in __injSrc\n    self.prg.injSrc(self.queue, (self.tnz, self.tnx), None,\n  File \"<generated: 'pyopencl invoker for 'injSrc'-434bc3a078c7b320'>\", line 7, in enqueue_knl_injSrc\npyopencl._cl.LogicError: clSetKernelArg failed: INVALID_ARG_SIZE - when processing arg#18 (1-based): \n",
+    "seconds": 0.4074379298835993
+  }
+}

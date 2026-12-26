@@ -1,0 +1,65 @@
+{
+  "columns": [
+    50
+  ],
+  "panels": {
+    "4a": {
+      "min": 0.06,
+      "max": 0.65,
+      "limits": [
+        0.1,
+        0.3
+      ],
+      "clipped_fraction": 0.4992
+    },
+    "4b": {
+      "min": 0.020813742989305453,
+      "max": 0.07688383684652418,
+      "limits": [
+        0.05,
+        0.15
+      ],
+      "clipped_fraction": 0.5029
+    },
+    "4c": {
+      "min": 0.0,
+      "max": 0.4673916436596147,
+      "limits": [
+        0.2,
+        0.8
+      ],
+      "clipped_fraction": 0.4759
+    },
+    "4d": {
+      "min": 1.3745611075181672,
+      "max": 3.886713805373579,
+      "limits": [
+        1.92,
+        3.11
+      ],
+      "clipped_fraction": 0.0413
+    },
+    "4e": {
+      "min": 0.7361767234894914,
+      "max": 2.3750330218988176,
+      "limits": [
+        1.17,
+        1.75
+      ],
+      "clipped_fraction": 0.2442
+    },
+    "4f": {
+      "min": 1.0001055776360737,
+      "max": 2.515411240728843,
+      "limits": [
+        2.03,
+        2.51
+      ],
+      "clipped_fraction": 0.7764
+    }
+  },
+  "label": "part2_iter30",
+  "section": "part2",
+  "display_name": "max 30 iter/band",
+  "commit": "70d079448f301cb7cb8e9e64c0fb7412df5fd6c1"
+}
