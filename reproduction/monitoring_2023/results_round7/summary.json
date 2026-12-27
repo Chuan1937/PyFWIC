@@ -1,0 +1,63 @@
+{
+  "round": 7,
+  "comment": "issuecomment-8094944366",
+  "baseline_commit": "4393a12",
+  "jobs_total": 95,
+  "n_done": 95,
+  "n_done_total": 97,
+  "n_matrix_migrate": 92,
+  "n_monitor": 3,
+  "n_simple": 2,
+  "n_incomplete": 0,
+  "completed_by_class": {
+    "论文均匀初模": 14,
+    "真值辅助初模": 76,
+    "手设趋势": 4,
+    "额外低频": 1,
+    "简化算例": 2
+  },
+  "completed_matrix_migrate_by_class": {
+    "论文均匀初模": 13,
+    "真值辅助初模": 74,
+    "手设趋势": 4,
+    "额外低频": 1
+  },
+  "check_keys": [
+    "affinity",
+    "checks_started",
+    "device",
+    "device_audit",
+    "elapsed_s",
+    "objective_directional_checks",
+    "observations",
+    "pcs_dv_chain_checks",
+    "round5_baseline_check",
+    "round5_obs_compare",
+    "round6_lowdim_checkpoint"
+  ],
+  "marmousi_default": {
+    "4/3_vp_max_pct": 3.706360429757641,
+    "4/3_vs_max_pct": 3.046171870996741,
+    "4/3_rho_max_pct": 5.824859902435953,
+    "0.75_vp_max_pct": 4.751070101681983,
+    "0.75_vs_max_pct": 3.046171870996741,
+    "0.75_rho_max_pct": 5.824859902435953
+  },
+  "representatives": {
+    "best": "C_s2_c43",
+    "median": "E_s10_c43",
+    "failure": "B_M0_c075"
+  },
+  "questions": {
+    "E_s8_c43": [
+      0.20350346156801855,
+      0.2012218940547222
+    ],
+    "C_s8_c43": [
+      0.5007578253487246,
+      0.7730524749799675
+    ],
+    "A_M0_c43": 0.6455964770656785,
+    "B_M0_c075": 0.6608253185849696
+  }
+}
