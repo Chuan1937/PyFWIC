@@ -203,22 +203,28 @@ def summarize_run(job, root):
         "training_obj_start": summary.get("training_objective_sum", {}).get("start"),
         "training_obj_final": summary.get("training_objective_sum", {}).get("final"),
     }
-    for k in ("sw_top_rmse", "sw_middle_rmse", "sw_deep_rmse",
-              "sw_top_mean", "sw_middle_mean", "sw_deep_mean",
-              "sw_top_std", "sw_middle_std", "sw_deep_std",
-              "sw_rmse", "sw_nrmse", "mean_six_nrmse",
-              "nrmse_phi", "nrmse_cc", "nrmse_sw", "nrmse_vp", "nrmse_vs", "nrmse_rho",
-              "rmse_phi", "rmse_cc", "rmse_sw", "rmse_vp", "rmse_vs", "rmse_rho",
-              "near_interface_rmse_phi", "near_interface_rmse_cc",
-              "near_interface_rmse_sw", "in_layer_rmse_phi",
-              "in_layer_rmse_cc", "in_layer_rmse_sw",
-              "bounds_touch_max", "bounds_near_max"):
+    for k in set(list(flat.keys()) + [
+            "sw_top_rmse", "sw_middle_rmse", "sw_deep_rmse",
+            "sw_top_mean", "sw_middle_mean", "sw_deep_mean",
+            "sw_top_std", "sw_middle_std", "sw_deep_std",
+            "sw_rmse", "sw_nrmse", "mean_six_nrmse",
+            "nrmse_phi", "nrmse_cc", "nrmse_sw", "nrmse_vp", "nrmse_vs", "nrmse_rho",
+            "rmse_phi", "rmse_cc", "rmse_sw", "rmse_vp", "rmse_vs", "rmse_rho",
+            "near_interface_rmse_phi", "near_interface_rmse_cc",
+            "near_interface_rmse_sw", "in_layer_rmse_phi",
+            "in_layer_rmse_cc", "in_layer_rmse_sw",
+            "bounds_touch_max", "bounds_near_max"]):
         row["final_" + k] = flat.get(k)
-    for k in ("sw_top_rmse", "sw_middle_rmse", "sw_deep_rmse",
-              "sw_top_mean", "sw_middle_mean", "sw_deep_mean",
-              "sw_nrmse", "mean_six_nrmse", "nrmse_phi", "nrmse_cc",
-              "nrmse_sw", "nrmse_vp", "nrmse_vs", "nrmse_rho",
-              "rmse_phi", "rmse_cc", "rmse_sw"):
+    for k in set(list(z_sum.keys()) + [
+            "sw_top_rmse", "sw_middle_rmse", "sw_deep_rmse",
+            "sw_top_mean", "sw_middle_mean", "sw_deep_mean",
+            "sw_top_std", "sw_middle_std", "sw_deep_std",
+            "sw_nrmse", "mean_six_nrmse", "nrmse_phi", "nrmse_cc",
+            "nrmse_sw", "nrmse_vp", "nrmse_vs", "nrmse_rho",
+            "rmse_phi", "rmse_cc", "rmse_sw", "rmse_vp", "rmse_vs", "rmse_rho",
+            "near_interface_rmse_phi", "near_interface_rmse_cc",
+            "near_interface_rmse_sw", "in_layer_rmse_phi",
+            "in_layer_rmse_cc", "in_layer_rmse_sw"]):
         row["initial_" + k] = z_sum.get(k)
     # exact initial vs final comparison from saved models (CPU)
     init_model = load_initial_model(out)
@@ -241,16 +247,22 @@ def summarize_run(job, root):
     }
 
 
-def write_precheck_section(OUT, checks, marm):
+def write_precheck_section(OUT, checks, marm, device_events=None):
     lines = []
     lines.append("## 1. 预检查、Vp 系数链与设备核验")
     lines.append("")
     da = checks.get("device_audit", {})
-    lines.append("- **设备与进程核验**：`nvidia-smi` 显示两张 A10 均被其他用户进程占用（"
-                 f"{'; '.join(da.get('compute_apps_raw', []))}）。本轮未终止任何外部进程，"
-                 "仅按单卡约定使用 OpenCL `0:0`（与外部进程共享，耗时因此偏慢），"
-                 "所有作业以 `taskset -c 0-31` 限制 CPU 核，`OMP_NUM_THREADS=1`、`OPENBLAS_NUM_THREADS=1`。"
+    apps_txt = '; '.join(da.get('compute_apps_raw', [])) or '预检查快照未列出其他计算进程（初始运行时两张卡曾被外部 jiangdx 进程占用，见事件表）'
+    lines.append(f"- **设备与进程核验**：`nvidia-smi` 计算进程快照：{apps_txt}。本轮未终止任何外部进程，"
+                 f"仅按单卡约定使用单个 A10；最终预检查重跑于 OpenCL `{da.get('chosen_opencl_device', checks.get('device', {}).get('arg', '0:1'))}`"
+                 f"（物理卡 {da.get('chosen_physical_gpu_index')}），所有作业以 `taskset -c 0-31` 限制 CPU 核，"
+                 "`OMP_NUM_THREADS=1`、`OPENBLAS_NUM_THREADS=1`。"
                  f"所选平台/设备记录：{checks.get('device', {})}。")
+    if device_events:
+        lines.append("- **设备切换记录**：按用户指示“使用卡1吧，卡0现在负载很大”，停止卡0上正在运行的作业并保留检查点、"
+                     "将调度器 `--device` 改为 `0:1`（OpenCL 第二张 NVIDIA A10，即物理卡 1）后续跑；"
+                     "OpenCL `1:0` 实为 Intel CPU 平台，未用于后续作业。事件表：" +
+                     "; ".join(f"{e.get('time')} `{e.get('event')}` → `{e.get('device')}`" for e in device_events) + "。")
     lines.append("- **PCS→DV 链式检查**（`round5_pcs_chain.py`）：")
     rows = []
     for name, d in checks.get("pcs_dv_chain_checks", {}).items():
@@ -329,6 +341,9 @@ def main():
     sched_state = load_json(root / "scheduler_state.json", {})
     sched_summary = load_json(root / "scheduler_summary.json", {})
     checks = load_json(root / "checks" / "checks.json", {})
+    device_events = load_json(root / "device_events.json", [])
+    if not isinstance(device_events, list):
+        device_events = []
     marm = load_json(root / "cpu" / "marmousi_fig11_audit.json", {})
     truth_base, truth_mon, m0 = truth_models()
 
@@ -485,6 +500,30 @@ def main():
                     "delta_middle": mid - prev_mid, "delta_deep": deep - prev_deep,
                 })
             prev_mid, prev_deep = mid, deep
+    band_records = []
+    for r in matrix_runs:
+        row = r["row"]
+        for b in r["bands"]:
+            bm = b.get("metrics_summary", {})
+            band_records.append({
+                "label": row["label"], "report_class": row["report_class"],
+                "category": row["category"], "band": b.get("band"),
+                "cutoff_Hz": b.get("cutoff_Hz"),
+                "objective_initial": b.get("objective_initial"),
+                "objective_final": b.get("objective_final"),
+                "objective_data_final": b.get("data_final"),
+                "objective_penalty_final": b.get("penalty_final"),
+                "iterations": b.get("iterations"),
+                "evaluations_nfev": b.get("evaluations_nfev"),
+                "forward": b.get("forward"), "adjoint": b.get("adjoint"),
+                "seconds": b.get("seconds"),
+                **{f"sw_{lay}_{key}": bm.get(f"sw_{lay}_{key}")
+                   for lay in ("top", "middle", "deep")
+                   for key in ("mean", "std", "rmse")},
+                **{f"{p}_rmse": bm.get(f"rmse_{p}") for p in UF},
+                "mean_six_nrmse": bm.get("mean_six_nrmse"),
+                "bounds_touch_max": bm.get("bounds_touch_max"),
+            })
     # monitor tables
     monitor_rows, monitor_anom_rows = [], []
     for mr in monitor_runs:
@@ -538,6 +577,7 @@ def main():
     save_csv(out / "tables" / "sw_layers.csv", sw_rows)
     save_csv(out / "tables" / "bounds.csv", bound_rows)
     save_csv(out / "tables" / "unified_30hz_eval.csv", unified_rows)
+    save_csv(out / "tables" / "band_records.csv", band_records)
     save_csv(out / "tables" / "dataJ_down_sw_worse_bands.csv", band_flag_rows)
     save_csv(out / "tables" / "monitor_summary.csv", monitor_rows)
     save_csv(out / "tables" / "monitor_anomaly.csv", monitor_anom_rows)
@@ -551,6 +591,7 @@ def main():
     save_csv(out / "tables" / "marmousi_fig11_audit.csv", read_csv(root / "cpu" / "marmousi_fig11_audit.csv"))
     save_json(out / "checks" / "checks.json", checks)
     save_json(out / "checks" / "marmousi_fig11_audit.json", marm)
+    save_json(out / "checks" / "device_events.json", device_events)
     if (root / "cpu" / "marmousi_fig11_audit.png").is_file():
         shutil.copy2(root / "cpu" / "marmousi_fig11_audit.png", out / "figures" / "marmousi_fig11_audit.png")
         shutil.copy2(root / "cpu" / "marmousi_fig11_audit.pdf", out / "figures" / "marmousi_fig11_audit.pdf")
@@ -588,7 +629,7 @@ def main():
         "export OCL_ICD_VENDORS=/etc/OpenCL/vendors\n"
         "PY=/home1/hexc/miniforge3/envs/pyfwi/bin/python\n"
         "\"$PY\" reproduction/monitoring_2023/checks/round7_scheduler.py "
-        "--manifest runs/round7/jobs.json --root runs/round7 --device 0:0 --max-hours 7.5\n",
+        "--manifest runs/round7/jobs.json --root runs/round7 --device 0:1 --max-hours 7.5\n",
         encoding="utf-8")
 
     # ---- figure panel audit rows ----
@@ -807,6 +848,10 @@ def main():
                "0.75 obs+0.75 inv compared with 4/3 obs+4/3 inv")
     add_effect("4/3 vs 0.75 self-consistent smooth", "C_s8_c43", "D_s8_self075_obs075",
                "smooth init self-consistent side")
+    add_effect("4/3 inv: 4/3 obs vs 0.75 obs (reverse mismatch, uniform M0)",
+               "A_M0_c43", "B_rev43_obs075", "reverse mismatch uniform M0")
+    add_effect("4/3 inv: 4/3 obs vs 0.75 obs (reverse mismatch, smooth)",
+               "C_s8_c43", "D_s8_rev43_obs075", "reverse mismatch smooth")
     add_effect("initial M0 vs smooth sigma8 (4/3)", "A_M0_c43", "C_s8_c43",
                "initial model effect")
     add_effect("initial M0-smooth phi/C+uniform Sw vs smooth all", "E_s8_c43", "C_s8_c43",
@@ -892,11 +937,13 @@ def main():
             src = Path(mr["out"]) / "figures" / nm
             if src.is_file():
                 shutil.copy2(src, dst / nm)
-        for nm in ("monitor_summary.json", "monitor_audit.json",
-                   "reservoir_profiles.csv"):
+        for nm in ("monitor_summary.json", "reservoir_profiles.csv"):
             src = Path(mr["out"]) / nm
             if src.is_file():
                 shutil.copy2(src, dst / nm)
+        src_aud = Path(mr["out"]) / "figures" / "monitor_audit.json"
+        if src_aud.is_file():
+            shutil.copy2(src_aud, dst / "monitor_audit.json")
         aud = load_json(Path(mr["out"]) / "figures" / "monitor_audit.json")
         for k, v in aud.items():
             if isinstance(v, dict):
@@ -921,16 +968,32 @@ def main():
     counts = Counter(r["row"]["report_class"] for r in matrix_runs)
     n_total = len(jobs)
     n_done = len(runs)
+    n_done_total = n_done + len(simple_rows)
     n_failed_state = sum(1 for x in incomplete if x["state"] == "failed")
     n_pending_state = len(incomplete) - n_failed_state
+    monitor_baselines = sorted(set(m["baseline"] for m in monitor_rows))
     lines = []
     lines.append("# 第七轮：平滑初模、Vp 系数与真实反演增益（Layered, Mardan et al. 2023 复现）")
     lines.append("")
     lines.append(f"- 对应 PR #2 评论 `issuecomment-8094944366`（基准提交 `4393a12`，分支 `reproduce/monitoring-2023`）；**保留前六轮，未合并 PR**。")
     lines.append(f"- 本轮新增脚本：`reproduction/monitoring_2023/checks/round7_*.py`；结果目录：`results_round7/`（本轮结果未覆盖前六轮目录）。")
-    lines.append(f"- 数据快照：{datetime.now().astimezone().isoformat(timespec='seconds')}；调度清单 `jobs.json` 共 {n_total} 个 GPU 配置，"
-                 f"当前完成 {n_done} 个（含 matrix/migrate/monitor/simple 中已校验完成者），"
-                 f"失败 {n_failed_state} 个，未跑/待跑 {n_pending_state} 个；详见第 6 节与 `tables/incomplete_or_failed.csv`、`tables/scheduler_status.csv`。")
+    lines.append(f"- 数据快照：{datetime.now().astimezone().isoformat(timespec='seconds')}；调度清单 `jobs.json` 共 {n_total} 个 GPU 作业"
+                 f"（matrix/migrate {len(matrix_runs)}、monitor {len(monitor_runs)}），另补 {len(simple_rows)} 个简化算例"
+                 f"（`simple_phi`/`simple_sw`，未列入 `jobs.json`）；实际完成 {n_done_total} 项"
+                 f"（{len(matrix_runs)}+{len(monitor_runs)}+{len(simple_rows)}），失败 {n_failed_state} 个，未跑/待跑 {n_pending_state} 个；"
+                 f"详见第 5 节与 `tables/incomplete_or_failed.csv`、`tables/scheduler_status.csv`。")
+    class_counts = []
+    for cls in ("论文均匀初模", "真值辅助初模", "手设趋势", "额外低频", "简化算例"):
+        n = sum(1 for r in matrix_runs if r["row"]["report_class"] == cls)
+        n += sum(1 for b in monitor_baselines
+                 if (cls == "论文均匀初模" and b == "A") or
+                    (cls == "真值辅助初模" and b in ("C_s8", "E_s8")))
+        n += len(simple_rows) if cls == "简化算例" else 0
+        class_counts.append([cls, n])
+    class_counts_dict = {cls: n for cls, n in class_counts}
+    lines.append(md_table(["报告类别", "已完成项（含相应时移/简化）"], class_counts))
+    lines.append("")
+    lines.append("- 分类说明：A/B 与均匀迁移/验证/ A 基线时移归入“论文均匀初模”；C–I 平滑真值辅助及 E/C 时移归入“真值辅助初模”；F 系列归“手设趋势”；5 Hz 额外低频迁移归“额外低频”；双层/浅层局部异常简化实验归“简化算例”。")
     lines.append("")
     # direct answers
     lines.append("## 0. 直接回答三个问题")
@@ -954,11 +1017,25 @@ def main():
     if e_row:
         rec = fnum(e_row.get("final_sw_middle_mean")) >= 0.40 and \
               fnum(e_row.get("final_sw_deep_mean")) >= 0.60
-        lines.append(f"**结论**：E（只给平滑 φ/C 背景、Sw 初值保持均匀 0.20，真值辅助初模）"
+        if rec:
+            q1_head = "**结论（能，但须注意真值辅助/方法条件）**"
+        else:
+            q1_head = "**结论（不能）**"
+        lines.append(f"{q1_head}：E（只给平滑 φ/C 背景、Sw 初值保持均匀 0.20，真值辅助初模）"
                      f"最终中层/深层 Sw 均值="
                      f"{f(e_row.get('final_sw_middle_mean'),3)}/{f(e_row.get('final_sw_deep_mean'),3)}"
-                     f"（目标 0.50/0.80），{'达到' if rec else '未达到'}仅靠平滑 φ/C 背景恢复两层 Sw 的目标；"
-                     "其实际误差和迭代行为见以下数字。")
+                     f"（目标 0.50/0.80），" + ("达到" if rec else "仍停留在 ~0.20，不能恢复 0.5、0.8 两层") +
+                     "；其实际误差和迭代行为见以下数字。")
+        extra_q1 = []
+        for lab in ("E_s8_freeze_phicc", "T_phicc_freeze_sw0"):
+            if lab in by_label:
+                rr = by_label[lab]["row"]
+                extra_q1.append(f"`{lab}` 的 Sw 中/深均值={f(rr.get('final_sw_middle_mean'),3)}/"
+                                f"{f(rr.get('final_sw_deep_mean'),3)}、RMSE={f(rr.get('final_sw_middle_rmse'))}/"
+                                f"{f(rr.get('final_sw_deep_rmse'))}")
+        if extra_q1:
+            lines.append("- 分支补充：冻结 φ/C 仅更新 Sw 的结果：" + "; ".join(extra_q1) +
+                         "（`T_phicc_freeze_sw0` 是固定真实 φ/C 诊断上限；即便这样深层仍不能完全恢复）。")
     else:
         lines.append("**结论**：E（smooth φ/C + uniform Sw）尚未完成，无法回答；如实列为未完成。")
     lines.append("")
@@ -1009,7 +1086,8 @@ def main():
     lines.append("### 问题 3：扣掉第 0 步已有信息，迭代实际改善多少？")
     lines.append("")
     key_q3 = [lab for lab in ("A_M0_c43", "B_M0_c075", "C_s8_c43", "D_s8_c075",
-                              "E_s8_c43", "G_s8_c43", "F_trend_c43")
+                              "E_s8_c43", "G_s8_c43", "F_trend_c43", "H_s8_c43",
+                              "I_s8_c43", "F_half_c43", "F_1p5_c43", "F_phicc_c43")
               if lab in by_label]
     rows_md = []
     for lab in key_q3:
@@ -1063,7 +1141,7 @@ def main():
     lines.append("")
 
     # precheck section
-    lines.extend(write_precheck_section(out, checks, marm))
+    lines.extend(write_precheck_section(out, checks, marm, device_events))
 
     # main matrix section
     lines.append("## 2. 主矩阵：论文均匀初模、真值辅助平滑初模与手设趋势")
@@ -1177,17 +1255,19 @@ def main():
                      "它与固定平滑 φ/C 的 E_s8_freeze_phicc 严格区分，不当作均匀初模结果。")
     lines.append("")
     lines.append("### 3.3 强平滑破坏试验（σ=8/15 深度错移、幅值缩放、界面加宽、低频扰动）")
-    drows = [[r["label"], r["category"], r["initial_description"][:80],
-              f(r.get("final_sw_top_rmse")), f(r.get("final_sw_middle_rmse")),
-              f(r.get("final_sw_deep_rmse")), f(r.get("final_mean_six_nrmse"))]
+    drows = [[r["row"]["label"], r["row"]["category"],
+              str(r["row"].get("initial_description", ""))[:80],
+              f(r["row"].get("final_sw_top_rmse")), f(r["row"].get("final_sw_middle_rmse")),
+              f(r["row"].get("final_sw_deep_rmse")), f(r["row"].get("final_mean_six_nrmse"))]
              for r in matrix_runs if "destruction" in r["row"]["category"]]
     lines.append(md_table(["run", "类别", "初模描述", "Sw顶RMSE", "Sw中RMSE", "Sw深RMSE", "六参NRMSE"], drows))
     lines.append("")
     lines.append("### 3.4 初始化方式对照（PCS 平滑 vs DV 平滑后拟合回 PCS；reflect/nearest；σ=6,10,15）")
-    irows = [[r["label"], r["category"], r["initial_description"][:90],
-              f(r.get("initial_sw_middle_rmse")), f(r.get("initial_sw_deep_rmse")),
-              f(r.get("final_sw_middle_rmse")), f(r.get("final_sw_deep_rmse")),
-              f(r.get("final_mean_six_nrmse"))]
+    irows = [[r["row"]["label"], r["row"]["category"],
+              str(r["row"].get("initial_description", ""))[:90],
+              f(r["row"].get("initial_sw_middle_rmse")), f(r["row"].get("initial_sw_deep_rmse")),
+              f(r["row"].get("final_sw_middle_rmse")), f(r["row"].get("final_sw_deep_rmse")),
+              f(r["row"].get("final_mean_six_nrmse"))]
              for r in matrix_runs if "init_method" in r["row"]["category"]]
     lines.append(md_table(["run", "类别", "初模描述", "第0步 Sw中RMSE", "第0步 Sw深RMSE",
                            "最终 Sw中RMSE", "最终 Sw深RMSE", "六参NRMSE"], irows))
@@ -1216,8 +1296,11 @@ def main():
                  "provenance/哈希见 `configs/<label>.json` 与服务器 `runs/round7/migrations/`；未从 C–I 真值辅助结果热启动。")
     if "VAL_holdout3_M0" in by_label:
         ls = by_label["VAL_holdout3_M0"]["summary"].get("leave_shot_evaluation", {})
+        ls_bands = ls.get("bands", [])
+        ls_txt = "; ".join(f"{b['cutoff_Hz']:g}Hz 训练={f(b.get('train_misfit_norm'),4)} 留炮={f(b.get('holdout_misfit_norm'),4)}"
+                           for b in ls_bands)
         lines.append(f"- 留炮验证 `VAL_holdout3_M0` 实际移除第 3 炮（0-based），训练归一化在剩余炮集重算；"
-                     f"详见 `configs/VAL_holdout3_M0.json` 与该 run summary 的 `leave_shot_evaluation`。")
+                     f"训练/留炮归一化残差：{ls_txt}；详见 `configs/VAL_holdout3_M0.json` 与该 run summary 的 `leave_shot_evaluation`。")
     lines.append("")
 
     # monitor section
@@ -1262,8 +1345,9 @@ def main():
     # failures/unfinished
     lines.append("## 5. 失败与未完成项")
     lines.append("")
-    lines.append(f"- GPU 队列清单 {n_total} 个：实际完成 {n_done} 个（matrix/migrate {len(matrix_runs)}、monitor {len(monitor_runs)}、simple {len(simple_rows)}）；"
-                 f"未完成/失败 {len(incomplete)} 个。未删任何失败目录，日志保留在服务器 `runs/round7/logs/`。")
+    lines.append(f"- 调度清单 {n_total} 个 GPU 作业：完成 {n_done} 个（matrix/migrate {len(matrix_runs)}、monitor {len(monitor_runs)}）；"
+                 f"另补简化算例 {len(simple_rows)} 个；合计完成 {n_done_total} 项，未完成/失败 {len(incomplete)} 个。"
+                 f"未删任何失败目录，日志保留在服务器 `runs/round7/logs/`。")
     if incomplete:
         rows = [[x["job_id"], x["category"], x["priority"], x["state"], x["rc"],
                  x["elapsed_s"], x["out"], x["error"]]
@@ -1280,19 +1364,25 @@ def main():
     lines.append("## 6. 产物与复跑")
     lines.append("")
     lines.append("- 表格：`tables/main_matrix.csv`、`zero_iteration.csv`、`step0_vs_final.csv`、"
-                 "`sw_layers.csv`、`bounds.csv`、`unified_30hz_eval.csv`、`dataJ_down_sw_worse_bands.csv`、"
+                 "`sw_layers.csv`、`bounds.csv`、`unified_30hz_eval.csv`、`band_records.csv`、`dataJ_down_sw_worse_bands.csv`、"
                  "`vp_and_initial_effect.csv`、`alpha_const.csv`、`solver_branches.csv`、`destruction.csv`、"
                  "`init_methods.csv`、`migrations.csv`、`monitor_summary.csv`、`monitor_anomaly.csv`、"
                  "`simple_examples.csv`、`incomplete_or_failed.csv`、`scheduler_status.csv`、"
                  "`marmousi_fig11_audit.csv`、`figure_panel_audit.csv`。")
-    lines.append("- 图件：`figures/runs/<run>/Fig04–05`、`figures/representative/{best,median,failure}/`、"
-                 "`figures/initial_profiles/<run>.png`、`figures/A_C_E_G_centerlines.png/pdf`、"
+    lines.append("- 图件：`figures/runs/<run>/Fig04–05`、`figures/representative/{best,median,failure}/` 与 "
+                 "`figures/representative/{best,median,failure}_*_truth_initial_final_update.png/pdf`、"
+                 "`initial_profiles/<run>.png`、`figures/A_C_E_G_centerlines.png/pdf`、"
                  "`figures/sigma_initial_final_curves.png/pdf`、`figures/alpha_const_sw.png/pdf`、"
                  "`figures/solver_branches.png/pdf`、`figures/init_methods.png/pdf`、`figures/migrations.png/pdf`、"
-                 "`figures/marmousi_fig11_audit.png/pdf`、`monitor/<baseline>/Fig06–08.png/pdf`。")
+                 "`figures/marmousi_fig11_audit.png/pdf`、`monitor/<baseline>/Fig06–08.png/pdf`、"
+                 "`monitor/simple_*/simple_*.png/pdf`。")
+    lines.append("- 代表图说明：`best/median/failure` 在核心矩阵（paper_uniform、truth_assisted、hand_set_trend，排除迁移与分支）"
+                 "中按最终六参平均 NRMSE 排序选取；best/median 属真值辅助初模，failure 为均匀 M0 的 B_M0_c075，"
+                 "不能把 best/median 当作均匀 M0 结果。")
     lines.append("- raw 数值与超色标比例：全部 Paper 图 panel 实际 min/max、固定色标上下限、裁切比例见 `tables/figure_panel_audit.csv`；"
-                 "中心剖面原始 CSV 在 `center_profiles/` 与 `A_C_E_G_center_profiles.csv`。")
-    lines.append("- 复跑环境与单卡命令见 `rerun_commands.sh` 与 `scripts/round7_scheduler.py`；"
+                 "中心剖面原始 CSV 在 `center_profiles/` 与 `tables/A_C_E_G_center_profiles.csv`，"
+                 "σ 曲线原始数值在 `tables/sigma_curves.csv`。")
+    lines.append("- 复跑环境与单卡命令见 `rerun_commands.sh` 与 `scripts/`；"
                  "配置哈希与 provenance 在 `configs/<label>.json`；`manifest.json` 列出本目录文件哈希与运行统计。")
     lines.append("")
     lines.append("```bash")
@@ -1303,7 +1393,7 @@ def main():
 
     # rerun_commands.sh
     rerun = f"""#!/bin/bash
-# Round 7 rerun commands (Layered, one A10 0:0, CPU cores 0-31)
+# Round 7 rerun commands (Layered, one A10 OpenCL 0:1, CPU cores 0-31)
 set -u
 export PYTHONPATH="$PWD/src:$PWD/reproduction/monitoring_2023:$PWD/reproduction/monitoring_2023/checks"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg
@@ -1311,12 +1401,19 @@ export LD_LIBRARY_PATH=/opt/intel/oneapi/tbb/2022.3/lib:/opt/intel/oneapi/compil
 export OCL_ICD_VENDORS=/etc/OpenCL/vendors
 PY=/home1/hexc/miniforge3/envs/pyfwi/bin/python
 # 1. Prechecks (GPU directional/chain + observations) and Marmousi CPU audit
-taskset -c 0-31 "$PY" -u reproduction/monitoring_2023/checks/round7_checks.py --out runs/round7/checks
+taskset -c 0-31 "$PY" -u reproduction/monitoring_2023/checks/round7_checks.py --out runs/round7/checks --device 0:1
 "$PY" reproduction/monitoring_2023/checks/round7_marmousi.py --out runs/round7/cpu
 # 2. Manifest + single-GPU resumable scheduler
 "$PY" reproduction/monitoring_2023/checks/round7_plan.py --out runs/round7/jobs.json --phase all
 taskset -c 0-31 "$PY" -u reproduction/monitoring_2023/checks/round7_scheduler.py \\
-  --manifest runs/round7/jobs.json --root runs/round7 --device 0:0 --max-hours 7.5
+  --manifest runs/round7/jobs.json --root runs/round7 --device 0:1 --max-hours 7.5
+# 2b. Extra simplified single-parameter monitor examples (not in jobs.json; report scans runs/round7/simple)
+mkdir -p runs/round7/simple runs/round7/logs
+for p in phi sw; do
+  taskset -c 0-31 "$PY" -u reproduction/monitoring_2023/checks/round7_monitor_simple.py \\
+    --out runs/round7/simple/$p --label simple_$p --param $p --device 0:1 --plot \\
+    --cutoffs 10,20,25,35,40,55 --iterations 10 > runs/round7/logs/simple_$p.log 2>&1
+done
 # 3. Regenerate tables/figures/README from completed run directories
 "$PY" -u reproduction/monitoring_2023/checks/round7_report.py \\
   --root runs/round7 --out reproduction/monitoring_2023/results_round7 --clean
@@ -1341,17 +1438,20 @@ taskset -c 0-31 "$PY" -u reproduction/monitoring_2023/checks/round7_scheduler.py
         "scheduler_jobs_total": n_total,
         "completed_matrix_migrate": len(matrix_runs),
         "completed_monitor": len(monitor_runs), "completed_simple": len(simple_rows),
+        "completed_total": n_done_total,
         "incomplete_or_failed": len(incomplete),
-        "completed_by_class": dict(counts),
+        "completed_by_class": class_counts_dict,
+        "completed_matrix_migrate_by_class": dict(counts),
         "files": files,
     }
     save_json(out / "manifest.json", manifest)
     summary = {
         "round": 7, "comment": "issuecomment-8094944366", "baseline_commit": "4393a12",
-        "jobs_total": n_total, "n_done": n_done,
+        "jobs_total": n_total, "n_done": n_done, "n_done_total": n_done_total,
         "n_matrix_migrate": len(matrix_runs), "n_monitor": len(monitor_runs),
         "n_simple": len(simple_rows), "n_incomplete": len(incomplete),
-        "completed_by_class": dict(counts),
+        "completed_by_class": class_counts_dict,
+        "completed_matrix_migrate_by_class": dict(counts),
         "check_keys": sorted(checks.keys()),
         "marmousi_default": marm.get("default_check"),
         "representatives": {k: r["row"]["label"] for k, r in reps.items()},

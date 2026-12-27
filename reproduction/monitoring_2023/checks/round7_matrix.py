@@ -167,7 +167,7 @@ def main():
     ap.add_argument("--duration", type=float, default=0.8)
     ap.add_argument("--cutoffs", default=",".join(str(x) for x in CUTOFFS_DEFAULT))
     ap.add_argument("--iterations", type=int, default=10)
-    ap.add_argument("--mode", choices=["joint", "blocks"], default="joint")
+    ap.add_argument("--mode", choices=["joint", "blocks", "freeze_phicc", "freeze_sw"], default="joint")
     ap.add_argument("--blocks", default=None)
     ap.add_argument("--trace-weight-mode", choices=["raw", "equal3", "surface_wells"],
                     default="raw")
@@ -400,7 +400,8 @@ def main():
         pred = __import__("invert").pressure(
             wave, __import__("round7_common").pcs_to_dv_coeff(current_model, C_MAIN))
         from invert import Lowpass
-        shot_ids = np.repeat(np.arange(7), NR)
+        nr_here = obs43.shape[1] // 7
+        shot_ids = np.repeat(np.arange(7), nr_here)
         val_mask = np.isin(shot_ids, heldout)
         train_mask = ~val_mask
         if train_mask.shape[0] != obs43.shape[1]:

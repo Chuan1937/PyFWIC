@@ -34,7 +34,7 @@ def cmd_text(cmd):
         return f"ERROR: {exc}"
 
 
-def device_process_audit():
+def device_process_audit(device="0:0"):
     nv = cmd_text([
         "nvidia-smi",
         "--query-gpu=index,uuid,name,memory.used,memory.total,utilization.gpu",
@@ -68,7 +68,9 @@ def device_process_audit():
         "compute_apps_raw": lines,
         "compute_apps": procs,
         "foreign_processes_present": any(p["user"] not in ("", "hexc") for p in procs),
-        "chosen_opencl_device": "0:0",
+        "chosen_opencl_device": str(device),
+        "chosen_physical_gpu_index": (int(str(device).split(":")[1])
+                                      if str(device).startswith("0:") else None),
         "device_policy": "one A10 only; no foreign process killed; taskset -c 0-31, OMP/OPENBLAS=1",
     }
 
@@ -76,7 +78,7 @@ def device_process_audit():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=REPO / "runs" / "round7" / "checks")
-    ap.add_argument("--device", default="0:0")
+    ap.add_argument("--device", default="0:1")
     ap.add_argument("--cache-dir", type=Path, default=REPO / "runs" / "round7" / "cache")
     args = ap.parse_args()
     out = args.out
@@ -85,7 +87,7 @@ def main():
     result = {"checks_started": t0}
 
     # 1. device / resource audit
-    result["device_audit"] = device_process_audit()
+    result["device_audit"] = device_process_audit(args.device)
     result["affinity"] = sorted(__import__("os").sched_getaffinity(0))
 
     baseline, monitor, m0 = truth_models()

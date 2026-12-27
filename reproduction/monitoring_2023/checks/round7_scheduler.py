@@ -229,6 +229,8 @@ def main():
         log_path.parent.mkdir(parents=True, exist_ok=True)
         cmd = [PY, "-u", str(REPO / job["script"]), "--out", str(out)] + \
               [str(a) for a in job.get("args", [])]
+        if "--device" not in [str(a) for a in job.get("args", [])]:
+            cmd += ["--device", str(args.device)]
         if job["resume"] and (out / "run.json").is_file() and not job_is_complete(job):
             cmd.append("--resume")
         full_cmd = ["taskset", "-c", "0-31"] + cmd

@@ -379,11 +379,10 @@ def resolve_initial_spec(spec):
         else:
             val = float(spec["const_sw"])
         model = {k: sm[k].copy() for k in PCS_KEYS}
-        for k in PCS_KEYS:
-            model[k] = np.full_like(model[k], float(np.mean(sm[k])))
         model["sw"] = np.full_like(model["sw"], val)
         model = clip_pcs(model)
-        desc = f"smooth phi/cc sigma={sigma:g} mode={mode}, constant Sw={val:.6f}"
+        desc = (f"fixed smooth phi/cc sigma={sigma:g} mode={mode}, "
+                f"constant Sw={val:.6f}")
         extra["const_sw_resolved"] = val
     elif preset == "shift":
         sm = smooth_model_depth(baseline, sigma, mode)
@@ -832,8 +831,19 @@ def solve_lbfgs7(obj, y0, iterations, active_keys=None, time_prefix="", log=True
     y0 = np.asarray(y0, dtype=np.float64).copy()
     if active_keys is None or active_keys == "all":
         active = list(PCS_KEYS)
-    elif active_keys == "phi_cc":
-        active = ["phi", "cc"]
+    elif isinstance(active_keys, str):
+        toks = [x.strip() for x in active_keys.split(",") if x.strip()]
+        chosen = []
+        for tok in toks:
+            if tok == "all":
+                chosen.extend(PCS_KEYS)
+            elif tok == "phi_cc":
+                chosen.extend(["phi", "cc"])
+            elif tok in PCS_KEYS:
+                chosen.append(tok)
+            else:
+                raise ValueError(f"invalid active token {tok}")
+        active = [k for k in PCS_KEYS if k in chosen]
     else:
         active = [k for k in PCS_KEYS if k in list(active_keys)]
     if not active:
