@@ -1,0 +1,28 @@
+check,detail,value,threshold,pass
+pipeline_adjoint_dot,"{""demean"": false, ""nfft"": 1320, ""taper"": 0.0, ""variant"": ""raw""}",4.135722885239809e-07,0.001,True
+pipeline_adjoint_dot,"{""demean"": true, ""nfft"": 1320, ""taper"": 0.05, ""variant"": ""deconv""}",1.2322710819106976e-05,0.001,True
+pipeline_adjoint_dot,"{""demean"": true, ""nfft"": 2048, ""taper"": 0.1, ""variant"": ""wiener""}",6.165413976677344e-06,0.001,True
+pipeline_adjoint_dot,"{""demean"": true, ""nfft"": 1024, ""taper"": 0.0, ""variant"": ""invsqrt""}",1.0920638114926136e-06,0.001,True
+spectral_objective_directional,deconv eps=0.01 taper=0.0 demean=False nfft=1320,0.010308323199489568,0.02,True
+spectral_objective_directional,wiener eps=0.03 taper=0.05 demean=True nfft=1320,0.009169033563912169,0.02,True
+spectral_objective_directional,invsqrt eps=0.03 taper=0.1 demean=True nfft=2048,0.009777066445463325,0.02,True
+objective_directional_d1,1x10 deconv 10Hz M0,0.010434163410744489,0.02,True
+random_Jv_combined_forward,M0,0.0009607623750833273,0.01,True
+random_JTv_adjoint_dot,M0,0.0019302395031175468,0.01,True
+random_Jv_combined_forward,d1_020,0.000868493561554984,0.01,True
+random_JTv_adjoint_dot,d1_020,0.006045152123601851,0.01,True
+random_Jv_combined_forward,d1_060,1.0,0.01,False
+random_JTv_adjoint_dot,d1_060,0.004533110829419731,0.01,True
+random_Jv_combined_forward,d1_100,0.0008941444203340937,0.01,True
+random_JTv_adjoint_dot,d1_100,0.002183159885439329,0.01,True
+schur_full_equivalence,early same damping,1.399274365725182e-15,1e-10,True
+schur_full_equivalence,mid same damping,2.0500039608241804e-15,1e-10,True
+schur_full_equivalence,late same damping,1.5017725016579262e-15,1e-10,True
+monitor_shared_block_directional_h3e-4,phi,0.18057925191043148,0.25,True
+monitor_shared_block_directional_h3e-4,cc,0.05519762653998979,0.25,True
+monitor_shared_block_directional_h3e-4,sw_baseline,0.11855429185960674,0.25,True
+monitor_shared_block_directional_h3e-4,delta,0.10243259200943049,0.25,True
+monitor_shared_block_directional_h3e-3,phi,0.022408087285251788,0.1,True
+monitor_shared_block_directional_h3e-3,cc,0.029891328072772047,0.1,True
+monitor_shared_block_directional_h3e-3,sw_baseline,0.01949562583357712,0.1,True
+monitor_shared_block_directional_h3e-3,delta,0.011303397622240457,0.1,True

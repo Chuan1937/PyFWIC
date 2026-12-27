@@ -1,0 +1,4 @@
+variant,eps,taper_frac,demean,nfft,max_relative,all_sign_agree,normalized_data_loss_M0
+deconv,0.01,0.0,False,1320,0.010308323199489568,True,0.014334408604835942
+wiener,0.03,0.05,True,1320,0.009169033563912169,True,0.013661704677562059
+invsqrt,0.03,0.1,True,2048,0.009777066445463325,True,0.019292372711887686

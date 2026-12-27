@@ -1,0 +1,352 @@
+{
+  "rule": [
+    "1. Eligible runs are completed 100-iteration 1x10 5-shot-train/2-shot-validation runs using the same fixed 4/3 coordinates, M0 start, bounds and objective scale.",
+    "2. Primary score is the equal-weight mean over the two held-out shots of raw unweighted waveform normalized L2: 0.5*||pred-obs||^2/||obs_shot||^2.",
+    "3. Top set = eligible runs within 10% relative of the lowest primary score.",
+    "4. For top-set runs, stability D is the mean over phi/cc/sw of RMS(model_A - model_B) normalized by the fixed physical PCS range (hi-lo), where A/B are independent starts (M0 and a deterministic hand-perturbed M0, both from scratch).",
+    "5. Select the top-set run with smallest D (ties: lower primary score). If a top-set run has no alternate start, it is not selected until its stability is run. Lock the selected filter parameters and rerun with all 7 shots from scratch."
+  ],
+  "candidates": [
+    {
+      "stage": "candidate100",
+      "label": "cand_deconv",
+      "path": "/polaris/home/hexc/code/PyFWIC/runs/round9/candidates/cand_deconv",
+      "variant": "deconv",
+      "eps": 0.01,
+      "floor": 0.01,
+      "fmin": 2.0,
+      "cap": 100.0,
+      "holdout_shots": "1,5",
+      "val_raw_norm_l2": 0.017363149970271028,
+      "val_raw_mean_shot": 0.017357749316490433,
+      "val_raw_relative_l2": 0.1863499394701862,
+      "train_raw_relative_l2": 0.16853584339365085,
+      "per_shot": [
+        {
+          "shot": 1,
+          "obs_energy": 50.487215401904656,
+          "residual_energy": 1.8383954304252432,
+          "raw_norm_l2": 0.01820654412994115,
+          "raw_rmse_amplitude": 0.002822974557404513,
+          "raw_relative_l2": 0.19082213776153514
+        },
+        {
+          "shot": 5,
+          "obs_energy": 49.8488042157255,
+          "residual_energy": 1.6459032816566934,
+          "raw_norm_l2": 0.016508954503039717,
+          "raw_rmse_amplitude": 0.0026710969636106066,
+          "raw_relative_l2": 0.1817083074767894
+        }
+      ],
+      "posthoc_sw_mid": 0.6579974124329635,
+      "posthoc_sw_deep": 0.6533082758780464,
+      "posthoc_sw_contrast_recovery": -0.01563045518305698,
+      "posthoc_sw_nrmse": 0.30145874330487976,
+      "posthoc_six_nrmse": 0.2029231767071655,
+      "posthoc_cc_nrmse": 0.4761503213471407
+    },
+    {
+      "stage": "candidate100",
+      "label": "cand_deconv_fmin3",
+      "path": "/polaris/home/hexc/code/PyFWIC/runs/round9/candidates/cand_deconv_fmin3",
+      "variant": "deconv",
+      "eps": 0.01,
+      "floor": 0.01,
+      "fmin": 3.0,
+      "cap": 100.0,
+      "holdout_shots": "1,5",
+      "val_raw_norm_l2": 0.018481099928511723,
+      "val_raw_mean_shot": 0.0184750230934456,
+      "val_raw_relative_l2": 0.1922555587155374,
+      "train_raw_relative_l2": 0.17382524328897636,
+      "per_shot": [
+        {
+          "shot": 1,
+          "obs_energy": 50.487215401904656,
+          "residual_energy": 1.9619422854471142,
+          "raw_norm_l2": 0.019430090071605524,
+          "raw_rmse_amplitude": 0.002916289350071762,
+          "raw_relative_l2": 0.1971298560421811
+        },
+        {
+          "shot": 5,
+          "obs_energy": 49.8488042157255,
+          "residual_energy": 1.7466977245179567,
+          "raw_norm_l2": 0.017519956115285677,
+          "raw_rmse_amplitude": 0.0027516701668870358,
+          "raw_relative_l2": 0.18718950886887692
+        }
+      ],
+      "posthoc_sw_mid": 0.6635345102702461,
+      "posthoc_sw_deep": 0.5852570670472054,
+      "posthoc_sw_contrast_recovery": -0.2609248107434691,
+      "posthoc_sw_nrmse": 0.31702163767552033,
+      "posthoc_six_nrmse": 0.21865362398693103,
+      "posthoc_cc_nrmse": 0.5349809556094582
+    },
+    {
+      "stage": "candidate100",
+      "label": "cand_deconv_taper10",
+      "path": "/polaris/home/hexc/code/PyFWIC/runs/round9/candidates/cand_deconv_taper10",
+      "variant": "deconv",
+      "eps": 0.01,
+      "floor": 0.01,
+      "fmin": 2.0,
+      "cap": 100.0,
+      "holdout_shots": "1,5",
+      "val_raw_norm_l2": 0.018402054513837973,
+      "val_raw_mean_shot": 0.01839610946078874,
+      "val_raw_relative_l2": 0.1918439705272906,
+      "train_raw_relative_l2": 0.17126308548174163,
+      "per_shot": [
+        {
+          "shot": 1,
+          "obs_energy": 50.487215401904656,
+          "residual_energy": 1.9518826896779369,
+          "raw_norm_l2": 0.019330464892348777,
+          "raw_rmse_amplitude": 0.0029088033006780855,
+          "raw_relative_l2": 0.19662382812034138
+        },
+        {
+          "shot": 5,
+          "obs_energy": 49.8488042157255,
+          "residual_energy": 1.7408951157323556,
+          "raw_norm_l2": 0.01746175402922871,
+          "raw_rmse_amplitude": 0.0027470957783149773,
+          "raw_relative_l2": 0.1868783242071092
+        }
+      ],
+      "posthoc_sw_mid": 0.5182597509200758,
+      "posthoc_sw_deep": 0.5446838707830636,
+      "posthoc_sw_contrast_recovery": 0.08808039954329253,
+      "posthoc_sw_nrmse": 0.29590617782892287,
+      "posthoc_six_nrmse": 0.19765930038991153,
+      "posthoc_cc_nrmse": 0.48104623538037006
+    },
+    {
+      "stage": "candidate100",
+      "label": "cand_invsqrt_e001",
+      "path": "/polaris/home/hexc/code/PyFWIC/runs/round9/candidates/cand_invsqrt_e001",
+      "variant": "invsqrt",
+      "eps": 0.01,
+      "floor": 0.01,
+      "fmin": 2.0,
+      "cap": 100.0,
+      "holdout_shots": "1,5",
+      "val_raw_norm_l2": 0.016550060217139537,
+      "val_raw_mean_shot": 0.016545256827572394,
+      "val_raw_relative_l2": 0.18193438496963424,
+      "train_raw_relative_l2": 0.16424665256426388,
+      "per_shot": [
+        {
+          "shot": 1,
+          "obs_energy": 50.487215401904656,
+          "residual_energy": 1.7468760800796426,
+          "raw_norm_l2": 0.017300182493464877,
+          "raw_rmse_amplitude": 0.0027518106500237704,
+          "raw_relative_l2": 0.18601173346574068
+        },
+        {
+          "shot": 5,
+          "obs_energy": 49.8488042157255,
+          "residual_energy": 1.5742582531601024,
+          "raw_norm_l2": 0.01579033116167991,
+          "raw_rmse_amplitude": 0.002612314659038373,
+          "raw_relative_l2": 0.17770948855747637
+        }
+      ],
+      "posthoc_sw_mid": 0.616810205781067,
+      "posthoc_sw_deep": 0.6579353182440946,
+      "posthoc_sw_contrast_recovery": 0.13708370821009172,
+      "posthoc_sw_nrmse": 0.2748254315084106,
+      "posthoc_six_nrmse": 0.19791349298343794,
+      "posthoc_cc_nrmse": 0.4980342885253956
+    },
+    {
+      "stage": "candidate100",
+      "label": "cand_sqrt",
+      "path": "/polaris/home/hexc/code/PyFWIC/runs/round9/candidates/cand_sqrt",
+      "variant": "sqrt",
+      "eps": 0.01,
+      "floor": 0.01,
+      "fmin": 2.0,
+      "cap": 100.0,
+      "holdout_shots": "1,5",
+      "val_raw_norm_l2": 0.01801716384734499,
+      "val_raw_mean_shot": 0.018012904677528255,
+      "val_raw_relative_l2": 0.18982709947394227,
+      "train_raw_relative_l2": 0.17109252963221802,
+      "per_shot": [
+        {
+          "shot": 1,
+          "obs_energy": 50.487215401904656,
+          "residual_energy": 1.886434400530963,
+          "raw_norm_l2": 0.01868229793932937,
+          "raw_rmse_amplitude": 0.002859620171186335,
+          "raw_relative_l2": 0.193299239208691
+        },
+        {
+          "shot": 5,
+          "obs_energy": 49.8488042157255,
+          "residual_energy": 1.7291066099515646,
+          "raw_norm_l2": 0.01734351141572714,
+          "raw_rmse_amplitude": 0.00273777897253474,
+          "raw_relative_l2": 0.18624452429925095
+        }
+      ],
+      "posthoc_sw_mid": 0.7080309555808479,
+      "posthoc_sw_deep": 0.5480326788399172,
+      "posthoc_sw_contrast_recovery": -0.5333275891364356,
+      "posthoc_sw_nrmse": 0.3870719772863921,
+      "posthoc_six_nrmse": 0.24327605389895515,
+      "posthoc_cc_nrmse": 0.5714435626273797
+    },
+    {
+      "stage": "candidate100",
+      "label": "cand_wiener_e001",
+      "path": "/polaris/home/hexc/code/PyFWIC/runs/round9/candidates/cand_wiener_e001",
+      "variant": "wiener",
+      "eps": 0.01,
+      "floor": 0.01,
+      "fmin": 2.0,
+      "cap": 100.0,
+      "holdout_shots": "1,5",
+      "val_raw_norm_l2": 0.01634011457740048,
+      "val_raw_mean_shot": 0.01633595897105404,
+      "val_raw_relative_l2": 0.1807767384228429,
+      "train_raw_relative_l2": 0.16264204466851698,
+      "per_shot": [
+        {
+          "shot": 1,
+          "obs_energy": 50.487215401904656,
+          "residual_energy": 1.7154622446190735,
+          "raw_norm_l2": 0.01698907565968034,
+          "raw_rmse_amplitude": 0.0027269556835071936,
+          "raw_relative_l2": 0.18433163407120515
+        },
+        {
+          "shot": 5,
+          "obs_energy": 49.8488042157255,
+          "residual_energy": 1.563541868965684,
+          "raw_norm_l2": 0.015682842282427736,
+          "raw_rmse_amplitude": 0.0026034081242038154,
+          "raw_relative_l2": 0.17710359839612372
+        }
+      ],
+      "posthoc_sw_mid": 0.65377638203573,
+      "posthoc_sw_deep": 0.6590696471083112,
+      "posthoc_sw_contrast_recovery": 0.017644216908604033,
+      "posthoc_sw_nrmse": 0.2894160305926168,
+      "posthoc_six_nrmse": 0.2010855164611033,
+      "posthoc_cc_nrmse": 0.5014196096275272
+    }
+  ],
+  "eligible_count": 6,
+  "selected": {
+    "stage": "candidate100",
+    "label": "cand_invsqrt_e001",
+    "path": "/polaris/home/hexc/code/PyFWIC/runs/round9/candidates/cand_invsqrt_e001",
+    "variant": "invsqrt",
+    "eps": 0.01,
+    "floor": 0.01,
+    "fmin": 2.0,
+    "cap": 100.0,
+    "holdout_shots": "1,5",
+    "val_raw_norm_l2": 0.016550060217139537,
+    "val_raw_mean_shot": 0.016545256827572394,
+    "val_raw_relative_l2": 0.18193438496963424,
+    "train_raw_relative_l2": 0.16424665256426388,
+    "per_shot": [
+      {
+        "shot": 1,
+        "obs_energy": 50.487215401904656,
+        "residual_energy": 1.7468760800796426,
+        "raw_norm_l2": 0.017300182493464877,
+        "raw_rmse_amplitude": 0.0027518106500237704,
+        "raw_relative_l2": 0.18601173346574068
+      },
+      {
+        "shot": 5,
+        "obs_energy": 49.8488042157255,
+        "residual_energy": 1.5742582531601024,
+        "raw_norm_l2": 0.01579033116167991,
+        "raw_rmse_amplitude": 0.002612314659038373,
+        "raw_relative_l2": 0.17770948855747637
+      }
+    ],
+    "posthoc_sw_mid": 0.616810205781067,
+    "posthoc_sw_deep": 0.6579353182440946,
+    "posthoc_sw_contrast_recovery": 0.13708370821009172,
+    "posthoc_sw_nrmse": 0.2748254315084106,
+    "posthoc_six_nrmse": 0.19791349298343794,
+    "posthoc_cc_nrmse": 0.4980342885253956
+  },
+  "alt_stability": {
+    "cand_deconv": {
+      "mean_relative_rms": 0.02196606009849252,
+      "params": {
+        "phi": {
+          "rms": 0.004186796428368453,
+          "relative_to_range": 0.007096265132827886
+        },
+        "cc": {
+          "rms": 0.009999149228209984,
+          "relative_to_range": 0.01999829845641997
+        },
+        "sw": {
+          "rms": 0.03880361670622971,
+          "relative_to_range": 0.03880361670622971
+        }
+      },
+      "alt_val_raw_mean_shot": 0.016944803451932486,
+      "primary_val_raw_mean_shot": 0.017357749316490433
+    },
+    "cand_invsqrt_e001": {
+      "mean_relative_rms": 0.005037328717312536,
+      "params": {
+        "phi": {
+          "rms": 0.0008222066366536217,
+          "relative_to_range": 0.0013935705705993586
+        },
+        "cc": {
+          "rms": 0.0021451974164437447,
+          "relative_to_range": 0.004290394832887489
+        },
+        "sw": {
+          "rms": 0.00942802074845076,
+          "relative_to_range": 0.00942802074845076
+        }
+      },
+      "alt_val_raw_mean_shot": 0.01675384742873539,
+      "primary_val_raw_mean_shot": 0.016545256827572394
+    },
+    "cand_wiener_e001": {
+      "mean_relative_rms": 0.008073368692258756,
+      "params": {
+        "phi": {
+          "rms": 0.001420713227846784,
+          "relative_to_range": 0.00240798852177421
+        },
+        "cc": {
+          "rms": 0.003345053526118998,
+          "relative_to_range": 0.006690107052237996
+        },
+        "sw": {
+          "rms": 0.015122010502764066,
+          "relative_to_range": 0.015122010502764066
+        }
+      },
+      "alt_val_raw_mean_shot": 0.0175298282096542,
+      "primary_val_raw_mean_shot": 0.01633595897105404
+    }
+  },
+  "complete": true,
+  "min_val_raw_mean_shot": 0.01633595897105404,
+  "top_set_labels": [
+    "cand_deconv",
+    "cand_invsqrt_e001",
+    "cand_wiener_e001"
+  ],
+  "selection_reason": "selected among top validation set by smallest alternate-start stability D"
+}

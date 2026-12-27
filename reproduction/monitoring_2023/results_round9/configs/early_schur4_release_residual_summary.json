@@ -1,0 +1,113 @@
+{
+  "label": "early_schur4_release",
+  "model": "runs/round9/early_schur4_release/final_model.npz",
+  "bands": [
+    {
+      "cutoff_Hz": 10.0,
+      "obs_energy": 1.9894480284790443,
+      "residual_energy": 0.0004942817785573795,
+      "residual_norm_l2": 0.00012422585849987335,
+      "residual_relative_l2": 0.015762351252263943
+    },
+    {
+      "cutoff_Hz": 20.0,
+      "obs_energy": 25.359198588448976,
+      "residual_energy": 0.015501335038456675,
+      "residual_norm_l2": 0.00030563534932680165,
+      "residual_relative_l2": 0.02472388922992504
+    },
+    {
+      "cutoff_Hz": 25.0,
+      "obs_energy": 54.822545085314125,
+      "residual_energy": 0.03588385458426169,
+      "residual_norm_l2": 0.0003272727901305905,
+      "residual_relative_l2": 0.025584088419585736
+    },
+    {
+      "cutoff_Hz": 35.0,
+      "obs_energy": 146.10000287474358,
+      "residual_energy": 0.10091267669083495,
+      "residual_norm_l2": 0.0003453548073416219,
+      "residual_relative_l2": 0.026281354886748966
+    },
+    {
+      "cutoff_Hz": 40.0,
+      "obs_energy": 196.52247955942997,
+      "residual_energy": 0.14341020258301906,
+      "residual_norm_l2": 0.0003648697159340763,
+      "residual_relative_l2": 0.027013689712220963
+    },
+    {
+      "cutoff_Hz": 55.0,
+      "obs_energy": 311.84007142376424,
+      "residual_energy": 0.2977889870019226,
+      "residual_norm_l2": 0.0004774706881676739,
+      "residual_relative_l2": 0.030902125757548585
+    }
+  ],
+  "per_shot": [
+    {
+      "shot": 0,
+      "source_x_m": 40.0,
+      "obs_energy": 90.88231907005235,
+      "residual_energy": 0.07875038261426263,
+      "residual_norm_l2": 0.0004332546936525773,
+      "relative_l2": 0.029436531509421326
+    },
+    {
+      "shot": 1,
+      "source_x_m": 180.0,
+      "obs_energy": 50.487215401904656,
+      "residual_energy": 0.07772567001474312,
+      "residual_norm_l2": 0.0007697559609497782,
+      "relative_l2": 0.039236614557063364
+    },
+    {
+      "shot": 2,
+      "source_x_m": 330.0,
+      "obs_energy": 49.547510224308766,
+      "residual_energy": 0.07918986939117992,
+      "residual_norm_l2": 0.0007991306630007834,
+      "relative_l2": 0.03997826066753739
+    },
+    {
+      "shot": 3,
+      "source_x_m": 480.0,
+      "obs_energy": 49.29245476100946,
+      "residual_energy": 0.07829247135922002,
+      "residual_norm_l2": 0.0007941628362678916,
+      "relative_l2": 0.03985380373986633
+    },
+    {
+      "shot": 4,
+      "source_x_m": 620.0,
+      "obs_energy": 49.3813082145857,
+      "residual_energy": 0.07934345345449045,
+      "residual_norm_l2": 0.0008033753693776674,
+      "relative_l2": 0.040084295412983556
+    },
+    {
+      "shot": 5,
+      "source_x_m": 760.0,
+      "obs_energy": 49.8488042157255,
+      "residual_energy": 0.08155073802581285,
+      "residual_norm_l2": 0.0008179808854881872,
+      "relative_l2": 0.040447024253662645
+    },
+    {
+      "shot": 6,
+      "source_x_m": 910.0,
+      "obs_energy": 53.16088544089658,
+      "residual_energy": 0.08124688348485615,
+      "residual_norm_l2": 0.0007641603672608608,
+      "relative_l2": 0.039093742907551354
+    }
+  ],
+  "observation_meta": {
+    "fdom_Hz": 30.0,
+    "duration_s": 0.8,
+    "obs_sha256": "959b74aeb561e53d761a285e8d75aea6463b682adfbaae33cf75c33e37bd4748"
+  },
+  "forward": 1,
+  "complete": true
+}

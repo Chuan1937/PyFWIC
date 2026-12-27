@@ -1,0 +1,518 @@
+{
+  "white30": {
+    "label": "white30",
+    "run_dir": "runs/round9/noise/white30",
+    "variant": "invsqrt",
+    "eps": 0.01,
+    "floor": 0.01,
+    "fmin": 2.0,
+    "noise": {
+      "mode": "white",
+      "snr_db": 30.0,
+      "seed": 5001,
+      "definition": "per-shot 10log10(sum clean^2 / sum noise^2), training and held-out shots independent",
+      "colored_formula": "white noise * amplitude 1/sqrt(f+0.5Hz) * lowpass-like 1/sqrt(1+(f/12Hz)^4), f>0.2Hz",
+      "per_shot": [
+        {
+          "shot": 0,
+          "heldout": false,
+          "clean_energy": 90.88231907005235,
+          "noise_energy": 0.0908823190723554,
+          "realized_snr_db": 29.999999999889944,
+          "noise_energy_fraction_below_10Hz": 0.02238025937883109,
+          "noise_spectral_centroid_Hz": 250.5446618845627
+        },
+        {
+          "shot": 1,
+          "heldout": true,
+          "clean_energy": 50.487215401904656,
+          "noise_energy": 0.0504872153980037,
+          "realized_snr_db": 30.00000000033556,
+          "noise_energy_fraction_below_10Hz": 0.0231183183624539,
+          "noise_spectral_centroid_Hz": 248.95333436045127
+        },
+        {
+          "shot": 2,
+          "heldout": false,
+          "clean_energy": 49.547510224308766,
+          "noise_energy": 0.04954751021969722,
+          "realized_snr_db": 30.00000000040421,
+          "noise_energy_fraction_below_10Hz": 0.02237896233727432,
+          "noise_spectral_centroid_Hz": 249.96012287557846
+        },
+        {
+          "shot": 3,
+          "heldout": false,
+          "clean_energy": 49.29245476100946,
+          "noise_energy": 0.04929245475045557,
+          "realized_snr_db": 30.000000000929855,
+          "noise_energy_fraction_below_10Hz": 0.022180776071097086,
+          "noise_spectral_centroid_Hz": 250.971803436645
+        },
+        {
+          "shot": 4,
+          "heldout": false,
+          "clean_energy": 49.3813082145857,
+          "noise_energy": 0.04938130820115261,
+          "realized_snr_db": 30.0000000011814,
+          "noise_energy_fraction_below_10Hz": 0.02250717657558874,
+          "noise_spectral_centroid_Hz": 249.3681490209813
+        },
+        {
+          "shot": 5,
+          "heldout": true,
+          "clean_energy": 49.8488042157255,
+          "noise_energy": 0.049848804236483246,
+          "realized_snr_db": 29.999999998191534,
+          "noise_energy_fraction_below_10Hz": 0.022669512468627324,
+          "noise_spectral_centroid_Hz": 249.82776824664126
+        },
+        {
+          "shot": 6,
+          "heldout": false,
+          "clean_energy": 53.16088544089658,
+          "noise_energy": 0.05316088544581889,
+          "realized_snr_db": 29.999999999597875,
+          "noise_energy_fraction_below_10Hz": 0.02279775884430744,
+          "noise_spectral_centroid_Hz": 249.31299734636445
+        }
+      ]
+    },
+    "training_shots": [
+      0,
+      2,
+      3,
+      4,
+      6
+    ],
+    "validation_shots": [
+      1,
+      5
+    ],
+    "gain_max": 34.03018135133458,
+    "gain_cap_p10_delta0.1": 3.914766066340266,
+    "gain_cap_p50_delta0.1": 7.848555034979123,
+    "gain_over_cap_max": 8.888516965813185,
+    "fraction_active_freq_exceeding_cap": 0.5,
+    "freq_at_max_overshoot_Hz": 3.0303030303030303,
+    "filtered_signal_energy_ratio_noise_over_signal_train": 0.003996295550559244,
+    "filtered_signal_energy_ratio_noise_over_signal_val": 0.0035138769258531892,
+    "filtered_signal_band_fraction": {
+      "0-2.5Hz": 0.02796408792952865,
+      "2.5-5Hz": 0.569341544324023,
+      "5-7.5Hz": 0.22635303909191823,
+      "7.5-10Hz": 0.1570761797799448,
+      "10-15Hz": 0.01926514887458535,
+      "15-20Hz": 0.0,
+      "20-30Hz": 0.0,
+      "30-40Hz": 0.0,
+      "40-55Hz": 0.0,
+      "55-100Hz": 0.0
+    },
+    "filtered_noise_band_fraction": {
+      "0-2.5Hz": 0.09014187600148181,
+      "2.5-5Hz": 0.7585531859855689,
+      "5-7.5Hz": 0.10925159819113069,
+      "7.5-10Hz": 0.039149977728314966,
+      "10-15Hz": 0.002903362093503697,
+      "15-20Hz": 0.0,
+      "20-30Hz": 0.0,
+      "30-40Hz": 0.0,
+      "40-55Hz": 0.0,
+      "55-100Hz": 0.0
+    },
+    "val_raw_mean_shot": 0.019656923132576026,
+    "final_sw_middle_mean": 0.6663561733505002,
+    "final_sw_deep_mean": 0.6485620000604498,
+    "final_sw_contrast_recovery": -0.059313910966834645,
+    "final_sw_nrmse": 0.27231369215365425,
+    "final_six_nrmse": 0.1886603100027631
+  },
+  "white20": {
+    "label": "white20",
+    "run_dir": "runs/round9/noise/white20",
+    "variant": "invsqrt",
+    "eps": 0.01,
+    "floor": 0.01,
+    "fmin": 2.0,
+    "noise": {
+      "mode": "white",
+      "snr_db": 20.0,
+      "seed": 5001,
+      "definition": "per-shot 10log10(sum clean^2 / sum noise^2), training and held-out shots independent",
+      "colored_formula": "white noise * amplitude 1/sqrt(f+0.5Hz) * lowpass-like 1/sqrt(1+(f/12Hz)^4), f>0.2Hz",
+      "per_shot": [
+        {
+          "shot": 0,
+          "heldout": false,
+          "clean_energy": 90.88231907005235,
+          "noise_energy": 0.9088231905771016,
+          "realized_snr_db": 20.00000000058979,
+          "noise_energy_fraction_below_10Hz": 0.022380259391298705,
+          "noise_spectral_centroid_Hz": 250.54466191481654
+        },
+        {
+          "shot": 1,
+          "heldout": true,
+          "clean_energy": 50.487215401904656,
+          "noise_energy": 0.5048721540848635,
+          "realized_snr_db": 19.999999999433836,
+          "noise_energy_fraction_below_10Hz": 0.023118318359308932,
+          "noise_spectral_centroid_Hz": 248.95333437302605
+        },
+        {
+          "shot": 2,
+          "heldout": false,
+          "clean_energy": 49.547510224308766,
+          "noise_energy": 0.49547510231647535,
+          "realized_snr_db": 19.999999999356742,
+          "noise_energy_fraction_below_10Hz": 0.02237896234926432,
+          "noise_spectral_centroid_Hz": 249.96012288107292
+        },
+        {
+          "shot": 3,
+          "heldout": false,
+          "clean_energy": 49.29245476100946,
+          "noise_energy": 0.4929245476294347,
+          "realized_snr_db": 19.999999999829605,
+          "noise_energy_fraction_below_10Hz": 0.022180776070426355,
+          "noise_spectral_centroid_Hz": 250.9718033994611
+        },
+        {
+          "shot": 4,
+          "heldout": false,
+          "clean_energy": 49.3813082145857,
+          "noise_energy": 0.4938130821710165,
+          "realized_snr_db": 19.99999999977873,
+          "noise_energy_fraction_below_10Hz": 0.022507176478730535,
+          "noise_spectral_centroid_Hz": 249.36814907108527
+        },
+        {
+          "shot": 5,
+          "heldout": true,
+          "clean_energy": 49.8488042157255,
+          "noise_energy": 0.4984880421605593,
+          "realized_snr_db": 19.999999999971212,
+          "noise_energy_fraction_below_10Hz": 0.022669512486193567,
+          "noise_spectral_centroid_Hz": 249.82776826950015
+        },
+        {
+          "shot": 6,
+          "heldout": false,
+          "clean_energy": 53.16088544089658,
+          "noise_energy": 0.5316088544310719,
+          "realized_snr_db": 19.99999999981941,
+          "noise_energy_fraction_below_10Hz": 0.022797758835836263,
+          "noise_spectral_centroid_Hz": 249.31299736037587
+        }
+      ]
+    },
+    "training_shots": [
+      0,
+      2,
+      3,
+      4,
+      6
+    ],
+    "validation_shots": [
+      1,
+      5
+    ],
+    "gain_max": 34.03018135133458,
+    "gain_cap_p10_delta0.1": 1.2379577039444223,
+    "gain_cap_p50_delta0.1": 2.48193102992648,
+    "gain_over_cap_max": 28.107959239688526,
+    "fraction_active_freq_exceeding_cap": 0.9166666666666666,
+    "freq_at_max_overshoot_Hz": 3.0303030303030303,
+    "filtered_signal_energy_ratio_noise_over_signal_train": 0.03996295633392321,
+    "filtered_signal_energy_ratio_noise_over_signal_val": 0.03513876944926935,
+    "filtered_signal_band_fraction": {
+      "0-2.5Hz": 0.02796408792952865,
+      "2.5-5Hz": 0.569341544324023,
+      "5-7.5Hz": 0.22635303909191823,
+      "7.5-10Hz": 0.1570761797799448,
+      "10-15Hz": 0.01926514887458535,
+      "15-20Hz": 0.0,
+      "20-30Hz": 0.0,
+      "30-40Hz": 0.0,
+      "40-55Hz": 0.0,
+      "55-100Hz": 0.0
+    },
+    "filtered_noise_band_fraction": {
+      "0-2.5Hz": 0.09014187352283275,
+      "2.5-5Hz": 0.7585531926061924,
+      "5-7.5Hz": 0.10925159505377564,
+      "7.5-10Hz": 0.03914997676451501,
+      "10-15Hz": 0.0029033620526843842,
+      "15-20Hz": 0.0,
+      "20-30Hz": 0.0,
+      "30-40Hz": 0.0,
+      "40-55Hz": 0.0,
+      "55-100Hz": 0.0
+    },
+    "val_raw_mean_shot": 0.03989140011192045,
+    "final_sw_middle_mean": 0.4613783175356605,
+    "final_sw_deep_mean": 0.6155960354929667,
+    "final_sw_contrast_recovery": 0.5140590598576873,
+    "final_sw_nrmse": 0.30339995483688004,
+    "final_six_nrmse": 0.21580473084008586
+  },
+  "colored30": {
+    "label": "colored30",
+    "run_dir": "runs/round9/noise/colored30",
+    "variant": "invsqrt",
+    "eps": 0.01,
+    "floor": 0.01,
+    "fmin": 2.0,
+    "noise": {
+      "mode": "colored",
+      "snr_db": 30.0,
+      "seed": 5001,
+      "definition": "per-shot 10log10(sum clean^2 / sum noise^2), training and held-out shots independent",
+      "colored_formula": "white noise * amplitude 1/sqrt(f+0.5Hz) * lowpass-like 1/sqrt(1+(f/12Hz)^4), f>0.2Hz",
+      "per_shot": [
+        {
+          "shot": 0,
+          "heldout": false,
+          "clean_energy": 90.88231907005235,
+          "noise_energy": 0.0908823190592439,
+          "realized_snr_db": 30.000000000516497,
+          "noise_energy_fraction_below_10Hz": 0.903942828170672,
+          "noise_spectral_centroid_Hz": 4.860529948307837
+        },
+        {
+          "shot": 1,
+          "heldout": true,
+          "clean_energy": 50.487215401904656,
+          "noise_energy": 0.05048721540317007,
+          "realized_snr_db": 29.99999999989115,
+          "noise_energy_fraction_below_10Hz": 0.8998555567995047,
+          "noise_spectral_centroid_Hz": 4.888525319310442
+        },
+        {
+          "shot": 2,
+          "heldout": false,
+          "clean_energy": 49.547510224308766,
+          "noise_energy": 0.04954751023655442,
+          "realized_snr_db": 29.99999999892664,
+          "noise_energy_fraction_below_10Hz": 0.8976937548385503,
+          "noise_spectral_centroid_Hz": 4.966255635214753
+        },
+        {
+          "shot": 3,
+          "heldout": false,
+          "clean_energy": 49.29245476100946,
+          "noise_energy": 0.04929245475445551,
+          "realized_snr_db": 30.00000000057744,
+          "noise_energy_fraction_below_10Hz": 0.9054018010006276,
+          "noise_spectral_centroid_Hz": 4.798242752798955
+        },
+        {
+          "shot": 4,
+          "heldout": false,
+          "clean_energy": 49.3813082145857,
+          "noise_energy": 0.04938130821190399,
+          "realized_snr_db": 30.000000000235847,
+          "noise_energy_fraction_below_10Hz": 0.9060150596240039,
+          "noise_spectral_centroid_Hz": 4.747389319123732
+        },
+        {
+          "shot": 5,
+          "heldout": true,
+          "clean_energy": 49.8488042157255,
+          "noise_energy": 0.049848804210393255,
+          "realized_snr_db": 30.000000000464556,
+          "noise_energy_fraction_below_10Hz": 0.9032787326948046,
+          "noise_spectral_centroid_Hz": 4.836257042482954
+        },
+        {
+          "shot": 6,
+          "heldout": false,
+          "clean_energy": 53.16088544089658,
+          "noise_energy": 0.05316088544289644,
+          "realized_snr_db": 29.999999999836625,
+          "noise_energy_fraction_below_10Hz": 0.9031288793701947,
+          "noise_spectral_centroid_Hz": 4.8564968576375005
+        }
+      ]
+    },
+    "training_shots": [
+      0,
+      2,
+      3,
+      4,
+      6
+    ],
+    "validation_shots": [
+      1,
+      5
+    ],
+    "gain_max": 34.03018135133458,
+    "gain_cap_p10_delta0.1": 0.5075054630500982,
+    "gain_cap_p50_delta0.1": 1.4850384742820233,
+    "gain_over_cap_max": 69.53596224530199,
+    "fraction_active_freq_exceeding_cap": 0.9166666666666666,
+    "freq_at_max_overshoot_Hz": 3.0303030303030303,
+    "filtered_signal_energy_ratio_noise_over_signal_train": 0.2092443104068998,
+    "filtered_signal_energy_ratio_noise_over_signal_val": 0.1812778706457874,
+    "filtered_signal_band_fraction": {
+      "0-2.5Hz": 0.02796408792952865,
+      "2.5-5Hz": 0.569341544324023,
+      "5-7.5Hz": 0.22635303909191823,
+      "7.5-10Hz": 0.1570761797799448,
+      "10-15Hz": 0.01926514887458535,
+      "15-20Hz": 0.0,
+      "20-30Hz": 0.0,
+      "30-40Hz": 0.0,
+      "40-55Hz": 0.0,
+      "55-100Hz": 0.0
+    },
+    "filtered_noise_band_fraction": {
+      "0-2.5Hz": 0.12050738149621495,
+      "2.5-5Hz": 0.7966640557258116,
+      "5-7.5Hz": 0.06770867085796445,
+      "7.5-10Hz": 0.01443054725403691,
+      "10-15Hz": 0.0006893446659720759,
+      "15-20Hz": 0.0,
+      "20-30Hz": 0.0,
+      "30-40Hz": 0.0,
+      "40-55Hz": 0.0,
+      "55-100Hz": 0.0
+    },
+    "val_raw_mean_shot": 0.09620465208578304,
+    "final_sw_middle_mean": 0.5545686261799786,
+    "final_sw_deep_mean": 0.7343771088037625,
+    "final_sw_contrast_recovery": 0.5993616087459462,
+    "final_sw_nrmse": 0.2731607698894424,
+    "final_six_nrmse": 0.2579057731801165
+  },
+  "colored20": {
+    "label": "colored20",
+    "run_dir": "runs/round9/noise/colored20",
+    "variant": "invsqrt",
+    "eps": 0.01,
+    "floor": 0.01,
+    "fmin": 2.0,
+    "noise": {
+      "mode": "colored",
+      "snr_db": 20.0,
+      "seed": 5001,
+      "definition": "per-shot 10log10(sum clean^2 / sum noise^2), training and held-out shots independent",
+      "colored_formula": "white noise * amplitude 1/sqrt(f+0.5Hz) * lowpass-like 1/sqrt(1+(f/12Hz)^4), f>0.2Hz",
+      "per_shot": [
+        {
+          "shot": 0,
+          "heldout": false,
+          "clean_energy": 90.88231907005235,
+          "noise_energy": 0.9088231909050609,
+          "realized_snr_db": 19.999999999022588,
+          "noise_energy_fraction_below_10Hz": 0.9039428281885026,
+          "noise_spectral_centroid_Hz": 4.860529948318826
+        },
+        {
+          "shot": 1,
+          "heldout": true,
+          "clean_energy": 50.487215401904656,
+          "noise_energy": 0.5048721541355321,
+          "realized_snr_db": 19.999999998997986,
+          "noise_energy_fraction_below_10Hz": 0.899855556805538,
+          "noise_spectral_centroid_Hz": 4.888525318180177
+        },
+        {
+          "shot": 2,
+          "heldout": false,
+          "clean_energy": 49.547510224308766,
+          "noise_energy": 0.4954751022288645,
+          "realized_snr_db": 20.00000000012467,
+          "noise_energy_fraction_below_10Hz": 0.897693754864363,
+          "noise_spectral_centroid_Hz": 4.966255635185871
+        },
+        {
+          "shot": 3,
+          "heldout": false,
+          "clean_energy": 49.29245476100946,
+          "noise_energy": 0.49292454758914506,
+          "realized_snr_db": 20.000000000184578,
+          "noise_energy_fraction_below_10Hz": 0.9054018009969257,
+          "noise_spectral_centroid_Hz": 4.798242752757811
+        },
+        {
+          "shot": 4,
+          "heldout": false,
+          "clean_energy": 49.3813082145857,
+          "noise_energy": 0.4938130821773766,
+          "realized_snr_db": 19.999999999722796,
+          "noise_energy_fraction_below_10Hz": 0.9060150596430789,
+          "noise_spectral_centroid_Hz": 4.747389319206239
+        },
+        {
+          "shot": 5,
+          "heldout": true,
+          "clean_energy": 49.8488042157255,
+          "noise_energy": 0.49848804210268194,
+          "realized_snr_db": 20.000000000475453,
+          "noise_energy_fraction_below_10Hz": 0.9032787327574813,
+          "noise_spectral_centroid_Hz": 4.83625704178629
+        },
+        {
+          "shot": 6,
+          "heldout": false,
+          "clean_energy": 53.16088544089658,
+          "noise_energy": 0.5316088544059311,
+          "realized_snr_db": 20.000000000024794,
+          "noise_energy_fraction_below_10Hz": 0.9031288793634011,
+          "noise_spectral_centroid_Hz": 4.856496857627413
+        }
+      ]
+    },
+    "training_shots": [
+      0,
+      2,
+      3,
+      4,
+      6
+    ],
+    "validation_shots": [
+      1,
+      5
+    ],
+    "gain_max": 34.03018135133458,
+    "gain_cap_p10_delta0.1": 0.16048731869977623,
+    "gain_cap_p50_delta0.1": 0.46961039839733076,
+    "gain_over_cap_max": 219.89202016482804,
+    "fraction_active_freq_exceeding_cap": 1.0,
+    "freq_at_max_overshoot_Hz": 3.0303030303030303,
+    "filtered_signal_energy_ratio_noise_over_signal_train": 2.092443106723317,
+    "filtered_signal_energy_ratio_noise_over_signal_val": 1.8127786942949344,
+    "filtered_signal_band_fraction": {
+      "0-2.5Hz": 0.02796408792952865,
+      "2.5-5Hz": 0.569341544324023,
+      "5-7.5Hz": 0.22635303909191823,
+      "7.5-10Hz": 0.1570761797799448,
+      "10-15Hz": 0.01926514887458535,
+      "15-20Hz": 0.0,
+      "20-30Hz": 0.0,
+      "30-40Hz": 0.0,
+      "40-55Hz": 0.0,
+      "55-100Hz": 0.0
+    },
+    "filtered_noise_band_fraction": {
+      "0-2.5Hz": 0.12050738188554973,
+      "2.5-5Hz": 0.7966640555705926,
+      "5-7.5Hz": 0.06770867068258868,
+      "7.5-10Hz": 0.014430547201767962,
+      "10-15Hz": 0.0006893446595011391,
+      "15-20Hz": 0.0,
+      "20-30Hz": 0.0,
+      "30-40Hz": 0.0,
+      "40-55Hz": 0.0,
+      "55-100Hz": 0.0
+    },
+    "val_raw_mean_shot": 0.27127960041930765,
+    "final_sw_middle_mean": 0.5207271292627602,
+    "final_sw_deep_mean": 0.782434650752107,
+    "final_sw_contrast_recovery": 0.8723584049644894,
+    "final_sw_nrmse": 0.30990665550735813,
+    "final_six_nrmse": 0.3789531666218728
+  }
+}

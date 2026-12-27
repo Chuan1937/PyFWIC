@@ -1,0 +1,191 @@
+[
+  {
+    "check": "pipeline_adjoint_dot",
+    "detail": "{\"demean\": false, \"nfft\": 1320, \"taper\": 0.0, \"variant\": \"raw\"}",
+    "value": 4.135722885239809e-07,
+    "threshold": 0.001,
+    "pass": true
+  },
+  {
+    "check": "pipeline_adjoint_dot",
+    "detail": "{\"demean\": true, \"nfft\": 1320, \"taper\": 0.05, \"variant\": \"deconv\"}",
+    "value": 1.2322710819106976e-05,
+    "threshold": 0.001,
+    "pass": true
+  },
+  {
+    "check": "pipeline_adjoint_dot",
+    "detail": "{\"demean\": true, \"nfft\": 2048, \"taper\": 0.1, \"variant\": \"wiener\"}",
+    "value": 6.165413976677344e-06,
+    "threshold": 0.001,
+    "pass": true
+  },
+  {
+    "check": "pipeline_adjoint_dot",
+    "detail": "{\"demean\": true, \"nfft\": 1024, \"taper\": 0.0, \"variant\": \"invsqrt\"}",
+    "value": 1.0920638114926136e-06,
+    "threshold": 0.001,
+    "pass": true
+  },
+  {
+    "check": "spectral_objective_directional",
+    "detail": "deconv eps=0.01 taper=0.0 demean=False nfft=1320",
+    "value": 0.010308323199489568,
+    "threshold": 0.02,
+    "pass": true
+  },
+  {
+    "check": "spectral_objective_directional",
+    "detail": "wiener eps=0.03 taper=0.05 demean=True nfft=1320",
+    "value": 0.009169033563912169,
+    "threshold": 0.02,
+    "pass": true
+  },
+  {
+    "check": "spectral_objective_directional",
+    "detail": "invsqrt eps=0.03 taper=0.1 demean=True nfft=2048",
+    "value": 0.009777066445463325,
+    "threshold": 0.02,
+    "pass": true
+  },
+  {
+    "check": "objective_directional_d1",
+    "detail": "1x10 deconv 10Hz M0",
+    "value": 0.010434163410744489,
+    "threshold": 0.02,
+    "pass": true
+  },
+  {
+    "check": "random_Jv_combined_forward",
+    "detail": "M0",
+    "value": 0.0009607623750833273,
+    "threshold": 0.01,
+    "pass": true
+  },
+  {
+    "check": "random_JTv_adjoint_dot",
+    "detail": "M0",
+    "value": 0.0019302395031175468,
+    "threshold": 0.01,
+    "pass": true
+  },
+  {
+    "check": "random_Jv_combined_forward",
+    "detail": "d1_020",
+    "value": 0.000868493561554984,
+    "threshold": 0.01,
+    "pass": true
+  },
+  {
+    "check": "random_JTv_adjoint_dot",
+    "detail": "d1_020",
+    "value": 0.006045152123601851,
+    "threshold": 0.01,
+    "pass": true
+  },
+  {
+    "check": "random_Jv_combined_forward",
+    "detail": "d1_060",
+    "value": 1.0,
+    "threshold": 0.01,
+    "pass": false
+  },
+  {
+    "check": "random_JTv_adjoint_dot",
+    "detail": "d1_060",
+    "value": 0.004533110829419731,
+    "threshold": 0.01,
+    "pass": true
+  },
+  {
+    "check": "random_Jv_combined_forward",
+    "detail": "d1_100",
+    "value": 0.0008941444203340937,
+    "threshold": 0.01,
+    "pass": true
+  },
+  {
+    "check": "random_JTv_adjoint_dot",
+    "detail": "d1_100",
+    "value": 0.002183159885439329,
+    "threshold": 0.01,
+    "pass": true
+  },
+  {
+    "check": "schur_full_equivalence",
+    "detail": "early same damping",
+    "value": 1.399274365725182e-15,
+    "threshold": 1e-10,
+    "pass": true
+  },
+  {
+    "check": "schur_full_equivalence",
+    "detail": "mid same damping",
+    "value": 2.0500039608241804e-15,
+    "threshold": 1e-10,
+    "pass": true
+  },
+  {
+    "check": "schur_full_equivalence",
+    "detail": "late same damping",
+    "value": 1.5017725016579262e-15,
+    "threshold": 1e-10,
+    "pass": true
+  },
+  {
+    "check": "monitor_shared_block_directional_h3e-4",
+    "detail": "phi",
+    "value": 0.18057925191043148,
+    "threshold": 0.25,
+    "pass": true
+  },
+  {
+    "check": "monitor_shared_block_directional_h3e-4",
+    "detail": "cc",
+    "value": 0.05519762653998979,
+    "threshold": 0.25,
+    "pass": true
+  },
+  {
+    "check": "monitor_shared_block_directional_h3e-4",
+    "detail": "sw_baseline",
+    "value": 0.11855429185960674,
+    "threshold": 0.25,
+    "pass": true
+  },
+  {
+    "check": "monitor_shared_block_directional_h3e-4",
+    "detail": "delta",
+    "value": 0.10243259200943049,
+    "threshold": 0.25,
+    "pass": true
+  },
+  {
+    "check": "monitor_shared_block_directional_h3e-3",
+    "detail": "phi",
+    "value": 0.022408087285251788,
+    "threshold": 0.1,
+    "pass": true
+  },
+  {
+    "check": "monitor_shared_block_directional_h3e-3",
+    "detail": "cc",
+    "value": 0.029891328072772047,
+    "threshold": 0.1,
+    "pass": true
+  },
+  {
+    "check": "monitor_shared_block_directional_h3e-3",
+    "detail": "sw_baseline",
+    "value": 0.01949562583357712,
+    "threshold": 0.1,
+    "pass": true
+  },
+  {
+    "check": "monitor_shared_block_directional_h3e-3",
+    "detail": "delta",
+    "value": 0.011303397622240457,
+    "threshold": 0.1,
+    "pass": true
+  }
+]
