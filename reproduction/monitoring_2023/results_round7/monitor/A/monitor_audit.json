@@ -1,0 +1,146 @@
+{
+  "Fig06_r0_c0_sw": {
+    "param": "sw",
+    "column": "True",
+    "actual_min": 0.0,
+    "actual_max": 0.125,
+    "limit_lo": -0.125,
+    "limit_hi": 0.125,
+    "clipped_fraction": 0.0
+  },
+  "Fig06_r0_c1_sw": {
+    "param": "sw",
+    "column": "PCS Sw-only",
+    "actual_min": -0.19745055275128237,
+    "actual_max": 0.7413245066765511,
+    "limit_lo": -0.125,
+    "limit_hi": 0.125,
+    "clipped_fraction": 0.0941
+  },
+  "Fig06_r0_c2_sw": {
+    "param": "sw",
+    "column": "PCS joint",
+    "actual_min": -0.05338874294483263,
+    "actual_max": 0.06901181281876614,
+    "limit_lo": -0.125,
+    "limit_hi": 0.125,
+    "clipped_fraction": 0.0
+  },
+  "Fig06_r0_c3_sw": {
+    "param": "sw",
+    "column": "DD Sw-only",
+    "actual_min": -0.04452524790214149,
+    "actual_max": 0.069437358921903,
+    "limit_lo": -0.125,
+    "limit_hi": 0.125,
+    "clipped_fraction": 0.0
+  },
+  "Fig07_r0_c0_vp": {
+    "param": "vp",
+    "column": "True",
+    "actual_min": 0.0,
+    "actual_max": 0.053765370686067855,
+    "limit_lo": -0.053765370686067855,
+    "limit_hi": 0.053765370686067855,
+    "clipped_fraction": 0.0
+  },
+  "Fig07_r0_c1_vp": {
+    "param": "vp",
+    "column": "PCS Sw-only",
+    "actual_min": -0.11788219324795204,
+    "actual_max": 0.28886775529137276,
+    "limit_lo": -0.053765370686067855,
+    "limit_hi": 0.053765370686067855,
+    "clipped_fraction": 0.1281
+  },
+  "Fig07_r0_c2_vp": {
+    "param": "vp",
+    "column": "PCS joint",
+    "actual_min": -0.5155296591753463,
+    "actual_max": 1.4951647085044832,
+    "limit_lo": -0.053765370686067855,
+    "limit_hi": 0.053765370686067855,
+    "clipped_fraction": 0.2509
+  },
+  "Fig07_r0_c3_vp": {
+    "param": "vp",
+    "column": "DD Sw-only",
+    "actual_min": -0.024980115829021543,
+    "actual_max": 0.036848911618776126,
+    "limit_lo": -0.053765370686067855,
+    "limit_hi": 0.053765370686067855,
+    "clipped_fraction": 0.0
+  },
+  "Fig07_r1_c0_vs": {
+    "param": "vs",
+    "column": "True",
+    "actual_min": -0.006905392189011991,
+    "actual_max": 0.0,
+    "limit_lo": -0.006905392189011991,
+    "limit_hi": 0.006905392189011991,
+    "clipped_fraction": 0.0
+  },
+  "Fig07_r1_c1_vs": {
+    "param": "vs",
+    "column": "PCS Sw-only",
+    "actual_min": -0.09422945125396905,
+    "actual_max": 0.02238529297959144,
+    "limit_lo": -0.006905392189011991,
+    "limit_hi": 0.006905392189011991,
+    "clipped_fraction": 0.142
+  },
+  "Fig07_r1_c2_vs": {
+    "param": "vs",
+    "column": "PCS joint",
+    "actual_min": -0.33911973387162514,
+    "actual_max": 1.0088537439832848,
+    "limit_lo": -0.006905392189011991,
+    "limit_hi": 0.006905392189011991,
+    "clipped_fraction": 0.7478
+  },
+  "Fig07_r1_c3_vs": {
+    "param": "vs",
+    "column": "DD Sw-only",
+    "actual_min": -0.005042353910132306,
+    "actual_max": 0.004235296839691728,
+    "limit_lo": -0.006905392189011991,
+    "limit_hi": 0.006905392189011991,
+    "clipped_fraction": 0.0
+  },
+  "Fig07_r2_c0_rho": {
+    "param": "rho",
+    "column": "True",
+    "actual_min": 0.0,
+    "actual_max": 22.5,
+    "limit_lo": -22.5,
+    "limit_hi": 22.5,
+    "clipped_fraction": 0.0
+  },
+  "Fig07_r2_c1_rho": {
+    "param": "rho",
+    "column": "PCS Sw-only",
+    "actual_min": -68.76513531928185,
+    "actual_max": 345.5388865169198,
+    "limit_lo": -22.5,
+    "limit_hi": 22.5,
+    "clipped_fraction": 0.1382
+  },
+  "Fig07_r2_c2_rho": {
+    "param": "rho",
+    "column": "PCS joint",
+    "actual_min": -391.4683285051783,
+    "actual_max": 626.6572322927748,
+    "limit_lo": -22.5,
+    "limit_hi": 22.5,
+    "clipped_fraction": 0.4813
+  },
+  "Fig07_r2_c3_rho": {
+    "param": "rho",
+    "column": "DD Sw-only",
+    "actual_min": -13.65202167080588,
+    "actual_max": 16.027954193767528,
+    "limit_lo": -22.5,
+    "limit_hi": 22.5,
+    "clipped_fraction": 0.0
+  }
+}

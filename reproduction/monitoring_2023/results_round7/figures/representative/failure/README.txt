@@ -1,0 +1,6 @@
+role=failure
+label=B_M0_c075
+category=paper_uniform
+mean_six_nrmse=0.6608253185849696
+sw_middle_rmse=0.3031640469483501
+sw_deep_rmse=0.6014541464606161

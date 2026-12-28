@@ -1,0 +1,66 @@
+{
+  "runtime": {
+    "python_prefix": "/home1/hexc/miniforge3/envs/pyfwi",
+    "python": "3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]",
+    "PyFWI_file": "/polaris/home/hexc/code/PyFWIC/runs/round5/archive_pyfwi_4e0e727/src/PyFWI/__init__.py",
+    "rock_physics_file": "/polaris/home/hexc/code/PyFWIC/runs/round5/archive_pyfwi_4e0e727/src/PyFWI/rock_physics.py",
+    "grad_switcher_file": "/polaris/home/hexc/code/PyFWIC/runs/round5/archive_pyfwi_4e0e727/src/PyFWI/grad_switcher.py",
+    "numpy": "1.26.4"
+  },
+  "source_lines": {
+    "rock_physics.py": {
+      "line": 589,
+      "text": "    vp = np.sqrt((k_u + 0.75 * mu_d) / rho)",
+      "context": [
+        "    rho = weighted_average(rho_f, rho_s, phi)",
+        "    ",
+        "    vp = np.sqrt((k_u + 0.75 * mu_d) / rho)",
+        "    vs = np.sqrt(mu_d / rho)",
+        "    ",
+        "    dv_model = {"
+      ]
+    },
+    "grad_switcher.py": {
+      "line": 256,
+      "text": "    gvp_mu = 2 / (3 * rho * vp)",
+      "context": [
+        "    gk = gvp * gvp_k + gvs * gvs_k + grho * grho_k",
+        "    ",
+        "    gvp_mu = 2 / (3 * rho * vp)",
+        "    gvs_mu = 1 / (2 * rho * vs)  ",
+        "    grho_mu = 0",
+        "    gmu = gvp * gvp_mu + gvs * gvs_mu + grho * grho_mu"
+      ]
+    },
+    "elastic.cl": {
+      "line": 485,
+      "text": "  float DzpVx= (c1*(vz[below]-vz[center]) + c2*(vz[below2]-vz[above])+",
+      "context": [
+        "  if(i>Nz-sdo - npml || j>Nx-sdo - npml){return;}",
+        "",
+        "  float DzpVx= (c1*(vz[below]-vz[center]) + c2*(vz[below2]-vz[above])+",
+        "               c3*(vz[below3]-vz[above2]) + c4*(vz[below4]-vz[above3]))/dz;",
+        "",
+        "  float DxmVz= (c1*(vz[center]-vz[left]) + c2*(vz[right]-vz[left2])+"
+      ]
+    }
+  },
+  "pcs_chain_checks": {
+    "archive_as_is_forward_075_grad_43": {
+      "relative_errors": {
+        "phi": 0.2290372478984284,
+        "cc": 0.4493341837421517,
+        "sw": 0.200410003136994
+      },
+      "max_relative_error": 0.4493341837421517
+    },
+    "archive_grad_43_with_forward_43": {
+      "relative_errors": {
+        "phi": 1.1211016292956065e-08,
+        "cc": 4.3641064170805165e-07,
+        "sw": 0.00047772960343198025
+      },
+      "max_relative_error": 0.00047772960343198025
+    }
+  }
+}

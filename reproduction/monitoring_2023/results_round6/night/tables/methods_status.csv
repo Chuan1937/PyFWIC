@@ -1,0 +1,33 @@
+method,name,priority,status,details,implemented_in
+1,小规模雅可比诊断,True,已验证,m01_f30_1x10:complete; m01_f30_1x5:complete; m01_f5_1x10:complete; m01_f5_1x5:complete,round6_methods.py
+2,参数块消元(Schur),True,已验证,m02_equiv:complete; m02_schur_b:complete; m02_schur_c:complete; m02_schur_d:complete; m02_schur_test:complete,round6_methods.py
+3,截断SVD,False,未尝试,本轮未实现/未运行,
+4,自适应LM,False,未尝试,本轮未实现/未运行,
+5,近似Hessian对角缩放,False,未尝试,本轮未实现/未运行,
+6,逐控制点3x3块预条件,False,未尝试,本轮未实现/未运行,
+7,Broyden更新J,False,未尝试,本轮未实现/未运行,
+8,多方向子空间搜索,False,未尝试,本轮未实现/未运行,
+9,地表/双井分组能量归一,True,已验证,m09_f30_1x10_dualwell_then_raw:complete; m09_f30_1x10_equal3:complete; m09_f30_1x10_raw:complete,round6_methods.py
+10,偏移距递进,False,未尝试,本轮未实现/未运行,
+11,随到时移动平滑窗,False,未尝试,本轮未实现/未运行,
+12,晚时增益,False,未尝试,本轮未实现/未运行,
+13,逐炮逐道归一互相关,False,未尝试,本轮未实现/未运行,
+14,伪Huber/Student-t,False,已验证,m14_huber:complete; m14_raw:complete,round6_methods.py
+15,频谱白化,False,已验证,m15_global:complete; m15_raw:complete; m15_shot:complete,round6_methods.py
+16,复频谱相位到复振幅,False,未尝试,本轮未实现/未运行,
+17,自适应深度分块,True,已验证,m17_adaptive_30:complete; m17_equal_30:complete,round6_methods.py
+18,共享界面+层内参数,False,未尝试,本轮未实现/未运行,
+19,背景剖面+横向残差,False,已验证,combo1_full:complete,round6_combos.py
+20,横向低阶余弦基,False,未尝试,本轮未实现/未运行,
+21,多尺度Haar细节,False,未尝试,本轮未实现/未运行,
+22,分参数分辨率,False,未尝试,本轮未实现/未运行,
+23,差分稀疏/二阶趋势滤波,True,已验证,m23_o1_admm:complete; m23_o1_smooth:complete; m23_o2_admm:complete; m23_o2_smooth:complete,round6_methods.py
+24,岩石物理局部敏感方向,False,未尝试,本轮未实现/未运行,
+25,阻抗参数化,False,未尝试,本轮未实现/未运行,
+26,模型尺度递进,False,未尝试,本轮未实现/未运行,
+27,交替块优化,True,已验证,m27_alt_phic_sw_joint:complete; m27_alt_sw_phic_joint:complete; m27_joint:complete,round6_methods.py
+28,有限多起点,False,已验证,m28_1x5:complete,round6_methods.py
+29,非单调频率回访,False,已验证,m29_revisit_alt:complete; m29_revisit_ctrl:complete,round6_methods.py
+30,波形能量累积分布差,False,未尝试,本轮未实现/未运行,
+31,多尺度时间移位容忍目标,False,未尝试,本轮未实现/未运行,
+32,独立复核,False,已验证,m32_all:complete; m32_masked_s3:complete; m32_masked_s5:complete,round6_methods.py

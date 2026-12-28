@@ -1,0 +1,132 @@
+{
+  "commit": "3654364a759619b1909ca0325d7807b59fb0e79c",
+  "config": {
+    "case": "layered",
+    "mode": "pcs_baseline_diagnostic_only",
+    "xi": 0.1,
+    "beta": 1.0,
+    "tikhonov_x": 0.01,
+    "iterations_per_band": 10,
+    "frequencies_Hz": [
+      10,
+      20,
+      25,
+      35,
+      40,
+      55
+    ],
+    "truth": "pcs",
+    "checkpoint_percentage": 100,
+    "forward": {
+      "dh": 10.0,
+      "dt": 0.001,
+      "t": 0.8,
+      "fdom": 30.0,
+      "sdo": 4,
+      "npml": 20,
+      "pmlR": 1e-05,
+      "pml_dir": 2,
+      "rec_dis": 10.0,
+      "acq_type": 2,
+      "seimogram_shape": "2d",
+      "energy_balancing": false
+    },
+    "shape_zx": [
+      100,
+      100
+    ],
+    "sources_xz_m": [
+      [
+        40.0,
+        40.0
+      ],
+      [
+        180.0,
+        40.0
+      ],
+      [
+        330.0,
+        40.0
+      ],
+      [
+        480.0,
+        40.0
+      ],
+      [
+        620.0,
+        40.0
+      ],
+      [
+        760.0,
+        40.0
+      ],
+      [
+        910.0,
+        40.0
+      ]
+    ],
+    "dv_scale": [
+      2500.0,
+      1250.0,
+      2000.0
+    ],
+    "pcs_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "dv_bounds": [
+      [
+        1400.0,
+        3600.0
+      ],
+      [
+        500.0,
+        1950.0
+      ],
+      [
+        1400.0,
+        2800.0
+      ]
+    ],
+    "pcs_bounds": [
+      [
+        0.06,
+        0.65
+      ],
+      [
+        0.0,
+        0.5
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "n_well_receivers_per_side": 96
+  },
+  "device": {
+    "index": "0:1",
+    "name": "NVIDIA A10",
+    "platform": "NVIDIA CUDA",
+    "driver": "580.178.04",
+    "memory_bytes": 23684841472
+  },
+  "versions": {
+    "python": "3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "matplotlib": "3.10.9",
+    "pyopencl": "2026.1.3"
+  },
+  "samples": {
+    "nt": 801,
+    "internal_nt": 1601,
+    "internal_dt_s": 0.0005
+  },
+  "pcs_derivative_relative_error": {
+    "phi": 5.0114965059477e-10,
+    "cc": 4.053374210052034e-09,
+    "sw": 9.263980957903616e-11
+  }
+}

@@ -1,0 +1,6 @@
+role=median
+label=E_s10_c43
+category=truth_assisted
+mean_six_nrmse=0.20841602231674908
+sw_middle_rmse=0.29648768056217706
+sw_deep_rmse=0.5986893992806941

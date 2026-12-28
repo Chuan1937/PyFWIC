@@ -1,0 +1,23 @@
+{
+  "manifest": "reproduction/monitoring_2023/results_round3/manifest.json",
+  "device": "0:1",
+  "n_runs": 12,
+  "n_bands": 82,
+  "layer_ranges": {
+    "top": [
+      0,
+      37
+    ],
+    "middle": [
+      37,
+      65
+    ],
+    "deep": [
+      65,
+      100
+    ]
+  },
+  "center_column": 50,
+  "nrmse_definition": "RMS(estimate - truth) / ptp(truth), displayed units (fraction, km/s, g/cm^3)",
+  "gradient_definition": "physical gradient of total objective w.r.t. PCS parameter; y gradient is diagonally preconditioned by sqrt(weight); descent_cos_error compares -grad with truth-estimate"
+}

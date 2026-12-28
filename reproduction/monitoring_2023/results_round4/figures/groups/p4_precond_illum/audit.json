@@ -1,0 +1,64 @@
+{
+  "columns": [
+    50
+  ],
+  "panels": {
+    "4a": {
+      "min": 0.05999999999999999,
+      "max": 0.65,
+      "limits": [
+        0.1,
+        0.3
+      ],
+      "clipped_fraction": 0.5193
+    },
+    "4b": {
+      "min": 0.0,
+      "max": 0.08289067296791007,
+      "limits": [
+        0.05,
+        0.15
+      ],
+      "clipped_fraction": 0.5088
+    },
+    "4c": {
+      "min": 0.0,
+      "max": 0.7313872440666235,
+      "limits": [
+        0.2,
+        0.8
+      ],
+      "clipped_fraction": 0.4826
+    },
+    "4d": {
+      "min": 1.3596129738526292,
+      "max": 4.013123508239445,
+      "limits": [
+        1.92,
+        3.11
+      ],
+      "clipped_fraction": 0.0765
+    },
+    "4e": {
+      "min": 0.7379782956883089,
+      "max": 2.424078027232545,
+      "limits": [
+        1.17,
+        1.75
+      ],
+      "clipped_fraction": 0.2784
+    },
+    "4f": {
+      "min": 0.9901543792829801,
+      "max": 2.5255925670919814,
+      "limits": [
+        2.03,
+        2.51
+      ],
+      "clipped_fraction": 0.7711
+    }
+  },
+  "label": "p4_precond_illum",
+  "section": "precond",
+  "display_name": "precond: source illumination 1/sqrt(I+eps)"
+}

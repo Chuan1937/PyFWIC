@@ -1,0 +1,6 @@
+role=best
+label=C_s2_c43
+category=truth_assisted
+mean_six_nrmse=0.031077937225673133
+sw_middle_rmse=0.03605539250924027
+sw_deep_rmse=0.02346327530871167

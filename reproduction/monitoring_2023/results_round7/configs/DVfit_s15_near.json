@@ -1,0 +1,191 @@
+{
+  "label": "DVfit_s15_near",
+  "job_id": "DVfit_s15_near",
+  "category": "truth_assisted_init_method",
+  "report_class": "真值辅助初模",
+  "config": {
+    "mode": "round7_matrix_full2d",
+    "label": "DVfit_s15_near",
+    "category": "truth_assisted_init_method",
+    "initial_spec": {
+      "preset": "dv_smooth_fit",
+      "sigma": 15.0,
+      "smooth_mode": "nearest"
+    },
+    "initial_description": "smooth DV (4/3) sigma=15 mode=nearest then bounded pointwise nonlinear fit back to PCS",
+    "initial_model_sha256": "4551908089f097ce11213d1b01be3224f24e9efc4fa4d68efe78bff7a426d8a9",
+    "initial_uses_baseline_truth_smooth": true,
+    "known_interfaces": false,
+    "vp_mu_coeff_inversion_forward": 1.3333333333333333,
+    "vp_mu_coeff_inversion_gradient": 1.3333333333333333,
+    "vp_mu_coeff_observation": 1.3333333333333333,
+    "vp_mu_coeff_evaluation": 1.3333333333333333,
+    "vp_mu_coeff_plot": 1.3333333333333333,
+    "cutoffs_Hz": [
+      10.0,
+      20.0,
+      25.0,
+      35.0,
+      40.0,
+      55.0
+    ],
+    "fdom_Hz": 30.0,
+    "duration_s": 0.8,
+    "iterations_per_block": [
+      [
+        "all",
+        10
+      ]
+    ],
+    "solver_mode": "joint",
+    "xi": 0.1,
+    "beta": 1.0,
+    "tikhonov_x": 0.01,
+    "trace_weight_mode": "raw",
+    "holdout_shots": [],
+    "grid": "100x100",
+    "truth_usage": "observations, explicitly labelled initial smooth/truth diagnostic, posthoc metrics only"
+  },
+  "config_hash": "74905ab6bf04faf335610d74ab0b6754ff0b5532cc364dedda15bbb451c5a1f4",
+  "initial_meta": {
+    "preset": "dv_smooth_fit",
+    "description": "smooth DV (4/3) sigma=15 mode=nearest then bounded pointwise nonlinear fit back to PCS",
+    "sigma": 15.0,
+    "smooth_mode": "nearest",
+    "spec": {
+      "preset": "dv_smooth_fit",
+      "sigma": 15.0,
+      "smooth_mode": "nearest"
+    },
+    "extra": {
+      "dv_fit_diag": {
+        "iterations": 8,
+        "history": [
+          {
+            "iteration": 0,
+            "dv_fit_rms_normalized": 0.2631563523910895,
+            "max_abs_normalized": 0.5492508201677149
+          },
+          {
+            "iteration": 1,
+            "dv_fit_rms_normalized": 0.07617307486055988,
+            "max_abs_normalized": 0.1784899167863156
+          },
+          {
+            "iteration": 2,
+            "dv_fit_rms_normalized": 0.004212790933585064,
+            "max_abs_normalized": 0.01710107309281609
+          },
+          {
+            "iteration": 3,
+            "dv_fit_rms_normalized": 0.0035544372611745756,
+            "max_abs_normalized": 0.01430691486037239
+          },
+          {
+            "iteration": 4,
+            "dv_fit_rms_normalized": 0.001302029945582321,
+            "max_abs_normalized": 0.006090836389091143
+          },
+          {
+            "iteration": 5,
+            "dv_fit_rms_normalized": 6.596432897410401e-06,
+            "max_abs_normalized": 3.8060776818979474e-05
+          },
+          {
+            "iteration": 6,
+            "dv_fit_rms_normalized": 3.995595346409752e-10,
+            "max_abs_normalized": 2.599673311563273e-09
+          },
+          {
+            "iteration": 7,
+            "dv_fit_rms_normalized": 7.256975552347824e-14,
+            "max_abs_normalized": 4.956746124662459e-13
+          }
+        ],
+        "final_history": {
+          "iteration": 7,
+          "dv_fit_rms_normalized": 7.256975552347824e-14,
+          "max_abs_normalized": 4.956746124662459e-13
+        },
+        "dv_fit_rmse_si": {
+          "vp": 1.1052443285432317e-10,
+          "vs": 2.8492362111609658e-11,
+          "rho": 1.5894220905709529e-10
+        },
+        "dv_fit_rms_normalized": 7.256975552347824e-14
+      }
+    },
+    "initial_model_sha256": "4551908089f097ce11213d1b01be3224f24e9efc4fa4d68efe78bff7a426d8a9",
+    "uses_baseline_truth_smooth": true
+  },
+  "vp_mu_coeff_summary": {
+    "forward": 1.3333333333333333,
+    "gradient": 1.3333333333333333,
+    "observation": 1.3333333333333333,
+    "evaluation": 1.3333333333333333,
+    "plot": 1.3333333333333333,
+    "labels": {
+      "forward": "4/3",
+      "observation": "4/3",
+      "evaluation": "4/3",
+      "plot": "4/3"
+    }
+  },
+  "source_provenance": null,
+  "lowdim_stage": null,
+  "device": {
+    "arg": "0:1",
+    "name": "NVIDIA A10",
+    "platform": "NVIDIA CUDA",
+    "memory_bytes": 23684841472
+  },
+  "environment": {
+    "python": "3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "matplotlib": "3.10.9",
+    "pyopencl": "2026.1.3",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYOPENCL_CTX": "0:1",
+    "LD_LIBRARY_PATH": "/opt/intel/oneapi/tbb/2022.3/lib:/opt/intel/oneapi/compiler/latest/lib",
+    "OCL_ICD_VENDORS": "/etc/OpenCL/vendors",
+    "sched_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ]
+  },
+  "commit": "401929b68d44f6687b1944afc795cc5556f8cfb4",
+  "git_dirty_at_run": true,
+  "out": "/polaris/home/hexc/code/PyFWIC/runs/round7/matrix/DVfit_s15_near"
+}

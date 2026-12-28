@@ -1,0 +1,32 @@
+[
+  {
+    "time": "2026-12-26T22:10:00+08:00",
+    "event": "initial_device_audit",
+    "device": "0:0",
+    "note": "two NVIDIA A10 both occupied by external jiangdx DeepWave processes: GPU0 pid2401156 16878MiB, GPU1 pid2401710 16984MiB; later external jobs ended"
+  },
+  {
+    "time": "2026-12-26T22:30:38+08:00",
+    "event": "scheduler_start_on_card0",
+    "device": "0:0",
+    "note": "A_M0_c43/B_M0_c075 completed; C_s8_c43 bands1-5; D_s8_c075 partial; scheduler child killed on user request"
+  },
+  {
+    "time": "2026-12-26T22:38:00+08:00",
+    "event": "user_instruction_switch_card1",
+    "device": "0:1",
+    "note": "用户指示：使用卡1吧，卡0现在负载很大。停止卡0作业，保留检查点；误用 Intel CPU 1:0 的短暂尝试及混合设备 C 目录归档不纳入结果"
+  },
+  {
+    "time": "2026-12-27T12:01:37+08:00",
+    "event": "scheduler_restart_clean_on_card1",
+    "device": "0:1",
+    "note": "物理 NVIDIA A10 卡1（OpenCL 0:1）；C_s8 在卡1从头重跑并通过，后续作业全部在 0:1"
+  },
+  {
+    "time": "2026-12-27T12:02:55+08:00",
+    "event": "C_s8_rerun_complete_on_card1",
+    "device": "0:1",
+    "note": "C_s8_c43 完整 6 频段在 0:1 完成，旧 mixed-device 目录保留在 runs/round7/archive/"
+  }
+]

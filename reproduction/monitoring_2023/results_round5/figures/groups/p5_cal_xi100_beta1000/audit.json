@@ -1,0 +1,64 @@
+{
+  "columns": [
+    50
+  ],
+  "panels": {
+    "4a": {
+      "min": 0.28215902549277566,
+      "max": 0.31019505307407746,
+      "limits": [
+        0.1,
+        0.3
+      ],
+      "clipped_fraction": 0.5029
+    },
+    "4b": {
+      "min": 0.0,
+      "max": 0.3647816486504016,
+      "limits": [
+        0.05,
+        0.15
+      ],
+      "clipped_fraction": 0.5159
+    },
+    "4c": {
+      "min": 0.0,
+      "max": 0.9999999999999999,
+      "limits": [
+        0.2,
+        0.8
+      ],
+      "clipped_fraction": 0.556
+    },
+    "4d": {
+      "min": 1.7596400018533593,
+      "max": 2.5016441285896036,
+      "limits": [
+        1.92,
+        3.11
+      ],
+      "clipped_fraction": 0.0066
+    },
+    "4e": {
+      "min": 0.9387283788759592,
+      "max": 1.2954427158048114,
+      "limits": [
+        1.17,
+        1.75
+      ],
+      "clipped_fraction": 0.0453
+    },
+    "4f": {
+      "min": 1.8401190018709184,
+      "max": 2.1674246342335746,
+      "limits": [
+        2.03,
+        2.51
+      ],
+      "clipped_fraction": 0.9015
+    }
+  },
+  "label": "p5_cal_xi100_beta1000",
+  "section": "calibration",
+  "display_name": "calibration xi=100 beta=1000 tikhonov=0.01"
+}

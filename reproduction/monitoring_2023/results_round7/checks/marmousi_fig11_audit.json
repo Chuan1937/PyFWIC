@@ -1,0 +1,991 @@
+{
+  "description": "Marmousi original PCS two-period percent change audit (Fig. 11 check)",
+  "default_rho_gas_kg_m3": 100.0,
+  "paper_fig11_annotations_percent": {
+    "vp": 6.2,
+    "vs": 2.31,
+    "rho": 4.46
+  },
+  "cases": {
+    "rho100_c4/3": {
+      "vp_mu_coeff": 1.3333333333333333,
+      "coeff_label": "4/3",
+      "rho_gas_kg_m3": 100.0,
+      "regions": {
+        "vp": {
+          "whole": {
+            "n_cells": 21792,
+            "max_percent": 3.706360429757641,
+            "min_percent": 0.0,
+            "mean_percent": 0.008603331110170616,
+            "max_row": 37,
+            "max_col": 82,
+            "max_z_m": 185.0,
+            "max_x_m": 410.0,
+            "bl_at_max": 1861.0554634965592,
+            "ml_at_max": 1930.0328867714384,
+            "bl_min": 1845.8993475154466,
+            "bl_max": 3117.0054750317454,
+            "ml_min": 1839.4208137260298,
+            "ml_max": 3117.0054750317454
+          },
+          "A1_decreasing_right": {
+            "n_cells": 49,
+            "max_percent": 3.221079757444427,
+            "min_percent": 3.221079757444427,
+            "mean_percent": 3.221079757444427,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 1900.6420087307408,
+            "ml_at_max": 1839.4208137260298,
+            "bl_min": 1900.6420087307408,
+            "bl_max": 1900.6420087307408,
+            "ml_min": 1839.4208137260298,
+            "ml_max": 1839.4208137260298
+          },
+          "A2_increasing_left": {
+            "n_cells": 8,
+            "max_percent": 3.706360429757641,
+            "min_percent": 3.706360429757641,
+            "mean_percent": 3.706360429757641,
+            "max_row": 37,
+            "max_col": 82,
+            "max_z_m": 185.0,
+            "max_x_m": 410.0,
+            "bl_at_max": 1861.0554634965592,
+            "ml_at_max": 1930.0328867714384,
+            "bl_min": 1861.0554634965592,
+            "bl_max": 1861.0554634965592,
+            "ml_min": 1930.0328867714384,
+            "ml_max": 1930.0328867714384
+          },
+          "outside": {
+            "n_cells": 21735,
+            "max_percent": 0.0,
+            "min_percent": 0.0,
+            "mean_percent": 0.0,
+            "max_row": 0,
+            "max_col": 0,
+            "max_z_m": 0.0,
+            "max_x_m": 0.0,
+            "bl_at_max": 1861.5671518224271,
+            "ml_at_max": 1861.5671518224271,
+            "bl_min": 1845.8993475154466,
+            "bl_max": 3117.0054750317454,
+            "ml_min": 1845.8993475154466,
+            "ml_max": 3117.0054750317454
+          },
+          "paper_scale_check": {
+            "paper_reported_percent": 6.2,
+            "paper_color_limit": [
+              0.0,
+              6.2
+            ],
+            "clipped_fraction": 0.0,
+            "actual_max_percent": 3.706360429757641,
+            "actual_max_row": 37,
+            "actual_max_col": 82
+          }
+        },
+        "vs": {
+          "whole": {
+            "n_cells": 21792,
+            "max_percent": 3.046171870996741,
+            "min_percent": 0.0,
+            "mean_percent": 0.007841289218004165,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 843.1610753740641,
+            "ml_at_max": 868.8452108793025,
+            "bl_min": 699.7679995053223,
+            "bl_max": 1576.1402200387745,
+            "ml_min": 699.7679995053223,
+            "ml_max": 1576.1402200387745
+          },
+          "A1_decreasing_right": {
+            "n_cells": 49,
+            "max_percent": 3.046171870996741,
+            "min_percent": 3.046171870996741,
+            "mean_percent": 3.046171870996741,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 843.1610753740641,
+            "ml_at_max": 868.8452108793025,
+            "bl_min": 843.1610753740641,
+            "bl_max": 843.1610753740641,
+            "ml_min": 868.8452108793025,
+            "ml_max": 868.8452108793025
+          },
+          "A2_increasing_left": {
+            "n_cells": 8,
+            "max_percent": 2.7018691199883036,
+            "min_percent": 2.7018691199883036,
+            "mean_percent": 2.7018691199883036,
+            "max_row": 37,
+            "max_col": 82,
+            "max_z_m": 185.0,
+            "max_x_m": 410.0,
+            "bl_at_max": 926.6485674032367,
+            "ml_at_max": 901.6117359097547,
+            "bl_min": 926.6485674032367,
+            "bl_max": 926.6485674032367,
+            "ml_min": 901.6117359097547,
+            "ml_max": 901.6117359097547
+          },
+          "outside": {
+            "n_cells": 21735,
+            "max_percent": 0.0,
+            "min_percent": 0.0,
+            "mean_percent": 0.0,
+            "max_row": 0,
+            "max_col": 0,
+            "max_z_m": 0.0,
+            "max_x_m": 0.0,
+            "bl_at_max": 712.5658735052644,
+            "ml_at_max": 712.5658735052644,
+            "bl_min": 699.7679995053223,
+            "bl_max": 1576.1402200387745,
+            "ml_min": 699.7679995053223,
+            "ml_max": 1576.1402200387745
+          },
+          "paper_scale_check": {
+            "paper_reported_percent": 2.31,
+            "paper_color_limit": [
+              0.0,
+              2.31
+            ],
+            "clipped_fraction": 0.0026156387665198237,
+            "actual_max_percent": 3.046171870996741,
+            "actual_max_row": 27,
+            "actual_max_col": 163
+          }
+        },
+        "rho": {
+          "whole": {
+            "n_cells": 21792,
+            "max_percent": 5.824859902435953,
+            "min_percent": 0.0,
+            "mean_percent": 0.01516452752726484,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 1664.3699179259806,
+            "ml_at_max": 1567.422701948504,
+            "bl_min": 1599.3345975875357,
+            "bl_max": 2414.7549084751,
+            "ml_min": 1567.422701948504,
+            "ml_max": 2414.7549084751
+          },
+          "A1_decreasing_right": {
+            "n_cells": 49,
+            "max_percent": 5.824859902435953,
+            "min_percent": 5.824859902435953,
+            "mean_percent": 5.824859902435953,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 1664.3699179259806,
+            "ml_at_max": 1567.422701948504,
+            "bl_min": 1664.3699179259806,
+            "bl_max": 1664.3699179259806,
+            "ml_min": 1567.422701948504,
+            "ml_max": 1567.422701948504
+          },
+          "A2_increasing_left": {
+            "n_cells": 8,
+            "max_percent": 5.630906081849212,
+            "min_percent": 5.630906081849212,
+            "mean_percent": 5.630906081849212,
+            "max_row": 37,
+            "max_col": 82,
+            "max_z_m": 185.0,
+            "max_x_m": 410.0,
+            "bl_at_max": 1599.3345975875357,
+            "ml_at_max": 1689.3916267122108,
+            "bl_min": 1599.3345975875357,
+            "bl_max": 1599.3345975875357,
+            "ml_min": 1689.3916267122108,
+            "ml_max": 1689.3916267122108
+          },
+          "outside": {
+            "n_cells": 21735,
+            "max_percent": 0.0,
+            "min_percent": 0.0,
+            "mean_percent": 0.0,
+            "max_row": 0,
+            "max_col": 0,
+            "max_z_m": 0.0,
+            "max_x_m": 0.0,
+            "bl_at_max": 1716.9797281488723,
+            "ml_at_max": 1716.9797281488723,
+            "bl_min": 1697.1103636889823,
+            "bl_max": 2414.7549084751,
+            "ml_min": 1697.1103636889823,
+            "ml_max": 2414.7549084751
+          },
+          "paper_scale_check": {
+            "paper_reported_percent": 4.46,
+            "paper_color_limit": [
+              0.0,
+              4.46
+            ],
+            "clipped_fraction": 0.0026156387665198237,
+            "actual_max_percent": 5.824859902435953,
+            "actual_max_row": 27,
+            "actual_max_col": 163
+          }
+        }
+      }
+    },
+    "rho100_c0.75": {
+      "vp_mu_coeff": 0.75,
+      "coeff_label": "0.75",
+      "rho_gas_kg_m3": 100.0,
+      "regions": {
+        "vp": {
+          "whole": {
+            "n_cells": 21792,
+            "max_percent": 4.751070101681983,
+            "min_percent": 0.0,
+            "mean_percent": 0.010881836176859202,
+            "max_row": 37,
+            "max_col": 82,
+            "max_z_m": 185.0,
+            "max_x_m": 410.0,
+            "bl_at_max": 1721.2298482536505,
+            "ml_at_max": 1803.0066849552559,
+            "bl_min": 1721.2298482536505,
+            "bl_max": 2875.168859156615,
+            "ml_min": 1715.5510085768133,
+            "ml_max": 2875.168859156615
+          },
+          "A1_decreasing_right": {
+            "n_cells": 49,
+            "max_percent": 4.063845166380813,
+            "min_percent": 4.063845166380813,
+            "mean_percent": 4.063845166380813,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 1788.2215641767912,
+            "ml_at_max": 1715.5510085768133,
+            "bl_min": 1788.2215641767912,
+            "bl_max": 1788.2215641767912,
+            "ml_min": 1715.5510085768133,
+            "ml_max": 1715.5510085768133
+          },
+          "A2_increasing_left": {
+            "n_cells": 8,
+            "max_percent": 4.751070101681983,
+            "min_percent": 4.751070101681983,
+            "mean_percent": 4.751070101681983,
+            "max_row": 37,
+            "max_col": 82,
+            "max_z_m": 185.0,
+            "max_x_m": 410.0,
+            "bl_at_max": 1721.2298482536505,
+            "ml_at_max": 1803.0066849552559,
+            "bl_min": 1721.2298482536505,
+            "bl_max": 1721.2298482536505,
+            "ml_min": 1803.0066849552559,
+            "ml_max": 1803.0066849552559
+          },
+          "outside": {
+            "n_cells": 21735,
+            "max_percent": 0.0,
+            "min_percent": 0.0,
+            "mean_percent": 0.0,
+            "max_row": 0,
+            "max_col": 0,
+            "max_z_m": 0.0,
+            "max_x_m": 0.0,
+            "bl_at_max": 1780.2372561997863,
+            "ml_at_max": 1780.2372561997863,
+            "bl_min": 1766.8334679583713,
+            "bl_max": 2875.168859156615,
+            "ml_min": 1766.8334679583713,
+            "ml_max": 2875.168859156615
+          },
+          "paper_scale_check": {
+            "paper_reported_percent": 6.2,
+            "paper_color_limit": [
+              0.0,
+              6.2
+            ],
+            "clipped_fraction": 0.0,
+            "actual_max_percent": 4.751070101681983,
+            "actual_max_row": 37,
+            "actual_max_col": 82
+          }
+        },
+        "vs": {
+          "whole": {
+            "n_cells": 21792,
+            "max_percent": 3.046171870996741,
+            "min_percent": 0.0,
+            "mean_percent": 0.007841289218004165,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 843.1610753740641,
+            "ml_at_max": 868.8452108793025,
+            "bl_min": 699.7679995053223,
+            "bl_max": 1576.1402200387745,
+            "ml_min": 699.7679995053223,
+            "ml_max": 1576.1402200387745
+          },
+          "A1_decreasing_right": {
+            "n_cells": 49,
+            "max_percent": 3.046171870996741,
+            "min_percent": 3.046171870996741,
+            "mean_percent": 3.046171870996741,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 843.1610753740641,
+            "ml_at_max": 868.8452108793025,
+            "bl_min": 843.1610753740641,
+            "bl_max": 843.1610753740641,
+            "ml_min": 868.8452108793025,
+            "ml_max": 868.8452108793025
+          },
+          "A2_increasing_left": {
+            "n_cells": 8,
+            "max_percent": 2.7018691199883036,
+            "min_percent": 2.7018691199883036,
+            "mean_percent": 2.7018691199883036,
+            "max_row": 37,
+            "max_col": 82,
+            "max_z_m": 185.0,
+            "max_x_m": 410.0,
+            "bl_at_max": 926.6485674032367,
+            "ml_at_max": 901.6117359097547,
+            "bl_min": 926.6485674032367,
+            "bl_max": 926.6485674032367,
+            "ml_min": 901.6117359097547,
+            "ml_max": 901.6117359097547
+          },
+          "outside": {
+            "n_cells": 21735,
+            "max_percent": 0.0,
+            "min_percent": 0.0,
+            "mean_percent": 0.0,
+            "max_row": 0,
+            "max_col": 0,
+            "max_z_m": 0.0,
+            "max_x_m": 0.0,
+            "bl_at_max": 712.5658735052644,
+            "ml_at_max": 712.5658735052644,
+            "bl_min": 699.7679995053223,
+            "bl_max": 1576.1402200387745,
+            "ml_min": 699.7679995053223,
+            "ml_max": 1576.1402200387745
+          },
+          "paper_scale_check": {
+            "paper_reported_percent": 2.31,
+            "paper_color_limit": [
+              0.0,
+              2.31
+            ],
+            "clipped_fraction": 0.0026156387665198237,
+            "actual_max_percent": 3.046171870996741,
+            "actual_max_row": 27,
+            "actual_max_col": 163
+          }
+        },
+        "rho": {
+          "whole": {
+            "n_cells": 21792,
+            "max_percent": 5.824859902435953,
+            "min_percent": 0.0,
+            "mean_percent": 0.01516452752726484,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 1664.3699179259806,
+            "ml_at_max": 1567.422701948504,
+            "bl_min": 1599.3345975875357,
+            "bl_max": 2414.7549084751,
+            "ml_min": 1567.422701948504,
+            "ml_max": 2414.7549084751
+          },
+          "A1_decreasing_right": {
+            "n_cells": 49,
+            "max_percent": 5.824859902435953,
+            "min_percent": 5.824859902435953,
+            "mean_percent": 5.824859902435953,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 1664.3699179259806,
+            "ml_at_max": 1567.422701948504,
+            "bl_min": 1664.3699179259806,
+            "bl_max": 1664.3699179259806,
+            "ml_min": 1567.422701948504,
+            "ml_max": 1567.422701948504
+          },
+          "A2_increasing_left": {
+            "n_cells": 8,
+            "max_percent": 5.630906081849212,
+            "min_percent": 5.630906081849212,
+            "mean_percent": 5.630906081849212,
+            "max_row": 37,
+            "max_col": 82,
+            "max_z_m": 185.0,
+            "max_x_m": 410.0,
+            "bl_at_max": 1599.3345975875357,
+            "ml_at_max": 1689.3916267122108,
+            "bl_min": 1599.3345975875357,
+            "bl_max": 1599.3345975875357,
+            "ml_min": 1689.3916267122108,
+            "ml_max": 1689.3916267122108
+          },
+          "outside": {
+            "n_cells": 21735,
+            "max_percent": 0.0,
+            "min_percent": 0.0,
+            "mean_percent": 0.0,
+            "max_row": 0,
+            "max_col": 0,
+            "max_z_m": 0.0,
+            "max_x_m": 0.0,
+            "bl_at_max": 1716.9797281488723,
+            "ml_at_max": 1716.9797281488723,
+            "bl_min": 1697.1103636889823,
+            "bl_max": 2414.7549084751,
+            "ml_min": 1697.1103636889823,
+            "ml_max": 2414.7549084751
+          },
+          "paper_scale_check": {
+            "paper_reported_percent": 4.46,
+            "paper_color_limit": [
+              0.0,
+              4.46
+            ],
+            "clipped_fraction": 0.0026156387665198237,
+            "actual_max_percent": 5.824859902435953,
+            "actual_max_row": 27,
+            "actual_max_col": 163
+          }
+        }
+      }
+    },
+    "rho300_c4/3": {
+      "vp_mu_coeff": 1.3333333333333333,
+      "coeff_label": "4/3",
+      "rho_gas_kg_m3": 300.0,
+      "regions": {
+        "vp": {
+          "whole": {
+            "n_cells": 21792,
+            "max_percent": 4.392583802426667,
+            "min_percent": 0.0,
+            "mean_percent": 0.01040100838486044,
+            "max_row": 37,
+            "max_col": 82,
+            "max_z_m": 185.0,
+            "max_x_m": 410.0,
+            "bl_at_max": 1832.6115785971945,
+            "ml_at_max": 1913.1105779600505,
+            "bl_min": 1832.6115785971945,
+            "bl_max": 3117.0054750317454,
+            "ml_min": 1814.6480323509236,
+            "ml_max": 3117.0054750317454
+          },
+          "A1_decreasing_right": {
+            "n_cells": 49,
+            "max_percent": 3.908532740887049,
+            "min_percent": 3.908532740887049,
+            "mean_percent": 3.908532740887049,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 1888.4590735384252,
+            "ml_at_max": 1814.6480323509236,
+            "bl_min": 1888.4590735384252,
+            "bl_max": 1888.4590735384252,
+            "ml_min": 1814.6480323509236,
+            "ml_max": 1814.6480323509236
+          },
+          "A2_increasing_left": {
+            "n_cells": 8,
+            "max_percent": 4.392583802426667,
+            "min_percent": 4.392583802426667,
+            "mean_percent": 4.392583802426667,
+            "max_row": 37,
+            "max_col": 82,
+            "max_z_m": 185.0,
+            "max_x_m": 410.0,
+            "bl_at_max": 1832.6115785971945,
+            "ml_at_max": 1913.1105779600505,
+            "bl_min": 1832.6115785971945,
+            "bl_max": 1832.6115785971945,
+            "ml_min": 1913.1105779600505,
+            "ml_max": 1913.1105779600505
+          },
+          "outside": {
+            "n_cells": 21735,
+            "max_percent": 0.0,
+            "min_percent": 0.0,
+            "mean_percent": 0.0,
+            "max_row": 0,
+            "max_col": 0,
+            "max_z_m": 0.0,
+            "max_x_m": 0.0,
+            "bl_at_max": 1861.5671518224271,
+            "ml_at_max": 1861.5671518224271,
+            "bl_min": 1845.8993475154466,
+            "bl_max": 3117.0054750317454,
+            "ml_min": 1845.8993475154466,
+            "ml_max": 3117.0054750317454
+          },
+          "paper_scale_check": {
+            "paper_reported_percent": 6.2,
+            "paper_color_limit": [
+              0.0,
+              6.2
+            ],
+            "clipped_fraction": 0.0,
+            "actual_max_percent": 4.392583802426667,
+            "actual_max_row": 37,
+            "actual_max_col": 82
+          }
+        },
+        "vs": {
+          "whole": {
+            "n_cells": 21792,
+            "max_percent": 2.3142005067005194,
+            "min_percent": 0.0,
+            "mean_percent": 0.005959077461835548,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 837.7564927694604,
+            "ml_at_max": 857.1438577700477,
+            "bl_min": 699.7679995053223,
+            "bl_max": 1576.1402200387745,
+            "ml_min": 699.7679995053223,
+            "ml_max": 1576.1402200387745
+          },
+          "A1_decreasing_right": {
+            "n_cells": 49,
+            "max_percent": 2.3142005067005194,
+            "min_percent": 2.3142005067005194,
+            "mean_percent": 2.3142005067005194,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 837.7564927694604,
+            "ml_at_max": 857.1438577700477,
+            "bl_min": 837.7564927694604,
+            "bl_max": 837.7564927694604,
+            "ml_min": 857.1438577700477,
+            "ml_max": 857.1438577700477
+          },
+          "A2_increasing_left": {
+            "n_cells": 8,
+            "max_percent": 2.0580489024993516,
+            "min_percent": 2.0580489024993516,
+            "mean_percent": 2.0580489024993516,
+            "max_row": 37,
+            "max_col": 82,
+            "max_z_m": 185.0,
+            "max_x_m": 410.0,
+            "bl_at_max": 912.4859130867134,
+            "ml_at_max": 893.7065067669711,
+            "bl_min": 912.4859130867134,
+            "bl_max": 912.4859130867134,
+            "ml_min": 893.7065067669711,
+            "ml_max": 893.7065067669711
+          },
+          "outside": {
+            "n_cells": 21735,
+            "max_percent": 0.0,
+            "min_percent": 0.0,
+            "mean_percent": 0.0,
+            "max_row": 0,
+            "max_col": 0,
+            "max_z_m": 0.0,
+            "max_x_m": 0.0,
+            "bl_at_max": 712.5658735052644,
+            "ml_at_max": 712.5658735052644,
+            "bl_min": 699.7679995053223,
+            "bl_max": 1576.1402200387745,
+            "ml_min": 699.7679995053223,
+            "ml_max": 1576.1402200387745
+          },
+          "paper_scale_check": {
+            "paper_reported_percent": 2.31,
+            "paper_color_limit": [
+              0.0,
+              2.31
+            ],
+            "clipped_fraction": 0.002248531571218796,
+            "actual_max_percent": 2.3142005067005194,
+            "actual_max_row": 27,
+            "actual_max_col": 163
+          }
+        },
+        "rho": {
+          "whole": {
+            "n_cells": 21792,
+            "max_percent": 4.472553265938477,
+            "min_percent": 0.0,
+            "mean_percent": 0.011615687330191523,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 1685.9137436987535,
+            "ml_at_max": 1610.5103534940492,
+            "bl_min": 1649.3662834166983,
+            "bl_max": 2414.7549084751,
+            "ml_min": 1610.5103534940492,
+            "ml_max": 2414.7549084751
+          },
+          "A1_decreasing_right": {
+            "n_cells": 49,
+            "max_percent": 4.472553265938477,
+            "min_percent": 4.472553265938477,
+            "mean_percent": 4.472553265938477,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 1685.9137436987535,
+            "ml_at_max": 1610.5103534940492,
+            "bl_min": 1685.9137436987535,
+            "bl_max": 1685.9137436987535,
+            "ml_min": 1610.5103534940492,
+            "ml_max": 1610.5103534940492
+          },
+          "A2_increasing_left": {
+            "n_cells": 8,
+            "max_percent": 4.246743533568539,
+            "min_percent": 4.246743533568539,
+            "mean_percent": 4.246743533568539,
+            "max_row": 37,
+            "max_col": 82,
+            "max_z_m": 185.0,
+            "max_x_m": 410.0,
+            "bl_at_max": 1649.3662834166983,
+            "ml_at_max": 1719.4106394025566,
+            "bl_min": 1649.3662834166983,
+            "bl_max": 1649.3662834166983,
+            "ml_min": 1719.4106394025566,
+            "ml_max": 1719.4106394025566
+          },
+          "outside": {
+            "n_cells": 21735,
+            "max_percent": 0.0,
+            "min_percent": 0.0,
+            "mean_percent": 0.0,
+            "max_row": 0,
+            "max_col": 0,
+            "max_z_m": 0.0,
+            "max_x_m": 0.0,
+            "bl_at_max": 1716.9797281488723,
+            "ml_at_max": 1716.9797281488723,
+            "bl_min": 1697.1103636889823,
+            "bl_max": 2414.7549084751,
+            "ml_min": 1697.1103636889823,
+            "ml_max": 2414.7549084751
+          },
+          "paper_scale_check": {
+            "paper_reported_percent": 4.46,
+            "paper_color_limit": [
+              0.0,
+              4.46
+            ],
+            "clipped_fraction": 0.002248531571218796,
+            "actual_max_percent": 4.472553265938477,
+            "actual_max_row": 27,
+            "actual_max_col": 163
+          }
+        }
+      }
+    },
+    "rho300_c0.75": {
+      "vp_mu_coeff": 0.75,
+      "coeff_label": "0.75",
+      "rho_gas_kg_m3": 300.0,
+      "regions": {
+        "vp": {
+          "whole": {
+            "n_cells": 21792,
+            "max_percent": 5.444206301988165,
+            "min_percent": 0.0,
+            "mean_percent": 0.01266859049178825,
+            "max_row": 37,
+            "max_col": 82,
+            "max_z_m": 185.0,
+            "max_x_m": 410.0,
+            "bl_at_max": 1694.9230214828383,
+            "ml_at_max": 1787.1981274322552,
+            "bl_min": 1694.9230214828383,
+            "bl_max": 2875.168859156615,
+            "ml_min": 1692.4464694978908,
+            "ml_max": 2875.168859156615
+          },
+          "A1_decreasing_right": {
+            "n_cells": 49,
+            "max_percent": 4.745311705737637,
+            "min_percent": 4.745311705737637,
+            "mean_percent": 4.745311705737637,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 1776.7592333823582,
+            "ml_at_max": 1692.4464694978908,
+            "bl_min": 1776.7592333823582,
+            "bl_max": 1776.7592333823582,
+            "ml_min": 1692.4464694978908,
+            "ml_max": 1692.4464694978908
+          },
+          "A2_increasing_left": {
+            "n_cells": 8,
+            "max_percent": 5.444206301988165,
+            "min_percent": 5.444206301988165,
+            "mean_percent": 5.444206301988165,
+            "max_row": 37,
+            "max_col": 82,
+            "max_z_m": 185.0,
+            "max_x_m": 410.0,
+            "bl_at_max": 1694.9230214828383,
+            "ml_at_max": 1787.1981274322552,
+            "bl_min": 1694.9230214828383,
+            "bl_max": 1694.9230214828383,
+            "ml_min": 1787.1981274322552,
+            "ml_max": 1787.1981274322552
+          },
+          "outside": {
+            "n_cells": 21735,
+            "max_percent": 0.0,
+            "min_percent": 0.0,
+            "mean_percent": 0.0,
+            "max_row": 0,
+            "max_col": 0,
+            "max_z_m": 0.0,
+            "max_x_m": 0.0,
+            "bl_at_max": 1780.2372561997863,
+            "ml_at_max": 1780.2372561997863,
+            "bl_min": 1766.8334679583713,
+            "bl_max": 2875.168859156615,
+            "ml_min": 1766.8334679583713,
+            "ml_max": 2875.168859156615
+          },
+          "paper_scale_check": {
+            "paper_reported_percent": 6.2,
+            "paper_color_limit": [
+              0.0,
+              6.2
+            ],
+            "clipped_fraction": 0.0,
+            "actual_max_percent": 5.444206301988165,
+            "actual_max_row": 37,
+            "actual_max_col": 82
+          }
+        },
+        "vs": {
+          "whole": {
+            "n_cells": 21792,
+            "max_percent": 2.3142005067005194,
+            "min_percent": 0.0,
+            "mean_percent": 0.005959077461835548,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 837.7564927694604,
+            "ml_at_max": 857.1438577700477,
+            "bl_min": 699.7679995053223,
+            "bl_max": 1576.1402200387745,
+            "ml_min": 699.7679995053223,
+            "ml_max": 1576.1402200387745
+          },
+          "A1_decreasing_right": {
+            "n_cells": 49,
+            "max_percent": 2.3142005067005194,
+            "min_percent": 2.3142005067005194,
+            "mean_percent": 2.3142005067005194,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 837.7564927694604,
+            "ml_at_max": 857.1438577700477,
+            "bl_min": 837.7564927694604,
+            "bl_max": 837.7564927694604,
+            "ml_min": 857.1438577700477,
+            "ml_max": 857.1438577700477
+          },
+          "A2_increasing_left": {
+            "n_cells": 8,
+            "max_percent": 2.0580489024993516,
+            "min_percent": 2.0580489024993516,
+            "mean_percent": 2.0580489024993516,
+            "max_row": 37,
+            "max_col": 82,
+            "max_z_m": 185.0,
+            "max_x_m": 410.0,
+            "bl_at_max": 912.4859130867134,
+            "ml_at_max": 893.7065067669711,
+            "bl_min": 912.4859130867134,
+            "bl_max": 912.4859130867134,
+            "ml_min": 893.7065067669711,
+            "ml_max": 893.7065067669711
+          },
+          "outside": {
+            "n_cells": 21735,
+            "max_percent": 0.0,
+            "min_percent": 0.0,
+            "mean_percent": 0.0,
+            "max_row": 0,
+            "max_col": 0,
+            "max_z_m": 0.0,
+            "max_x_m": 0.0,
+            "bl_at_max": 712.5658735052644,
+            "ml_at_max": 712.5658735052644,
+            "bl_min": 699.7679995053223,
+            "bl_max": 1576.1402200387745,
+            "ml_min": 699.7679995053223,
+            "ml_max": 1576.1402200387745
+          },
+          "paper_scale_check": {
+            "paper_reported_percent": 2.31,
+            "paper_color_limit": [
+              0.0,
+              2.31
+            ],
+            "clipped_fraction": 0.002248531571218796,
+            "actual_max_percent": 2.3142005067005194,
+            "actual_max_row": 27,
+            "actual_max_col": 163
+          }
+        },
+        "rho": {
+          "whole": {
+            "n_cells": 21792,
+            "max_percent": 4.472553265938477,
+            "min_percent": 0.0,
+            "mean_percent": 0.011615687330191523,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 1685.9137436987535,
+            "ml_at_max": 1610.5103534940492,
+            "bl_min": 1649.3662834166983,
+            "bl_max": 2414.7549084751,
+            "ml_min": 1610.5103534940492,
+            "ml_max": 2414.7549084751
+          },
+          "A1_decreasing_right": {
+            "n_cells": 49,
+            "max_percent": 4.472553265938477,
+            "min_percent": 4.472553265938477,
+            "mean_percent": 4.472553265938477,
+            "max_row": 27,
+            "max_col": 163,
+            "max_z_m": 135.0,
+            "max_x_m": 815.0,
+            "bl_at_max": 1685.9137436987535,
+            "ml_at_max": 1610.5103534940492,
+            "bl_min": 1685.9137436987535,
+            "bl_max": 1685.9137436987535,
+            "ml_min": 1610.5103534940492,
+            "ml_max": 1610.5103534940492
+          },
+          "A2_increasing_left": {
+            "n_cells": 8,
+            "max_percent": 4.246743533568539,
+            "min_percent": 4.246743533568539,
+            "mean_percent": 4.246743533568539,
+            "max_row": 37,
+            "max_col": 82,
+            "max_z_m": 185.0,
+            "max_x_m": 410.0,
+            "bl_at_max": 1649.3662834166983,
+            "ml_at_max": 1719.4106394025566,
+            "bl_min": 1649.3662834166983,
+            "bl_max": 1649.3662834166983,
+            "ml_min": 1719.4106394025566,
+            "ml_max": 1719.4106394025566
+          },
+          "outside": {
+            "n_cells": 21735,
+            "max_percent": 0.0,
+            "min_percent": 0.0,
+            "mean_percent": 0.0,
+            "max_row": 0,
+            "max_col": 0,
+            "max_z_m": 0.0,
+            "max_x_m": 0.0,
+            "bl_at_max": 1716.9797281488723,
+            "ml_at_max": 1716.9797281488723,
+            "bl_min": 1697.1103636889823,
+            "bl_max": 2414.7549084751,
+            "ml_min": 1697.1103636889823,
+            "ml_max": 2414.7549084751
+          },
+          "paper_scale_check": {
+            "paper_reported_percent": 4.46,
+            "paper_color_limit": [
+              0.0,
+              4.46
+            ],
+            "clipped_fraction": 0.002248531571218796,
+            "actual_max_percent": 4.472553265938477,
+            "actual_max_row": 27,
+            "actual_max_col": 163
+          }
+        }
+      }
+    }
+  },
+  "invariants": {
+    "rho100_vp_max_abs_diff_c43_vs_c075_bl": 241.83661587513052,
+    "rho100_vp_max_abs_diff_c43_vs_c075_ml": 241.83661587513052,
+    "rho100_vs_max_abs_diff_c43_vs_c075_bl": 0.0,
+    "rho100_vs_max_abs_diff_c43_vs_c075_ml": 0.0,
+    "rho100_rho_max_abs_diff_c43_vs_c075_bl": 0.0,
+    "rho100_rho_max_abs_diff_c43_vs_c075_ml": 0.0,
+    "rho300_vp_max_abs_diff_c43_vs_c075_bl": 241.83661587513052,
+    "rho300_vp_max_abs_diff_c43_vs_c075_ml": 241.83661587513052,
+    "rho300_vs_max_abs_diff_c43_vs_c075_bl": 0.0,
+    "rho300_vs_max_abs_diff_c43_vs_c075_ml": 0.0,
+    "rho300_rho_max_abs_diff_c43_vs_c075_bl": 0.0,
+    "rho300_rho_max_abs_diff_c43_vs_c075_ml": 0.0
+  },
+  "default_check": {
+    "4/3_vp_max_pct": 3.706360429757641,
+    "4/3_vs_max_pct": 3.046171870996741,
+    "4/3_rho_max_pct": 5.824859902435953,
+    "0.75_vp_max_pct": 4.751070101681983,
+    "0.75_vs_max_pct": 3.046171870996741,
+    "0.75_rho_max_pct": 5.824859902435953
+  },
+  "notes": [
+    "Percent map is 100*|ML-BL|/|BL| pointwise before any clipping.",
+    "Vs and rho are independent of vp_mu_coeff by construction; Vp changes with c.",
+    "rho_gas=300 is a sensitivity comparison only and does not replace Table 1 rho_gas=0.10 g/cm3.",
+    "Reported actual extrema separately from the paper fixed colorbar limits."
+  ]
+}

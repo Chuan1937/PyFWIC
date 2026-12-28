@@ -1,0 +1,130 @@
+{
+  "label": "A_M0_c43",
+  "job_id": "A_M0_c43",
+  "category": "paper_uniform",
+  "report_class": "论文均匀初模",
+  "config": {
+    "mode": "round7_matrix_full2d",
+    "label": "A_M0_c43",
+    "category": "paper_uniform",
+    "initial_spec": {
+      "preset": "M0"
+    },
+    "initial_description": "uniform paper M0=(0.30,0.05,0.20)",
+    "initial_model_sha256": "f9f355a47a1780cc45c8b19eff65e529d08dcd95d454fa4f007986bb45542cc9",
+    "initial_uses_baseline_truth_smooth": false,
+    "known_interfaces": false,
+    "vp_mu_coeff_inversion_forward": 1.3333333333333333,
+    "vp_mu_coeff_inversion_gradient": 1.3333333333333333,
+    "vp_mu_coeff_observation": 1.3333333333333333,
+    "vp_mu_coeff_evaluation": 1.3333333333333333,
+    "vp_mu_coeff_plot": 1.3333333333333333,
+    "cutoffs_Hz": [
+      10.0,
+      20.0,
+      25.0,
+      35.0,
+      40.0,
+      55.0
+    ],
+    "fdom_Hz": 30.0,
+    "duration_s": 0.8,
+    "iterations_per_block": [
+      [
+        "all",
+        10
+      ]
+    ],
+    "solver_mode": "joint",
+    "xi": 0.1,
+    "beta": 1.0,
+    "tikhonov_x": 0.01,
+    "trace_weight_mode": "raw",
+    "holdout_shots": [],
+    "grid": "100x100",
+    "truth_usage": "observations, explicitly labelled initial smooth/truth diagnostic, posthoc metrics only"
+  },
+  "config_hash": "cf8460ce401058be3dc18b84405ce666efafffcf8262e9d0023186c7cd9cb034",
+  "initial_meta": {
+    "preset": "M0",
+    "description": "uniform paper M0=(0.30,0.05,0.20)",
+    "sigma": 8.0,
+    "smooth_mode": "reflect",
+    "spec": {
+      "preset": "M0"
+    },
+    "extra": {},
+    "initial_model_sha256": "f9f355a47a1780cc45c8b19eff65e529d08dcd95d454fa4f007986bb45542cc9",
+    "uses_baseline_truth_smooth": false
+  },
+  "vp_mu_coeff_summary": {
+    "forward": 1.3333333333333333,
+    "gradient": 1.3333333333333333,
+    "observation": 1.3333333333333333,
+    "evaluation": 1.3333333333333333,
+    "plot": 1.3333333333333333,
+    "labels": {
+      "forward": "4/3",
+      "observation": "4/3",
+      "evaluation": "4/3",
+      "plot": "4/3"
+    }
+  },
+  "source_provenance": null,
+  "lowdim_stage": null,
+  "device": {
+    "arg": "0:0",
+    "name": "NVIDIA A10",
+    "platform": "NVIDIA CUDA",
+    "memory_bytes": 23684841472
+  },
+  "environment": {
+    "python": "3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "matplotlib": "3.10.9",
+    "pyopencl": "2026.1.3",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYOPENCL_CTX": "0:0",
+    "LD_LIBRARY_PATH": "/opt/intel/oneapi/tbb/2022.3/lib:/opt/intel/oneapi/compiler/latest/lib",
+    "OCL_ICD_VENDORS": "/etc/OpenCL/vendors",
+    "sched_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ]
+  },
+  "commit": "4393a12cb2d04c574082973767845a81ef7ae62c",
+  "git_dirty_at_run": true,
+  "out": "/polaris/home/hexc/code/PyFWIC/runs/round7/matrix/A_M0_c43"
+}

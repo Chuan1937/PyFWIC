@@ -1,0 +1,516 @@
+{
+  "device": "0:1",
+  "dh": 10.0,
+  "dt": 0.001,
+  "t": 0.8,
+  "fdom": 30.0,
+  "gathers": {},
+  "systems": {
+    "acq2": {
+      "acq_type": 2,
+      "nr": 288,
+      "nr_surface": 96,
+      "nr_well_each": 96,
+      "models": {
+        "bl": {
+          "forward_7_vs_1_relative_l2": 0.0,
+          "gather_shape": [
+            801,
+            2016
+          ]
+        },
+        "ml": {
+          "forward_7_vs_1_relative_l2": 0.0,
+          "gather_shape": [
+            801,
+            2016
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "system": "acq2",
+          "model": "bl",
+          "test": "seven_vs_per_shot",
+          "gradient_rel_l2": {
+            "vp": 6.854961532065405e-07,
+            "vs": 2.502026011642862e-06,
+            "rho": 2.422746783733632e-06
+          },
+          "gradient_l2": {
+            "vp": 1.7903472640369948e-06,
+            "vs": 6.959589090440658e-07,
+            "rho": 3.609060025432208e-07
+          }
+        },
+        {
+          "system": "acq2",
+          "model": "bl",
+          "test": "control_shot3_seven_vs_single",
+          "gradient_rel_l2": {
+            "vp": 0.0,
+            "vs": 0.0,
+            "rho": 0.0
+          },
+          "gradient_l2": {
+            "vp": 4.671386338461742e-07,
+            "vs": 2.7255840641827963e-07,
+            "rho": 1.7652468558313138e-07
+          }
+        },
+        {
+          "system": "acq2",
+          "model": "ml",
+          "test": "seven_vs_per_shot",
+          "gradient_rel_l2": {
+            "vp": 7.06852930368256e-07,
+            "vs": 2.5789043033444494e-06,
+            "rho": 2.5241813598808475e-06
+          },
+          "gradient_l2": {
+            "vp": 1.723560947833004e-06,
+            "vs": 6.553117747070755e-07,
+            "rho": 3.425557450825305e-07
+          }
+        },
+        {
+          "system": "acq2",
+          "model": "ml",
+          "test": "control_shot3_seven_vs_single",
+          "gradient_rel_l2": {
+            "vp": 0.0,
+            "vs": 0.0,
+            "rho": 0.0
+          },
+          "gradient_l2": {
+            "vp": 4.941615534755187e-07,
+            "vs": 2.8998891870890327e-07,
+            "rho": 1.8746420763882688e-07
+          }
+        },
+        {
+          "system": "acq2",
+          "test": "gradient_model_bl_vs_ml",
+          "gradient_rel_l2": {
+            "vp": 0.10677218462147976,
+            "vs": 0.18362651300112307,
+            "rho": 0.1885863488118278
+          }
+        }
+      ]
+    },
+    "acq1": {
+      "acq_type": 1,
+      "nr": 96,
+      "nr_surface": 96,
+      "nr_well_each": 0,
+      "models": {
+        "bl": {
+          "forward_7_vs_1_relative_l2": 0.0,
+          "gather_shape": [
+            801,
+            672
+          ]
+        },
+        "ml": {
+          "forward_7_vs_1_relative_l2": 0.0,
+          "gather_shape": [
+            801,
+            672
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "system": "acq1",
+          "model": "bl",
+          "test": "seven_vs_per_shot",
+          "gradient_rel_l2": {
+            "vp": 9.891807435233939e-07,
+            "vs": 1.644872516596521e-06,
+            "rho": 9.632183610613878e-07
+          },
+          "gradient_l2": {
+            "vp": 1.9644644596733972e-07,
+            "vs": 1.4538246335591566e-07,
+            "rho": 8.187279390739151e-08
+          }
+        },
+        {
+          "system": "acq1",
+          "model": "bl",
+          "test": "control_shot3_seven_vs_single",
+          "gradient_rel_l2": {
+            "vp": 0.0,
+            "vs": 0.0,
+            "rho": 0.0
+          },
+          "gradient_l2": {
+            "vp": 3.87516724548532e-08,
+            "vs": 2.130873412952487e-08,
+            "rho": 2.3422687181313696e-08
+          }
+        },
+        {
+          "system": "acq1",
+          "model": "ml",
+          "test": "seven_vs_per_shot",
+          "gradient_rel_l2": {
+            "vp": 9.126670314917896e-07,
+            "vs": 1.6091280956977204e-06,
+            "rho": 9.507642681465756e-07
+          },
+          "gradient_l2": {
+            "vp": 2.0828371687215866e-07,
+            "vs": 1.5264555992899256e-07,
+            "rho": 8.550118592611364e-08
+          }
+        },
+        {
+          "system": "acq1",
+          "model": "ml",
+          "test": "control_shot3_seven_vs_single",
+          "gradient_rel_l2": {
+            "vp": 0.0,
+            "vs": 0.0,
+            "rho": 0.0
+          },
+          "gradient_l2": {
+            "vp": 4.5139704050003343e-08,
+            "vs": 2.6158432916208335e-08,
+            "rho": 2.5071323355376472e-08
+          }
+        },
+        {
+          "system": "acq1",
+          "test": "gradient_model_bl_vs_ml",
+          "gradient_rel_l2": {
+            "vp": 0.13622945287070726,
+            "vs": 0.1257228843516013,
+            "rho": 0.12797525131244195
+          }
+        }
+      ],
+      "geometry": {
+        "acq_type": 1,
+        "tnz": 140,
+        "tnx": 140,
+        "nr": 96,
+        "nr_surface": 96,
+        "nr_well_each": 0,
+        "dxr": 1,
+        "sources_xz_m": [
+          [
+            40.0,
+            40.0
+          ],
+          [
+            180.0,
+            40.0
+          ],
+          [
+            330.0,
+            40.0
+          ],
+          [
+            480.0,
+            40.0
+          ],
+          [
+            620.0,
+            40.0
+          ],
+          [
+            760.0,
+            40.0
+          ],
+          [
+            910.0,
+            40.0
+          ]
+        ],
+        "kernel_macros": {
+          "n_main_rec": 96,
+          "n_extera_rec": 0,
+          "rec_top_left_const": 0,
+          "rec_top_left_var": 0,
+          "rec_surface_const": 22,
+          "rec_surface_var": 22,
+          "rec_top_right_const": 0,
+          "rec_top_right_var": 0
+        },
+        "receiver_blocks": {
+          "surface": {
+            "rows": [
+              0,
+              95
+            ],
+            "x_m": [
+              20.0,
+              970.0
+            ],
+            "z_m": [
+              20.0,
+              20.0
+            ]
+          }
+        },
+        "receiver_collisions": [],
+        "trace_mapping": {
+          "surface": {
+            "slope_s_per_m": 0.0004315974154783914,
+            "velocity_m_per_s": 2316.974022867073,
+            "intercept_s": 0.026054007081955245,
+            "r2": 0.9961813022800542
+          }
+        }
+      }
+    }
+  },
+  "geometry": {
+    "acq_type": 2,
+    "tnz": 140,
+    "tnx": 140,
+    "nr": 288,
+    "nr_surface": 96,
+    "nr_well_each": 96,
+    "dxr": 1,
+    "sources_xz_m": [
+      [
+        40.0,
+        40.0
+      ],
+      [
+        180.0,
+        40.0
+      ],
+      [
+        330.0,
+        40.0
+      ],
+      [
+        480.0,
+        40.0
+      ],
+      [
+        620.0,
+        40.0
+      ],
+      [
+        760.0,
+        40.0
+      ],
+      [
+        910.0,
+        40.0
+      ]
+    ],
+    "kernel_macros": {
+      "n_main_rec": 96,
+      "n_extera_rec": 96,
+      "rec_top_left_const": 24,
+      "rec_top_left_var": 22,
+      "rec_surface_const": 22,
+      "rec_surface_var": 22,
+      "rec_top_right_const": 116,
+      "rec_top_right_var": 22
+    },
+    "receiver_blocks": {
+      "left_well": {
+        "rows": [
+          0,
+          95
+        ],
+        "x_m": [
+          40.0,
+          40.0
+        ],
+        "z_m": [
+          20.0,
+          970.0
+        ]
+      },
+      "surface": {
+        "rows": [
+          96,
+          191
+        ],
+        "x_m": [
+          20.0,
+          970.0
+        ],
+        "z_m": [
+          20.0,
+          20.0
+        ]
+      },
+      "right_well": {
+        "rows": [
+          192,
+          287
+        ],
+        "x_m": [
+          960.0,
+          960.0
+        ],
+        "z_m": [
+          20.0,
+          970.0
+        ]
+      }
+    },
+    "receiver_collisions": [
+      {
+        "cell_xz_dh": [
+          4,
+          2
+        ],
+        "traces": [
+          0,
+          98
+        ]
+      },
+      {
+        "cell_xz_dh": [
+          96,
+          2
+        ],
+        "traces": [
+          190,
+          192
+        ]
+      }
+    ],
+    "trace_mapping": {
+      "left_well": {
+        "slope_s_per_m": 0.00040842183489158833,
+        "velocity_m_per_s": 2448.4489186662618,
+        "intercept_s": 0.027364131664589078,
+        "r2": 0.9964278532484698
+      },
+      "surface": {
+        "slope_s_per_m": 0.0004315974154783914,
+        "velocity_m_per_s": 2316.974022867073,
+        "intercept_s": 0.026054007081955245,
+        "r2": 0.9961813022800542
+      },
+      "right_well": {
+        "slope_s_per_m": 0.0003977407127185093,
+        "velocity_m_per_s": 2514.2007544692165,
+        "intercept_s": 0.03429061676133808,
+        "r2": 0.9959691727433471
+      },
+      "left_well_if_reversed": {
+        "r2": 0.8626759194843318,
+        "velocity_m_per_s": -2631.4198086552483
+      }
+    }
+  },
+  "comparison_table": [
+    [
+      "geometry",
+      "acq2 tnz/tnx/nr",
+      "140/140/288"
+    ],
+    [
+      "geometry",
+      "acq2 blocks",
+      "left_well=[0, 95] x=[40.0, 40.0] z=[20.0, 970.0]; surface=[96, 191] x=[20.0, 970.0] z=[20.0, 20.0]; right_well=[192, 287] x=[960.0, 960.0] z=[20.0, 970.0]"
+    ],
+    [
+      "geometry",
+      "receiver collisions",
+      "[4, 2]->traces[0, 98]; [96, 2]->traces[190, 192]"
+    ],
+    [
+      "trace_order",
+      "left_well",
+      "R2=0.9964"
+    ],
+    [
+      "trace_order",
+      "surface",
+      "R2=0.9962"
+    ],
+    [
+      "trace_order",
+      "right_well",
+      "R2=0.9960"
+    ],
+    [
+      "trace_order",
+      "left_well_if_reversed",
+      "R2=0.8627"
+    ],
+    [
+      "acq2",
+      "forward 7-shot vs per-shot [bl]",
+      "rel L2=0.000e+00"
+    ],
+    [
+      "acq2",
+      "forward 7-shot vs per-shot [ml]",
+      "rel L2=0.000e+00"
+    ],
+    [
+      "acq2",
+      "7-shot vs per-shot gradient, model=bl",
+      "vp=6.855e-07, vs=2.502e-06, rho=2.423e-06"
+    ],
+    [
+      "acq2",
+      "control shot3 residual, model=bl",
+      "vp=0.000e+00, vs=0.000e+00, rho=0.000e+00"
+    ],
+    [
+      "acq2",
+      "7-shot vs per-shot gradient, model=ml",
+      "vp=7.069e-07, vs=2.579e-06, rho=2.524e-06"
+    ],
+    [
+      "acq2",
+      "control shot3 residual, model=ml",
+      "vp=0.000e+00, vs=0.000e+00, rho=0.000e+00"
+    ],
+    [
+      "acq2",
+      "same adjoint source, gradient model BL vs ML",
+      "vp=1.068e-01, vs=1.836e-01, rho=1.886e-01"
+    ],
+    [
+      "acq1",
+      "forward 7-shot vs per-shot [bl]",
+      "rel L2=0.000e+00"
+    ],
+    [
+      "acq1",
+      "forward 7-shot vs per-shot [ml]",
+      "rel L2=0.000e+00"
+    ],
+    [
+      "acq1",
+      "7-shot vs per-shot gradient, model=bl",
+      "vp=9.892e-07, vs=1.645e-06, rho=9.632e-07"
+    ],
+    [
+      "acq1",
+      "control shot3 residual, model=bl",
+      "vp=0.000e+00, vs=0.000e+00, rho=0.000e+00"
+    ],
+    [
+      "acq1",
+      "7-shot vs per-shot gradient, model=ml",
+      "vp=9.127e-07, vs=1.609e-06, rho=9.508e-07"
+    ],
+    [
+      "acq1",
+      "control shot3 residual, model=ml",
+      "vp=0.000e+00, vs=0.000e+00, rho=0.000e+00"
+    ],
+    [
+      "acq1",
+      "same adjoint source, gradient model BL vs ML",
+      "vp=1.362e-01, vs=1.257e-01, rho=1.280e-01"
+    ]
+  ]
+}

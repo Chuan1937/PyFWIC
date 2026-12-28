@@ -1,0 +1,65 @@
+{
+  "columns": [
+    50
+  ],
+  "panels": {
+    "4a": {
+      "min": 0.06,
+      "max": 0.5135513729308009,
+      "limits": [
+        0.1,
+        0.3
+      ],
+      "clipped_fraction": 0.4781
+    },
+    "4b": {
+      "min": 0.038452139933096825,
+      "max": 0.06083702337697671,
+      "limits": [
+        0.05,
+        0.15
+      ],
+      "clipped_fraction": 0.5241
+    },
+    "4c": {
+      "min": 0.2,
+      "max": 0.8,
+      "limits": [
+        0.2,
+        0.8
+      ],
+      "clipped_fraction": 0.0
+    },
+    "4d": {
+      "min": 1.8638008962141848,
+      "max": 3.9917807468839683,
+      "limits": [
+        1.92,
+        3.11
+      ],
+      "clipped_fraction": 0.0054
+    },
+    "4e": {
+      "min": 0.8290922444912412,
+      "max": 2.3127753291254582,
+      "limits": [
+        1.17,
+        1.75
+      ],
+      "clipped_fraction": 0.4397
+    },
+    "4f": {
+      "min": 1.6507669192866714,
+      "max": 2.5360874160299973,
+      "limits": [
+        2.03,
+        2.51
+      ],
+      "clipped_fraction": 0.4717
+    }
+  },
+  "label": "part3_phi_cc",
+  "section": "part3",
+  "display_name": "phi+C (Sw fixed truth; diagnostic)",
+  "commit": "70d079448f301cb7cb8e9e64c0fb7412df5fd6c1"
+}

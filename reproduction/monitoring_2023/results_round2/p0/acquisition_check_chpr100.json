@@ -1,0 +1,329 @@
+{
+  "device": "0:1",
+  "shape": [
+    100,
+    100
+  ],
+  "dh": 10.0,
+  "dt": 0.001,
+  "t": 0.8,
+  "fdom": 30.0,
+  "ns": 7,
+  "acq_type": 2,
+  "geometry": {
+    "tnz": 140,
+    "tnx": 140,
+    "nr": 288,
+    "nr_surface": 96,
+    "nr_well_each": 96,
+    "dxr": 1,
+    "sources_xz_m": [
+      [
+        40.0,
+        40.0
+      ],
+      [
+        180.0,
+        40.0
+      ],
+      [
+        330.0,
+        40.0
+      ],
+      [
+        480.0,
+        40.0
+      ],
+      [
+        620.0,
+        40.0
+      ],
+      [
+        760.0,
+        40.0
+      ],
+      [
+        910.0,
+        40.0
+      ]
+    ],
+    "source_grid_ij": [
+      [
+        24,
+        24
+      ],
+      [
+        38,
+        24
+      ],
+      [
+        53,
+        24
+      ],
+      [
+        68,
+        24
+      ],
+      [
+        82,
+        24
+      ],
+      [
+        96,
+        24
+      ],
+      [
+        111,
+        24
+      ]
+    ],
+    "kernel_macros": {
+      "n_main_rec": 96,
+      "n_extera_rec": 96,
+      "rec_top_left_const": 24,
+      "rec_top_left_var": 22,
+      "rec_surface_const": 22,
+      "rec_surface_var": 22,
+      "rec_top_right_const": 116,
+      "rec_top_right_var": 22
+    },
+    "receiver_blocks": {
+      "left_well": {
+        "rows": [
+          0,
+          95
+        ],
+        "x_m": [
+          40.0,
+          40.0
+        ],
+        "z_m": [
+          20.0,
+          970.0
+        ]
+      },
+      "surface": {
+        "rows": [
+          96,
+          191
+        ],
+        "x_m": [
+          20.0,
+          970.0
+        ],
+        "z_m": [
+          20.0,
+          20.0
+        ]
+      },
+      "right_well": {
+        "rows": [
+          192,
+          287
+        ],
+        "x_m": [
+          960.0,
+          960.0
+        ],
+        "z_m": [
+          20.0,
+          970.0
+        ]
+      }
+    }
+  },
+  "trace_mapping": {
+    "left_well": {
+      "slope_s_per_m": 0.00040842183489158833,
+      "1/slope_m_per_s": 2448.4489186662618,
+      "intercept_s": 0.027364131664589078,
+      "r2": 0.9964278532484698
+    },
+    "surface": {
+      "slope_s_per_m": 0.0004315974154783914,
+      "1/slope_m_per_s": 2316.974022867073,
+      "intercept_s": 0.026054007081955245,
+      "r2": 0.9961813022800542
+    },
+    "right_well": {
+      "slope_s_per_m": 0.0003977407127185093,
+      "1/slope_m_per_s": 2514.2007544692165,
+      "intercept_s": 0.03429061676133808,
+      "r2": 0.9959691727433471
+    },
+    "left_well_if_reversed": {
+      "r2": 0.8626759194843318,
+      "1/slope_m_per_s": -2631.4198086552483
+    }
+  },
+  "seven_shot_vs_single": {
+    "forward_relative_l2": 0.0,
+    "gradient_relative_l2": {
+      "vp": 0.1174177087006348,
+      "vs": 0.2033901718475903,
+      "rho": 0.19801860309523817
+    }
+  },
+  "receiver_groups": [
+    {
+      "shot": "single_shot",
+      "group": "all",
+      "n_traces": 288,
+      "adjoint_energy": 6.828551131811745e-07,
+      "gradient_l2": {
+        "vp": 4.825617452297593e-07,
+        "vs": 2.804113421461807e-07,
+        "rho": 1.547026329262735e-07
+      }
+    },
+    {
+      "shot": "single_shot",
+      "group": "surface",
+      "n_traces": 96,
+      "adjoint_energy": 2.3097900646575498e-07,
+      "gradient_l2": {
+        "vp": 5.435939556264202e-07,
+        "vs": 3.493611870908353e-07,
+        "rho": 2.172717898929477e-07
+      }
+    },
+    {
+      "shot": "single_shot",
+      "group": "left_well",
+      "n_traces": 96,
+      "adjoint_energy": 2.0004441998641907e-07,
+      "gradient_l2": {
+        "vp": 5.239044185145758e-07,
+        "vs": 3.3379490105289733e-07,
+        "rho": 1.8181113148330041e-07
+      }
+    },
+    {
+      "shot": "single_shot",
+      "group": "right_well",
+      "n_traces": 96,
+      "adjoint_energy": 2.5183168672900047e-07,
+      "gradient_l2": {
+        "vp": 5.386148700381455e-07,
+        "vs": 3.51232927187084e-07,
+        "rho": 1.914699510052742e-07
+      }
+    },
+    {
+      "shot": "seven_shot",
+      "group": "all",
+      "n_traces": 288,
+      "adjoint_energy": 4.528281214608662e-06,
+      "gradient_l2": {
+        "vp": 1.6961291748884832e-06,
+        "vs": 6.374281724674802e-07,
+        "rho": 3.310944975964958e-07
+      }
+    },
+    {
+      "shot": "seven_shot",
+      "group": "surface",
+      "n_traces": 96,
+      "adjoint_energy": 1.3679767186230593e-06,
+      "gradient_l2": {
+        "vp": 1.8065982203552267e-06,
+        "vs": 8.100677177935722e-07,
+        "rho": 4.6924054686314776e-07
+      }
+    },
+    {
+      "shot": "seven_shot",
+      "group": "left_well",
+      "n_traces": 96,
+      "adjoint_energy": 1.5289642146383718e-06,
+      "gradient_l2": {
+        "vp": 1.8271683757120627e-06,
+        "vs": 8.29567625260097e-07,
+        "rho": 5.017568582843523e-07
+      }
+    },
+    {
+      "shot": "seven_shot",
+      "group": "right_well",
+      "n_traces": 96,
+      "adjoint_energy": 1.631340281347228e-06,
+      "gradient_l2": {
+        "vp": 1.8171843976233504e-06,
+        "vs": 8.346614208676328e-07,
+        "rho": 4.96232019031595e-07
+      }
+    }
+  ],
+  "acq_type1_surface": {
+    "nr": 96,
+    "nr_surface": 96,
+    "seven_vs_single_forward_rel_l2": 0.0,
+    "seven_vs_single_gradient_rel_l2": {
+      "vp": 0.12925033249396686,
+      "vs": 0.11931182105675796,
+      "rho": 0.11994705583776123
+    },
+    "receiver_x_m": [
+      20.0,
+      970.0
+    ],
+    "receiver_z_m": 20.0
+  },
+  "comparison_table": [
+    [
+      "geometry",
+      "receivers_left_well",
+      "[40.0, 40.0] x [20.0, 970.0] m, rows [0, 95]"
+    ],
+    [
+      "geometry",
+      "receivers_surface",
+      "[20.0, 970.0] x [20.0, 20.0] m, rows [96, 191]"
+    ],
+    [
+      "geometry",
+      "receivers_right_well",
+      "[960.0, 960.0] x [20.0, 970.0] m, rows [192, 287]"
+    ],
+    [
+      "geometry",
+      "nr",
+      "nr=288 surface=96 well_each=96 dxr=1"
+    ],
+    [
+      "trace_order",
+      "R2 by block",
+      "left_well=0.9964; surface=0.9962; right_well=0.9960"
+    ],
+    [
+      "trace_order",
+      "left well reversed R2",
+      "0.8627 (vs 0.9964 normal)"
+    ],
+    [
+      "7shot_vs_1shot",
+      "acq_type=2 forward rel L2",
+      "0.000e+00"
+    ],
+    [
+      "7shot_vs_1shot",
+      "acq_type=2 gradient rel L2",
+      "vp=1.174e-01, vs=2.034e-01, rho=1.980e-01"
+    ],
+    [
+      "receiver_groups",
+      "adjoint energy share (7-shot)",
+      "all=1.000, surface=0.302, left_well=0.338, right_well=0.360"
+    ],
+    [
+      "acq_type=1 surface",
+      "7shot_vs_1shot forward rel L2",
+      "0.000e+00"
+    ],
+    [
+      "acq_type=1 surface",
+      "7shot_vs_1shot gradient rel L2",
+      "vp=1.293e-01, vs=1.193e-01, rho=1.199e-01"
+    ]
+  ]
+}

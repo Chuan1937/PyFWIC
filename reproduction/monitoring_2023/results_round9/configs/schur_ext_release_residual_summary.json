@@ -1,0 +1,113 @@
+{
+  "label": "schur_ext_release",
+  "model": "/polaris/home/hexc/code/PyFWIC/runs/round9/schur_ext_release/final_model.npz",
+  "bands": [
+    {
+      "cutoff_Hz": 10.0,
+      "obs_energy": 1.9894480284790443,
+      "residual_energy": 0.0006644043144138711,
+      "residual_norm_l2": 0.0001669820736462806,
+      "residual_relative_l2": 0.01827468596973861
+    },
+    {
+      "cutoff_Hz": 20.0,
+      "obs_energy": 25.359198588448976,
+      "residual_energy": 0.018336961058792373,
+      "residual_norm_l2": 0.0003615445692188552,
+      "residual_relative_l2": 0.02689031681549532
+    },
+    {
+      "cutoff_Hz": 25.0,
+      "obs_energy": 54.822545085314125,
+      "residual_energy": 0.041821303108395796,
+      "residual_norm_l2": 0.0003814243122360886,
+      "residual_relative_l2": 0.027619714416919253
+    },
+    {
+      "cutoff_Hz": 35.0,
+      "obs_energy": 146.10000287474358,
+      "residual_energy": 0.11758023380932815,
+      "residual_norm_l2": 0.0004023964116897849,
+      "residual_relative_l2": 0.028368870675082748
+    },
+    {
+      "cutoff_Hz": 40.0,
+      "obs_energy": 196.52247955942997,
+      "residual_energy": 0.16808964314325073,
+      "residual_norm_l2": 0.00042766009140552053,
+      "residual_relative_l2": 0.029245857532495794
+    },
+    {
+      "cutoff_Hz": 55.0,
+      "obs_energy": 311.84007142376424,
+      "residual_energy": 0.3464232559047916,
+      "residual_norm_l2": 0.0005554501933044258,
+      "residual_relative_l2": 0.03333017231591898
+    }
+  ],
+  "per_shot": [
+    {
+      "shot": 0,
+      "source_x_m": 40.0,
+      "obs_energy": 90.88231907005235,
+      "residual_energy": 0.08756334881196645,
+      "residual_norm_l2": 0.00048174028627324294,
+      "relative_l2": 0.031039983449520168
+    },
+    {
+      "shot": 1,
+      "source_x_m": 180.0,
+      "obs_energy": 50.487215401904656,
+      "residual_energy": 0.08640314787103501,
+      "residual_norm_l2": 0.0008556933392267798,
+      "relative_l2": 0.041368909563264535
+    },
+    {
+      "shot": 2,
+      "source_x_m": 330.0,
+      "obs_energy": 49.547510224308766,
+      "residual_energy": 0.08923281873785671,
+      "residual_norm_l2": 0.0009004773230167045,
+      "relative_l2": 0.042437655991270404
+    },
+    {
+      "shot": 3,
+      "source_x_m": 480.0,
+      "obs_energy": 49.29245476100946,
+      "residual_energy": 0.0817949972726998,
+      "residual_norm_l2": 0.0008296908489268421,
+      "relative_l2": 0.04073550905357246
+    },
+    {
+      "shot": 4,
+      "source_x_m": 620.0,
+      "obs_energy": 49.3813082145857,
+      "residual_energy": 0.0859141553614286,
+      "residual_norm_l2": 0.0008699056228734361,
+      "relative_l2": 0.041711044649431546
+    },
+    {
+      "shot": 5,
+      "source_x_m": 760.0,
+      "obs_energy": 49.8488042157255,
+      "residual_energy": 0.09293425338112922,
+      "residual_norm_l2": 0.0009321613110210958,
+      "relative_l2": 0.043177802422566525
+    },
+    {
+      "shot": 6,
+      "source_x_m": 910.0,
+      "obs_energy": 53.16088544089658,
+      "residual_energy": 0.09066653138469845,
+      "residual_norm_l2": 0.0008527560313635112,
+      "relative_l2": 0.041297845739542184
+    }
+  ],
+  "observation_meta": {
+    "fdom_Hz": 30.0,
+    "duration_s": 0.8,
+    "obs_sha256": "959b74aeb561e53d761a285e8d75aea6463b682adfbaae33cf75c33e37bd4748"
+  },
+  "forward": 1,
+  "complete": true
+}

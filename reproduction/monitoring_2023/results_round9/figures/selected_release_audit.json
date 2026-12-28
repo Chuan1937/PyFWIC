@@ -1,0 +1,63 @@
+{
+  "columns": [
+    50
+  ],
+  "panels": {
+    "4a": {
+      "min": 0.07036533228834688,
+      "max": 0.33713507913885765,
+      "limits": [
+        0.1,
+        0.3
+      ],
+      "clipped_fraction": 0.4417
+    },
+    "4b": {
+      "min": 0.00027583195443931115,
+      "max": 0.10640325312664277,
+      "limits": [
+        0.05,
+        0.15
+      ],
+      "clipped_fraction": 0.2483
+    },
+    "4c": {
+      "min": 0.05608674337651827,
+      "max": 0.8024546299864896,
+      "limits": [
+        0.2,
+        0.8
+      ],
+      "clipped_fraction": 0.2274
+    },
+    "4d": {
+      "min": 2.0531652737594865,
+      "max": 3.5621854455845994,
+      "limits": [
+        1.92,
+        3.11
+      ],
+      "clipped_fraction": 0.3475
+    },
+    "4e": {
+      "min": 1.149633768356597,
+      "max": 2.0922235747002746,
+      "limits": [
+        1.17,
+        1.75
+      ],
+      "clipped_fraction": 0.3591
+    },
+    "4f": {
+      "min": 1.8625069069876066,
+      "max": 2.4820782011999114,
+      "limits": [
+        2.03,
+        2.51
+      ],
+      "clipped_fraction": 0.37
+    }
+  },
+  "vp_mu_coeff_plot": 1.3333333333333333,
+  "plot_source": "truth/initial/final converted with recorded plot vp_mu_coeff"
+}

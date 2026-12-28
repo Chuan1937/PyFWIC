@@ -1,0 +1,58 @@
+{
+  "label": "p5_V1_original",
+  "commit": "ef22a2a0f78ae51ac07d89001706fd8007e822f5",
+  "config_hash": null,
+  "device": {
+    "arg": "1:0",
+    "name": "AMD EPYC 7513 32-Core Processor                ",
+    "platform": "Intel(R) OpenCL",
+    "driver": "2026.20.3.0.19_160000.xmain-hotfix",
+    "memory_bytes": 810665988096
+  },
+  "bands": [
+    {
+      "band": 1,
+      "cutoff_Hz": 10.0,
+      "band_seconds": 91.02540242671967,
+      "stages": [
+        {
+          "band": 1,
+          "cutoff_Hz": 10.0,
+          "fdom_Hz": 30.0,
+          "duration_s": 0.8,
+          "stage": 1,
+          "active": "phi,cc,sw",
+          "maxiter": 10,
+          "iterations_nit": 0,
+          "evaluations_nfev": 11,
+          "evaluations_logged": 11,
+          "diagnostic_evaluations": 0,
+          "total_evaluations_actual": 11,
+          "status": 99,
+          "stop_reason": "abnormal_or_failed",
+          "message": "FloatingPointError: non-finite original FWI objective; unbounded step diverged",
+          "objective_initial": 0.15643620491027832,
+          "objective_final": NaN,
+          "data_final": NaN,
+          "penalty_final": 0.0,
+          "unified_objective_end": null,
+          "unified_data_end": null,
+          "unified_penalty_end": null,
+          "original_fwi_rms_hist": null,
+          "seconds": 91.02539778780192,
+          "update_l2": 0.0,
+          "error": "Traceback (most recent call last):\n  File \"/polaris/home/hexc/code/PyFWIC/reproduction/monitoring_2023/checks/round5_v1_run.py\", line 269, in main\n    raise FloatingPointError(\"non-finite original FWI objective; unbounded step diverged\")\nFloatingPointError: non-finite original FWI objective; unbounded step diverged\n"
+        }
+      ]
+    }
+  ],
+  "source_audits": [],
+  "total_iterations": 0,
+  "total_evaluations_nfev": 11,
+  "total_evaluations_logged": 11,
+  "total_diagnostic_evaluations": 0,
+  "total_evaluations_actual": 11,
+  "total_stage_seconds": 91.02539778780192,
+  "elapsed_s": 91.4580466337502,
+  "failed": true
+}

@@ -1,0 +1,64 @@
+{
+  "columns": [
+    50
+  ],
+  "panels": {
+    "4a": {
+      "min": 0.1275999259788103,
+      "max": 0.4049323078474777,
+      "limits": [
+        0.1,
+        0.3
+      ],
+      "clipped_fraction": 0.4094
+    },
+    "4b": {
+      "min": 0.04321933480850434,
+      "max": 0.05454474684925449,
+      "limits": [
+        0.05,
+        0.15
+      ],
+      "clipped_fraction": 0.6017
+    },
+    "4c": {
+      "min": 0.18903490302814363,
+      "max": 0.254246425008527,
+      "limits": [
+        0.2,
+        0.8
+      ],
+      "clipped_fraction": 0.4097
+    },
+    "4d": {
+      "min": 1.8488285938558122,
+      "max": 2.966881355646245,
+      "limits": [
+        1.92,
+        3.11
+      ],
+      "clipped_fraction": 0.0008
+    },
+    "4e": {
+      "min": 1.030769792246324,
+      "max": 1.7657278804372531,
+      "limits": [
+        1.17,
+        1.75
+      ],
+      "clipped_fraction": 0.0129
+    },
+    "4f": {
+      "min": 1.68818488237085,
+      "max": 2.343996767787085,
+      "limits": [
+        2.03,
+        2.51
+      ],
+      "clipped_fraction": 0.9969
+    }
+  },
+  "label": "p5_single_f020",
+  "section": "single_freq",
+  "display_name": "single band 10 Hz, 10 L-BFGS-B iters, Ricker fdom=20 Hz (t=0.8 s)"
+}

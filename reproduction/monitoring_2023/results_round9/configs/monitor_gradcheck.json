@@ -1,0 +1,104 @@
+{
+  "checks": [
+    {
+      "group": "phi",
+      "h": 0.01,
+      "adjoint": 1.5062911938132965e-05,
+      "fd": 1.5003272400577333e-05,
+      "relative": 0.003959363089991207,
+      "sign_agree": true
+    },
+    {
+      "group": "phi",
+      "h": 0.003,
+      "adjoint": 1.5062911938132965e-05,
+      "fd": 1.472538089265322e-05,
+      "relative": 0.022408087285251788,
+      "sign_agree": true
+    },
+    {
+      "group": "phi",
+      "h": 0.001,
+      "adjoint": 1.5062911938132965e-05,
+      "fd": 1.5561399118076136e-05,
+      "relative": 0.03203357077090374,
+      "sign_agree": true
+    },
+    {
+      "group": "cc",
+      "h": 0.01,
+      "adjoint": -2.6726882756794125e-06,
+      "fd": -2.6674502307498515e-06,
+      "relative": 0.001959841324267203,
+      "sign_agree": true
+    },
+    {
+      "group": "cc",
+      "h": 0.003,
+      "adjoint": -2.6726882756794125e-06,
+      "fd": -2.7550400826433417e-06,
+      "relative": 0.029891328072772047,
+      "sign_agree": true
+    },
+    {
+      "group": "cc",
+      "h": 0.001,
+      "adjoint": -2.6726882756794125e-06,
+      "fd": -3.453304141774749e-06,
+      "relative": 0.22604897629843757,
+      "sign_agree": true
+    },
+    {
+      "group": "sw_baseline",
+      "h": 0.01,
+      "adjoint": 2.0965308829367166e-05,
+      "fd": 2.1032875498639553e-05,
+      "relative": 0.003212431380424268,
+      "sign_agree": true
+    },
+    {
+      "group": "sw_baseline",
+      "h": 0.003,
+      "adjoint": 2.0965308829367166e-05,
+      "fd": 2.1382167567779442e-05,
+      "relative": 0.01949562583357712,
+      "sign_agree": true
+    },
+    {
+      "group": "sw_baseline",
+      "h": 0.001,
+      "adjoint": 2.0965308829367166e-05,
+      "fd": 2.1603819053139794e-05,
+      "relative": 0.029555432870552123,
+      "sign_agree": true
+    },
+    {
+      "group": "delta",
+      "h": 0.01,
+      "adjoint": -0.00012030366938477026,
+      "fd": -0.00012235232400709117,
+      "relative": 0.016743896276152304,
+      "sign_agree": true
+    },
+    {
+      "group": "delta",
+      "h": 0.003,
+      "adjoint": -0.00012030366938477026,
+      "fd": -0.00011894382917429965,
+      "relative": 0.011303397622240457,
+      "sign_agree": true
+    },
+    {
+      "group": "delta",
+      "h": 0.001,
+      "adjoint": -0.00012030366938477026,
+      "fd": -0.00010409321177934361,
+      "relative": 0.13474616101342957,
+      "sign_agree": true
+    }
+  ],
+  "all_sign_agree": true,
+  "max_relative": 0.22604897629843757,
+  "objective": 0.009258887251946476,
+  "note": "shared-background raw two-vintage + dd weight 0.1 objective; blocks phi, cc, sw_baseline, delta; larger steps avoid float32 noise"
+}

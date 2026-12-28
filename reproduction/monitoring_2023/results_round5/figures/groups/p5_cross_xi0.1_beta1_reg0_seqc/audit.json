@@ -1,0 +1,64 @@
+{
+  "columns": [
+    50
+  ],
+  "panels": {
+    "4a": {
+      "min": 0.10125531885652571,
+      "max": 0.5768020700150779,
+      "limits": [
+        0.1,
+        0.3
+      ],
+      "clipped_fraction": 0.5062
+    },
+    "4b": {
+      "min": 0.04118277804296775,
+      "max": 0.06008139511453317,
+      "limits": [
+        0.05,
+        0.15
+      ],
+      "clipped_fraction": 0.4946
+    },
+    "4c": {
+      "min": 0.12509606385401978,
+      "max": 0.29462445868574333,
+      "limits": [
+        0.2,
+        0.8
+      ],
+      "clipped_fraction": 0.5068
+    },
+    "4d": {
+      "min": 1.539140099079871,
+      "max": 3.227574894907452,
+      "limits": [
+        1.92,
+        3.11
+      ],
+      "clipped_fraction": 0.0094
+    },
+    "4e": {
+      "min": 0.8568009949966885,
+      "max": 1.9308117519743093,
+      "limits": [
+        1.17,
+        1.75
+      ],
+      "clipped_fraction": 0.0941
+    },
+    "4f": {
+      "min": 1.2433678439535052,
+      "max": 2.4083206701840623,
+      "limits": [
+        2.03,
+        2.51
+      ],
+      "clipped_fraction": 0.8388
+    }
+  },
+  "label": "p5_cross_xi0.1_beta1_reg0_seqc",
+  "section": "cross_validation",
+  "display_name": "source cross-validation xi0.1_beta1_reg0_seqc"
+}

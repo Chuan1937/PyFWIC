@@ -189,10 +189,13 @@ class WavePreparation:
 
         for name in ("MakeAllZero", "MakeGradZero", "update_velx", "update_velz",
                      "update_tauz", "update_tauxz", "update_vel", "update_tau",
-                     "Adj_update_tau", "Adj_update_v", "Grad"):
+                     "Adj_update_tau", "Adj_update_v", "Grad",
+                     "DampAtau", "Adj_update_v_x", "Adj_update_tau_x", "AddStressSrc",
+                     "Adj_injSrcLeft", "Adj_injSrcRight", "Adj_injSrcSurface", "GradAll"):
             setattr(self.prg, name, cl.Kernel(self.prg, name))
         if self.acq_type == 2:
             self.prg.injSrc = cl.Kernel(self.prg, "injSrc")
+            self.prg.injSrcOnly = cl.Kernel(self.prg, "injSrcOnly")
             self.prg.Adj_injSrc = cl.Kernel(self.prg, "Adj_injSrc")
 
         self.mf = cl.mem_flags
@@ -335,14 +338,24 @@ class WavePreparation:
 
         sdo = self.sdo
 
-        factor_rho = denom2factor(g_rho_precond)
-        grho = g_rho[self.npml:self.tnz - self.npml, self.npml:self.tnx - self.npml] * factor_rho
-
-        factor_mu = denom2factor(g_mu_precond)
-        gmu = g_mu[self.npml:self.tnz - self.npml, self.npml:self.tnx - self.npml] * factor_mu
-
-        factor_lam = denom2factor(g_lam_precond)
-        glam = g_lam[self.npml:self.tnz - self.npml, self.npml:self.tnx - self.npml] * factor_lam
+        if self.energy_balancing:
+            factor_rho = denom2factor(g_rho_precond)
+            factor_mu = denom2factor(g_mu_precond)
+            factor_lam = denom2factor(g_lam_precond)
+        else:
+            factor_rho = factor_mu = factor_lam = np.ones((self.nz, self.nx), np.float32)
+        def fold_halo(g):
+            if g.shape[:2] != (self.tnz, self.tnx):
+                return g
+            iz = np.clip(np.arange(self.tnz, dtype=np.int32) - self.npml, 0, self.nz - 1)
+            ix = np.clip(np.arange(self.tnx, dtype=np.int32) - self.npml, 0, self.nx - 1)
+            flat = (iz[:, None] * self.nx + ix[None, :]).ravel()
+            vals = g.astype(np.float64).ravel()
+            out = np.bincount(flat, weights=vals, minlength=self.nz * self.nx).reshape(self.nz, self.nx)
+            return out.astype(np.float32)
+        grho = fold_halo(g_rho) * factor_rho
+        gmu = fold_halo(g_mu) * factor_mu
+        glam = fold_halo(g_lam) * factor_lam
 
         return glam, gmu, grho
 
@@ -660,12 +673,33 @@ class WavePropagator(WavePreparation):
             self.lam_b, self.mu_b, self.rho_b,
             self.Gmu_b, self.g_mu_precond_b, self.Glam_b, self.g_lam_precond_b,
             self.Grho_b, self.g_rho_precond_b)
+        self.prg.DampAtau.set_args(
+            self.ataux_b, self.atauz_b, self.atauxz_b,
+            self.vdx_pml_b, self.vdz_pml_b)
+        self.prg.Adj_update_v_x.set_args(
+            self.avx_b, self.avz_b, self.ataux_b, self.atauz_b, self.atauxz_b,
+            self.lam_b, self.mu_b, self.vdx_pml_b, self.vdz_pml_b)
+        self.prg.Adj_update_tau_x.set_args(
+            self.avx_b, self.avz_b, self.ataux_b, self.atauz_b, self.atauxz_b,
+            self.rho_b)
         self.adjoint_size = ((self.n_surface_rec, int(self.ns)) if self.acq_type == 1
                              else (self.tnz, self.tnx, int(self.ns)))
         self.prg.Adj_injSrc.set_args(
             self.avx_b, self.avz_b, self.ataux_b, self.atauz_b, self.atauxz_b,
             self.res_vx_b, self.res_vz_b, self.res_taux_b, self.res_tauz_b,
             self.res_tauxz_b, self.dxr, np.int32(0))
+        for nm in ("Adj_injSrcLeft", "Adj_injSrcRight", "Adj_injSrcSurface"):
+            getattr(self.prg, nm).set_args(
+                self.avx_b, self.avz_b, self.ataux_b, self.atauz_b, self.atauxz_b,
+                self.res_vx_b, self.res_vz_b, self.res_taux_b, self.res_tauz_b,
+                self.res_tauxz_b, self.dxr, np.int32(0))
+
+        self.prg.GradAll.set_args(
+            self.vx_b, self.vz_b, self.taux_b, self.tauz_b, self.tauxz_b,
+            self.avx_b, self.avz_b, self.ataux_b, self.atauz_b, self.atauxz_b,
+            self.lam_b, self.mu_b, self.rho_b,
+            self.Gmu_b, self.g_mu_precond_b, self.Glam_b, self.g_lam_precond_b,
+            self.Grho_b, self.g_rho_precond_b)
 
     def __bind_source(self):
         self.prg.injSrc.set_args(
@@ -676,6 +710,12 @@ class WavePropagator(WavePreparation):
             self.srcx_b, self.srcz_b,
             np.float32(0), np.float32(0), np.float32(0), np.float32(0),
             np.int32(0))
+        if self.acq_type == 2:
+            self.prg.injSrcOnly.set_args(
+                self.vx_b, self.vz_b,
+                self.taux_b, self.tauz_b, self.tauxz_b,
+                self.srcx_b, self.srcz_b,
+                np.float32(0), np.float32(0), np.float32(0), np.float32(0))
 
     def forward_propagator(self, model):
         """ This function is in charge of forward modelling for acoustic case
@@ -703,6 +743,17 @@ class WavePropagator(WavePreparation):
     
     def __injSrc(self, t):
         src_kv_x, src_kv_z, src_kt_x, src_kt_z, src_kt_xz = np.float32(self.src(t))
+        if self.acq_type == 2:
+            # Deterministic ordering: inject the source first, then record the
+            # receivers with zero-amplitude injection (avoids the co-located
+            # source/receiver race present in the single-kernel form).
+            inj = self.prg.injSrcOnly
+            inj.set_arg(7, np.float32(src_kv_x))
+            inj.set_arg(8, np.float32(src_kv_z))
+            inj.set_arg(9, np.float32(src_kt_x))
+            inj.set_arg(10, np.float32(src_kt_z))
+            cl.enqueue_nd_range_kernel(self.queue, inj, (self.tnz, self.tnx, int(self.ns)), None)
+            src_kv_x = src_kv_z = src_kt_x = src_kt_z = np.float32(0)
         kernel = self.prg.injSrc
         kernel.set_arg(13, np.float32(src_kv_x))
         kernel.set_arg(14, np.float32(src_kv_z))
@@ -714,6 +765,19 @@ class WavePropagator(WavePreparation):
                 else (self.tnz, self.tnx, int(self.ns)))
         cl.enqueue_nd_range_kernel(self.queue, kernel, size, None)
         
+    def __subSrc(self, t):
+        """Subtract the forward source injection while unwinding between checkpoints."""
+        src_kv_x, src_kv_z, src_kt_x, src_kt_z, _ = np.float32(self.src(t))
+        kernel = self.prg.injSrc
+        kernel.set_arg(13, np.float32(-src_kv_x))
+        kernel.set_arg(14, np.float32(-src_kv_z))
+        kernel.set_arg(15, np.float32(-src_kt_x))
+        kernel.set_arg(16, np.float32(-src_kt_z))
+        kernel.set_arg(17, np.int32(t))
+        size = ((self.n_surface_rec + 1, int(self.ns)) if self.acq_type == 1
+                else (self.tnz, self.tnx, int(self.ns)))
+        cl.enqueue_nd_range_kernel(self.queue, kernel, size, None)
+
     def __update_fwd(self, coeff):
         self.__enqueue(self.prg.update_vel)
         self.__enqueue(self.prg.update_tau)
@@ -770,7 +834,65 @@ class WavePropagator(WavePreparation):
             data = np.ascontiguousarray(res[key], dtype=np.float32)
             cl.enqueue_copy(self.queue, buffer, data)
 
+    def __addStressSrc(self, ts):
+        src_kv_x, src_kv_z, src_kt_x, src_kt_z, _ = np.float32(self.src(int(ts)))
+        self.prg.AddStressSrc.set_args(
+            self.taux_b, self.tauz_b, self.srcx_b, self.srcz_b,
+            np.float32(src_kt_x), np.float32(src_kt_z))
+        cl.enqueue_nd_range_kernel(self.queue, self.prg.AddStressSrc,
+                                   (self.tnz, self.tnx, int(self.ns)), None)
+
     def __kernel_gradient(self, res, coeff=-1):
+        if self.nchp == self.nt and self.chp[0] == 0 and self.chp[-1] == self.nt - 1:
+            self.__kernel_gradient_exact(res)
+        else:
+            self.__kernel_gradient_legacy(res, coeff)
+
+    def __kernel_gradient_exact(self, res):
+        self.__upload_residual(res)
+        block = int(self.ns) * self.checkpoint_bytes
+        make_wave = (self.tnz, self.tnx, int(self.ns))
+        for t in range(self.nt - 1, -1, -1):
+            off_t = t * block
+            for key, buffer in (("vx", self.vx_b), ("vz", self.vz_b)):
+                cl.enqueue_copy(self.queue, buffer, self.W_b[key],
+                                src_offset=off_t, byte_count=block)
+            if t > 0:
+                off_prev = (t - 1) * block
+                for key, buffer in (("taux", self.taux_b), ("tauz", self.tauz_b),
+                                    ("tauxz", self.tauxz_b)):
+                    cl.enqueue_copy(self.queue, buffer, self.W_b[key],
+                                    src_offset=off_prev, byte_count=block)
+            else:
+                self.prg.MakeAllZero(self.queue, make_wave, None,
+                                     self.vx_b, self.vz_b,
+                                     self.taux_b, self.tauz_b, self.tauxz_b)
+                for key, buffer in (("vx", self.vx_b), ("vz", self.vz_b)):
+                    cl.enqueue_copy(self.queue, buffer, self.W_b[key],
+                                    src_offset=off_t, byte_count=block)
+            if t % self.dt_scale == 0:
+                self.__addStressSrc(t // self.dt_scale)
+            self.__enqueue(self.prg.DampAtau)
+            self.__enqueue(self.prg.Adj_update_v_x)
+            cl.enqueue_nd_range_kernel(self.queue, self.prg.GradAll,
+                                       (self.tnx, self.tnz), None)
+            self.__enqueue(self.prg.Adj_update_tau_x)
+            if t % self.dt_scale == 0:
+                ts = int(t // self.dt_scale)
+                if self.acq_type == 2:
+                    ns = int(self.ns)
+                    for nm, nrec in (("Adj_injSrcLeft", int(self.n_well_rec)),
+                                     ("Adj_injSrcRight", int(self.n_well_rec)),
+                                     ("Adj_injSrcSurface", int(self.n_surface_rec))):
+                        kernel = getattr(self.prg, nm)
+                        kernel.set_arg(11, np.int32(ts))
+                        cl.enqueue_nd_range_kernel(self.queue, kernel, (nrec, ns), None)
+                else:
+                    self.prg.Adj_injSrc.set_arg(11, np.int32(ts))
+                    cl.enqueue_nd_range_kernel(self.queue, self.prg.Adj_injSrc,
+                                               self.adjoint_size, None)
+
+    def __kernel_gradient_legacy(self, res, coeff=-1):
         chpc = self.nchp - 1
 
         coeff = np.int32(coeff)
@@ -796,6 +918,8 @@ class WavePropagator(WavePreparation):
                 """ Backward propagation  """
                 self.__enqueue(self.prg.update_tau)
                 self.__enqueue(self.prg.update_vel)
+                if t % self.dt_scale == 0:
+                    self.__subSrc(np.int32(t // self.dt_scale))
 
             """ Adjoint modeling """
             if t % self.dt_scale == 0:

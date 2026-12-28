@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/polaris/home/hexc/code/PyFWIC/reproduction/monitoring_2023/checks/round5_v1_run.py", line 269, in main
+    raise FloatingPointError("non-finite original FWI objective; unbounded step diverged")
+FloatingPointError: non-finite original FWI objective; unbounded step diverged

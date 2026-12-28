@@ -1,0 +1,103 @@
+label,display_name,section,figure,panel,param,actual_min,actual_max,limit_lo,limit_hi,clipped_fraction
+p4_baseline_A,"A/10 formal baseline (uniform M0, continuous joint)",formal,Fig04,4a,phi,0.10064505843729013,0.6190045099149465,0.1,0.3,0.5032
+p4_baseline_A,"A/10 formal baseline (uniform M0, continuous joint)",formal,Fig04,4b,cc,0.039724102015353896,0.05741336442444646,0.05,0.15,0.505
+p4_baseline_A,"A/10 formal baseline (uniform M0, continuous joint)",formal,Fig04,4c,sw,0.10072662533100572,0.29111792248938617,0.2,0.8,0.5038
+p4_baseline_A,"A/10 formal baseline (uniform M0, continuous joint)",formal,Fig04,4d,vp,1.4742550854492131,3.2349343684821914,1.92,3.11,0.0151
+p4_baseline_A,"A/10 formal baseline (uniform M0, continuous joint)",formal,Fig04,4e,vs,0.8253562710493225,1.9354338387735752,1.17,1.75,0.1399
+p4_baseline_A,"A/10 formal baseline (uniform M0, continuous joint)",formal,Fig04,4f,rho,1.1268840644691427,2.409861859065447,2.03,2.51,0.8653
+p4_S1,"S1: phi -> phi,C -> phi,C,Sw (3,3,4)",staged,Fig04,4a,phi,0.1245698313628769,0.5131445553304982,0.1,0.3,0.512
+p4_S1,"S1: phi -> phi,C -> phi,C,Sw (3,3,4)",staged,Fig04,4b,cc,0.043161922804598796,0.05585324422261669,0.05,0.15,0.5023
+p4_S1,"S1: phi -> phi,C -> phi,C,Sw (3,3,4)",staged,Fig04,4c,sw,0.17420270317794923,0.22665327199866725,0.2,0.8,0.4923
+p4_S1,"S1: phi -> phi,C -> phi,C,Sw (3,3,4)",staged,Fig04,4d,vp,1.6513285074892718,2.992725970010167,1.92,3.11,0.0083
+p4_S1,"S1: phi -> phi,C -> phi,C,Sw (3,3,4)",staged,Fig04,4e,vs,0.9105459213803436,1.7783611579381025,1.17,1.75,0.1079
+p4_S1,"S1: phi -> phi,C -> phi,C,Sw (3,3,4)",staged,Fig04,4f,rho,1.4196001695539564,2.351813231455771,2.03,2.51,0.9114
+p4_S2,"S2: Sw -> phi,Sw -> phi,C,Sw (3,3,4)",staged,Fig04,4a,phi,0.15037435810415126,0.48042860821112227,0.1,0.3,0.5075
+p4_S2,"S2: Sw -> phi,Sw -> phi,C,Sw (3,3,4)",staged,Fig04,4b,cc,0.042357257871448735,0.053263746949195674,0.05,0.15,0.5043
+p4_S2,"S2: Sw -> phi,Sw -> phi,C,Sw (3,3,4)",staged,Fig04,4c,sw,0.014465932326584179,0.4689633444712612,0.2,0.8,0.4983
+p4_S2,"S2: Sw -> phi,Sw -> phi,C,Sw (3,3,4)",staged,Fig04,4d,vp,1.6049148694475583,2.837817853847737,1.92,3.11,0.0058
+p4_S2,"S2: Sw -> phi,Sw -> phi,C,Sw (3,3,4)",staged,Fig04,4e,vs,0.9683816745147978,1.6383431390252907,1.17,1.75,0.0781
+p4_S2,"S2: Sw -> phi,Sw -> phi,C,Sw (3,3,4)",staged,Fig04,4f,rho,1.428623294949436,2.3030579407306186,2.03,2.51,0.9361
+p4_S3,"S3: phi,C -> Sw -> phi,C,Sw (3,3,4)",staged,Fig04,4a,phi,0.15223643892673416,0.43124075662813455,0.1,0.3,0.4886
+p4_S3,"S3: phi,C -> Sw -> phi,C,Sw (3,3,4)",staged,Fig04,4b,cc,0.0450877729198328,0.05451429670144498,0.05,0.15,0.5099
+p4_S3,"S3: phi,C -> Sw -> phi,C,Sw (3,3,4)",staged,Fig04,4c,sw,0.029085233929576494,0.5346396185549651,0.2,0.8,0.5222
+p4_S3,"S3: phi,C -> Sw -> phi,C,Sw (3,3,4)",staged,Fig04,4d,vp,1.7098231129724821,2.8364941883298296,1.92,3.11,0.0043
+p4_S3,"S3: phi,C -> Sw -> phi,C,Sw (3,3,4)",staged,Fig04,4e,vs,1.017289155921783,1.6304755257206518,1.17,1.75,0.0706
+p4_S3,"S3: phi,C -> Sw -> phi,C,Sw (3,3,4)",staged,Fig04,4f,rho,1.566155596270027,2.3015985418019604,2.03,2.51,0.9513
+p4_S4,"S4: phi -> C -> Sw (3,3,4)",staged,Fig04,4a,phi,0.19680552347857175,0.411912353939878,0.1,0.3,0.4736
+p4_S4,"S4: phi -> C -> Sw (3,3,4)",staged,Fig04,4b,cc,0.0,0.3448556740454731,0.05,0.15,0.5112
+p4_S4,"S4: phi -> C -> Sw (3,3,4)",staged,Fig04,4c,sw,0.0,0.5681194352391415,0.2,0.8,0.4863
+p4_S4,"S4: phi -> C -> Sw (3,3,4)",staged,Fig04,4d,vp,1.659918070882343,2.469398348974415,1.92,3.11,0.0047
+p4_S4,"S4: phi -> C -> Sw (3,3,4)",staged,Fig04,4e,vs,0.9643671103797966,1.4527566904376719,1.17,1.75,0.1162
+p4_S4,"S4: phi -> C -> Sw (3,3,4)",staged,Fig04,4f,rho,1.6954857205819625,2.1623429083594674,2.03,2.51,0.9758
+p4_S5,"S5 restart control: all three -> all -> all (3,3,4)",staged,Fig04,4a,phi,0.11172912937229716,0.4907855675545015,0.1,0.3,0.5211
+p4_S5,"S5 restart control: all three -> all -> all (3,3,4)",staged,Fig04,4b,cc,0.04431467810234239,0.05723883551663307,0.05,0.15,0.4864
+p4_S5,"S5 restart control: all three -> all -> all (3,3,4)",staged,Fig04,4c,sw,0.15430504979192197,0.27463912801335755,0.2,0.8,0.527
+p4_S5,"S5 restart control: all three -> all -> all (3,3,4)",staged,Fig04,4d,vp,1.6732159386771452,3.119241184677742,1.92,3.11,0.0067
+p4_S5,"S5 restart control: all three -> all -> all (3,3,4)",staged,Fig04,4e,vs,0.9359518690462046,1.858442395449019,1.17,1.75,0.1018
+p4_S5,"S5 restart control: all three -> all -> all (3,3,4)",staged,Fig04,4f,rho,1.464415469736849,2.383524988986825,2.03,2.51,0.9281
+p4_only_sw_uniform,"only Sw; phi,C fixed at uniform M0",only_sw,Fig04,4a,phi,0.3,0.3,0.1,0.3,0.0
+p4_only_sw_uniform,"only Sw; phi,C fixed at uniform M0",only_sw,Fig04,4b,cc,0.05,0.05,0.05,0.15,0.0
+p4_only_sw_uniform,"only Sw; phi,C fixed at uniform M0",only_sw,Fig04,4c,sw,0.0,1.0,0.2,0.8,0.5515
+p4_only_sw_uniform,"only Sw; phi,C fixed at uniform M0",only_sw,Fig04,4d,vp,1.9870502703947353,2.431471008331554,1.92,3.11,0.0
+p4_only_sw_uniform,"only Sw; phi,C fixed at uniform M0",only_sw,Fig04,4e,vs,1.1401324817197032,1.2191969920684178,1.17,1.75,0.0746
+p4_only_sw_uniform,"only Sw; phi,C fixed at uniform M0",only_sw,Fig04,4f,rho,1.8814999999999997,2.1515,2.03,2.51,0.9183
+p4_only_sw_truth,"only Sw; phi,C fixed at truth (diagnostic)",only_sw,Fig04,4a,phi,0.1,0.3,0.1,0.3,0.0
+p4_only_sw_truth,"only Sw; phi,C fixed at truth (diagnostic)",only_sw,Fig04,4b,cc,0.05,0.15,0.05,0.15,0.0
+p4_only_sw_truth,"only Sw; phi,C fixed at truth (diagnostic)",only_sw,Fig04,4c,sw,0.0,0.6878252583851346,0.2,0.8,0.2692
+p4_only_sw_truth,"only Sw; phi,C fixed at truth (diagnostic)",only_sw,Fig04,4d,vp,1.9870502703947353,3.2702917996237937,1.92,3.11,0.166
+p4_only_sw_truth,"only Sw; phi,C fixed at truth (diagnostic)",only_sw,Fig04,4e,vs,1.1747906026166257,1.792793057621282,1.17,1.75,0.35
+p4_only_sw_truth,"only Sw; phi,C fixed at truth (diagnostic)",only_sw,Fig04,4f,rho,1.8814999999999997,2.4397340413318096,2.03,2.51,0.37
+p4_alpha_010,alpha=0.10 initial (diagnostic),alpha,Fig04,4a,phi,0.0674970119617418,0.5788261246589612,0.1,0.3,0.2757
+p4_alpha_010,alpha=0.10 initial (diagnostic),alpha,Fig04,4b,cc,0.040243537063191684,0.0665555079351279,0.05,0.15,0.2095
+p4_alpha_010,alpha=0.10 initial (diagnostic),alpha,Fig04,4c,sw,0.1655178556578876,0.28491143297264726,0.2,0.8,0.1721
+p4_alpha_010,alpha=0.10 initial (diagnostic),alpha,Fig04,4d,vp,1.558925168745996,3.6725433393750477,1.92,3.11,0.0109
+p4_alpha_010,alpha=0.10 initial (diagnostic),alpha,Fig04,4e,vs,0.8391727098868722,2.2153697827389496,1.17,1.75,0.1085
+p4_alpha_010,alpha=0.10 initial (diagnostic),alpha,Fig04,4f,rho,1.2638742331377173,2.4896222081292065,2.03,2.51,0.8196
+p4_alpha_025,alpha=0.25 initial (diagnostic),alpha,Fig04,4a,phi,0.06,0.5180391231912956,0.1,0.3,0.2254
+p4_alpha_025,alpha=0.25 initial (diagnostic),alpha,Fig04,4b,cc,0.040561634269828395,0.08058896215868983,0.05,0.15,0.2102
+p4_alpha_025,alpha=0.25 initial (diagnostic),alpha,Fig04,4c,sw,0.16208787222164284,0.37963339253762063,0.2,0.8,0.163
+p4_alpha_025,alpha=0.25 initial (diagnostic),alpha,Fig04,4d,vp,1.6868032933763681,3.8050305693553192,1.92,3.11,0.0101
+p4_alpha_025,alpha=0.25 initial (diagnostic),alpha,Fig04,4e,vs,0.8695823992522933,2.2721763685463925,1.17,1.75,0.0846
+p4_alpha_025,alpha=0.25 initial (diagnostic),alpha,Fig04,4f,rho,1.460325139672756,2.510476997127379,2.03,2.51,0.4918
+p4_alpha_050,alpha=0.50 initial (diagnostic),alpha,Fig04,4a,phi,0.06,0.40212410280624217,0.1,0.3,0.2094
+p4_alpha_050,alpha=0.50 initial (diagnostic),alpha,Fig04,4b,cc,0.04398450122768088,0.10472966624892835,0.05,0.15,0.2322
+p4_alpha_050,alpha=0.50 initial (diagnostic),alpha,Fig04,4c,sw,0.1812887850583601,0.5161817527927091,0.2,0.8,0.1631
+p4_alpha_050,alpha=0.50 initial (diagnostic),alpha,Fig04,4d,vp,1.9509502423035305,3.805118015986783,1.92,3.11,0.0627
+p4_alpha_050,alpha=0.50 initial (diagnostic),alpha,Fig04,4e,vs,0.9645690332419027,2.2190712546069635,1.17,1.75,0.0701
+p4_alpha_050,alpha=0.50 initial (diagnostic),alpha,Fig04,4f,rho,1.7926247552210683,2.5154860699061445,2.03,2.51,0.3844
+p4_alpha_075,alpha=0.75 initial (diagnostic),alpha,Fig04,4a,phi,0.060748836188195696,0.31635653793641927,0.1,0.3,0.2279
+p4_alpha_075,alpha=0.75 initial (diagnostic),alpha,Fig04,4b,cc,0.04779032793627669,0.12627892456783452,0.05,0.15,0.2345
+p4_alpha_075,alpha=0.75 initial (diagnostic),alpha,Fig04,4c,sw,0.18640128233848313,0.6617003316396244,0.2,0.8,0.1533
+p4_alpha_075,alpha=0.75 initial (diagnostic),alpha,Fig04,4d,vp,2.057727168074033,3.7924420994215002,1.92,3.11,0.1734
+p4_alpha_075,alpha=0.75 initial (diagnostic),alpha,Fig04,4e,vs,1.1706848037817987,2.1623298076179767,1.17,1.75,0.1199
+p4_alpha_075,alpha=0.75 initial (diagnostic),alpha,Fig04,4f,rho,1.8959869958575954,2.519193385665192,2.03,2.51,0.3702
+p4_bg_050,"BG alpha=0.5 (phi,C improved; Sw=0.2) diagnostic",bg,Fig04,4a,phi,0.06,0.4387487408553178,0.1,0.3,0.19
+p4_bg_050,"BG alpha=0.5 (phi,C improved; Sw=0.2) diagnostic",bg,Fig04,4b,cc,0.041470622709400766,0.10439159791167817,0.05,0.15,0.2318
+p4_bg_050,"BG alpha=0.5 (phi,C improved; Sw=0.2) diagnostic",bg,Fig04,4c,sw,0.14449203620716364,0.274603107533545,0.2,0.8,0.4402
+p4_bg_050,"BG alpha=0.5 (phi,C improved; Sw=0.2) diagnostic",bg,Fig04,4d,vp,1.7171580941083597,3.692222765875906,1.92,3.11,0.0236
+p4_bg_050,"BG alpha=0.5 (phi,C improved; Sw=0.2) diagnostic",bg,Fig04,4e,vs,0.9547835998856654,2.2306992957526357,1.17,1.75,0.0522
+p4_bg_050,"BG alpha=0.5 (phi,C improved; Sw=0.2) diagnostic",bg,Fig04,4f,rho,1.5850867740058983,2.499947006192799,2.03,2.51,0.4376
+p4_bg_100,"BG alpha=1.0 (phi,C truth; Sw=0.2) diagnostic",bg,Fig04,4a,phi,0.06,0.32106780646989397,0.1,0.3,0.4366
+p4_bg_100,"BG alpha=1.0 (phi,C truth; Sw=0.2) diagnostic",bg,Fig04,4b,cc,0.04723902342914171,0.15046467643173217,0.05,0.15,0.3133
+p4_bg_100,"BG alpha=1.0 (phi,C truth; Sw=0.2) diagnostic",bg,Fig04,4c,sw,0.18215479530004566,0.21936304725239406,0.2,0.8,0.2464
+p4_bg_100,"BG alpha=1.0 (phi,C truth; Sw=0.2) diagnostic",bg,Fig04,4d,vp,2.0451879245324345,3.5895990971242817,1.92,3.11,0.2445
+p4_bg_100,"BG alpha=1.0 (phi,C truth; Sw=0.2) diagnostic",bg,Fig04,4e,vs,1.1629298523970335,2.1414416981721653,1.17,1.75,0.3352
+p4_bg_100,"BG alpha=1.0 (phi,C truth; Sw=0.2) diagnostic",bg,Fig04,4f,rho,1.8850579205891949,2.4940837280053176,2.03,2.51,0.37
+p4_precond_illum,precond: source illumination 1/sqrt(I+eps),precond,Fig04,4a,phi,0.05999999999999999,0.65,0.1,0.3,0.5193
+p4_precond_illum,precond: source illumination 1/sqrt(I+eps),precond,Fig04,4b,cc,0.0,0.08289067296791007,0.05,0.15,0.5088
+p4_precond_illum,precond: source illumination 1/sqrt(I+eps),precond,Fig04,4c,sw,0.0,0.7313872440666235,0.2,0.8,0.4826
+p4_precond_illum,precond: source illumination 1/sqrt(I+eps),precond,Fig04,4d,vp,1.3596129738526292,4.013123508239445,1.92,3.11,0.0765
+p4_precond_illum,precond: source illumination 1/sqrt(I+eps),precond,Fig04,4e,vs,0.7379782956883089,2.424078027232545,1.17,1.75,0.2784
+p4_precond_illum,precond: source illumination 1/sqrt(I+eps),precond,Fig04,4f,rho,0.9901543792829801,2.5255925670919814,2.03,2.51,0.7711
+p4_precond_paramscale,precond: parameter range scale normalization,precond,Fig04,4a,phi,0.11197069012649094,0.610070255327443,0.1,0.3,0.5091
+p4_precond_paramscale,precond: parameter range scale normalization,precond,Fig04,4b,cc,0.04315644224330948,0.05534861226187593,0.05,0.15,0.5023
+p4_precond_paramscale,precond: parameter range scale normalization,precond,Fig04,4c,sw,0.0,0.3638507049118701,0.2,0.8,0.5025
+p4_precond_paramscale,precond: parameter range scale normalization,precond,Fig04,4d,vp,1.4145424657857792,3.1379474202072193,1.92,3.11,0.0155
+p4_precond_paramscale,precond: parameter range scale normalization,precond,Fig04,4e,vs,0.8555708848529247,1.852794774921759,1.17,1.75,0.1229
+p4_precond_paramscale,precond: parameter range scale normalization,precond,Fig04,4f,rho,1.0921626418902952,2.3873480529475875,2.03,2.51,0.8724
+p4_precond_hessian,precond: approximate pseudo-Hessian diagonal,precond,Fig04,4a,phi,0.05999999999999999,0.6500000000000001,0.1,0.3,0.5316
+p4_precond_hessian,precond: approximate pseudo-Hessian diagonal,precond,Fig04,4b,cc,0.009178160658354967,0.14602627240077315,0.05,0.15,0.5195
+p4_precond_hessian,precond: approximate pseudo-Hessian diagonal,precond,Fig04,4c,sw,0.0,0.655331239713435,0.2,0.8,0.4874
+p4_precond_hessian,precond: approximate pseudo-Hessian diagonal,precond,Fig04,4d,vp,1.386305132128372,3.9219400333661683,1.92,3.11,0.1541
+p4_precond_hessian,precond: approximate pseudo-Hessian diagonal,precond,Fig04,4e,vs,0.6850491921393913,2.4010900519334952,1.17,1.75,0.3096
+p4_precond_hessian,precond: approximate pseudo-Hessian diagonal,precond,Fig04,4f,rho,0.9914994571333211,2.5195595702115536,2.03,2.51,0.7368

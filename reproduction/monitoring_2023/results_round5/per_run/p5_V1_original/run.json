@@ -1,0 +1,118 @@
+{
+  "commit": "ef22a2a0f78ae51ac07d89001706fd8007e822f5",
+  "import_paths": {
+    "PyFWI": "/polaris/home/hexc/code/PyFWIC/runs/round5/hybrid_v1_src/PyFWI/__init__.py",
+    "fwi": "/polaris/home/hexc/code/PyFWIC/runs/round5/hybrid_v1_src/PyFWI/fwi.py",
+    "wave_propagation": "/polaris/home/hexc/code/PyFWIC/runs/round5/hybrid_v1_src/PyFWI/wave_propagation.py",
+    "rock_physics": "/polaris/home/hexc/code/PyFWIC/runs/round5/hybrid_v1_src/PyFWI/rock_physics.py"
+  },
+  "python_prefix": "/polaris/home/hexc/code/PyFWIC/runs/round5/archive_env",
+  "config": {
+    "mode": "V1_original_fwi_corrected_backend",
+    "label": "p5_V1_original",
+    "frequencies_Hz": [
+      10.0,
+      20.0,
+      25.0,
+      35.0,
+      40.0,
+      55.0
+    ],
+    "fdom_Hz": [
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0
+    ],
+    "duration_s": 0.8,
+    "iterations_per_band": 10,
+    "xi": null,
+    "beta": null,
+    "tikhonov_x": 0.0,
+    "vp_mu_coeff": 1.3333333333333333,
+    "fn": 1000.0,
+    "residual_norm_sd": 1.0,
+    "bounds": null,
+    "regularization": null,
+    "variable_transform": null,
+    "gradient_scaling": "raw PCS coordinates; grad_coeff=[1,1,1]",
+    "filter": "archived tools.cost_seismic dense double Butterworth order 3",
+    "stopping": "scipy fmin_l_bfgs_b maxiter=ITER/maxfun=15000/factr=1e7/pgtol=1e-8/maxls=10",
+    "observation_cache_file": "runs/round5/cache/obs_f30_t0.8_c7e4a7fc640d9c45.npz",
+    "observation_cache_key": "c7e4a7fc640d9c45253930bcee12d34c78d9236fb44076e91f946dbc0a3a2b38",
+    "shape_zx": [
+      100,
+      100
+    ],
+    "sources_xz_m": [
+      [
+        40.0,
+        40.0
+      ],
+      [
+        180.0,
+        40.0
+      ],
+      [
+        330.0,
+        40.0
+      ],
+      [
+        480.0,
+        40.0
+      ],
+      [
+        620.0,
+        40.0
+      ],
+      [
+        760.0,
+        40.0
+      ],
+      [
+        910.0,
+        40.0
+      ]
+    ],
+    "initial": "uniform_M0",
+    "parameters": {
+      "dh": 10.0,
+      "dt": 0.001,
+      "t": 0.8,
+      "fdom": 30.0,
+      "sdo": 4,
+      "npml": 20,
+      "pmlR": 1e-05,
+      "pml_dir": 2,
+      "rec_dis": 10.0,
+      "acq_type": 2,
+      "seimogram_shape": "2d",
+      "energy_balancing": false,
+      "platform": 1,
+      "device": 0,
+      "fn": 1000.0,
+      "sd": 1.0
+    },
+    "lowpass_compatibility_shim": "dense np.diag(h1) @ x_fft replaced by broadcast h1*x_fft (mathematically identical diagonal product)",
+    "lowpass_equivalence_check": {
+      "lowpass_max_abs_diff": 5.551115123125783e-17,
+      "adj_lowpass_max_abs_diff": 1.1102230246251565e-16,
+      "lowpass_rel_diff": 8.127354138145222e-17,
+      "adj_lowpass_rel_diff": 9.924813953497726e-17
+    }
+  },
+  "device": {
+    "arg": "1:0",
+    "name": "AMD EPYC 7513 32-Core Processor                ",
+    "platform": "Intel(R) OpenCL",
+    "driver": "2026.20.3.0.19_160000.xmain-hotfix",
+    "memory_bytes": 810665988096
+  },
+  "versions": {
+    "python": "3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "out": "runs/round6-main/warm_release_eqcost_2d",
+  "checkpoint": "runs/round6-main/A30_1x10_lbfgs_eqcost/pcs_baseline/final.npz",
+  "device": "0:0",
+  "fdom": 30.0,
+  "duration": 0.8,
+  "cutoffs": "10,20,35,55",
+  "iterations": 6,
+  "grid": "100x100",
+  "basis": "linear",
+  "xi": 0.1,
+  "beta": 1.0,
+  "tikhonov_x": 0.01,
+  "plot": true,
+  "cache_dir": "/polaris/home/hexc/code/PyFWIC/runs/round6-main/cache",
+  "method": null,
+  "known_interfaces": false
+}
